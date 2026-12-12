@@ -1,4 +1,4 @@
-import { events } from "./events.js?v=review-1";
+import { events } from "./events.js?v=links-1";
 import { timeCards, personCards } from "./game-cards.js?v=play-1";
 import { detectiveCases } from "./game-detective.js?v=play-1";
 

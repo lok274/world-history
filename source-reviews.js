@@ -1,6 +1,10 @@
 // One entry per cited URL, including superseded links for the review log.
 export const reviewDate = "2026-12-12";
 export const sourceReviews = [
+  {"url":"https://www.scielo.cl/scielo.php?pid=S0717-71942022000100043&script=sci_arttext","status":"checked","note":"核對 1580 至 1604 年間波托西白銀的跨洋流通及秘魯商人運回中國商品的記錄。各航次的白銀來源比例無法逐一確認。"},
+  {"url":"https://afe.easia.columbia.edu/neh/course7/activity1.html","status":"checked","note":"核對明朝貨幣使用轉變、白銀需求及日本和美洲銀礦的供應背景。"},
+  {"url":"https://afe.easia.columbia.edu/qing/economy.html","status":"checked","note":"核對清代市場和稅收用銀，以及十八世紀二十年代華南已使用墨西哥銀元的記載。"},
+  {"url":"https://www.metmuseum.org/es/essays/talavera-de-puebla","status":"checked","note":"核對中國外銷瓷經馬尼拉抵達墨西哥後，成為普埃布拉陶工參考樣本的說明。"},
   {"url":"https://82nd-and-fifth.metmuseum.org/toah/ht/07/eac.html","status":"checked","note":"北宋與遼、夏、金的關係及元朝定國號、南宋終結時間。"},
   {"url":"https://82nd-and-fifth.metmuseum.org/toah/ht/08/afc.html","status":"checked","note":"核對 1483 年葡萄牙人在河口遇到既有剛果王國，以及 1491 年國王受洗。"},
   {"url":"https://82nd-and-fifth.metmuseum.org/toah/ht/10/waa.html","status":"checked","note":"核對坦志麥特改革的法律平等主張、1839 至 1876 年分期和 1876 年憲法。"},

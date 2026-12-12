@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="text-scale" content="scale">
+    <meta name="theme-color" content="#19392e">
+    <meta name="description" content="從一座銀礦、一場革命或一位歷史人物出發，追蹤十個地區的歷史如何互相影響。每條關係附有解說和史料。">
+    <title>歷史關係圖｜世界歷史</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Serif+HK:wght@600;700;900&display=swap">
+    <link rel="stylesheet" href="./styles.css?v=play-1">
+    <link rel="stylesheet" href="./connections.css?v=links-1">
+    <script type="module" src="./connections.js?v=links-1"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#atlas">跳至關係圖</a>
+    <header class="page-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="./" aria-label="世界歷史，返回首頁">
+          <span class="compass" aria-hidden="true">✦</span> 世界歷史
+        </a>
+        <nav aria-label="網站導覽">
+          <a href="./index.html#timeline">時間線</a>
+          <a href="./index.html#regional-history">地區歷史</a>
+          <a href="./index.html#people">人物故事</a>
+          <a href="./game.html">歷史小遊戲</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <header class="atlas-intro">
+        <div class="wrap">
+          <div class="atlas-heading">
+            <h1>歷史關係圖</h1>
+            <p>一地的改變，如何影響遠方的人？</p>
+          </div>
+          <nav id="guides" aria-label="主題導讀"><strong>主題導讀</strong></nav>
+        </div>
+      </header>
+      <noscript><p class="wrap">請啟用 JavaScript 以選擇起點和閱讀關係解說。</p></noscript>
+      <div class="wrap" id="atlas" tabindex="-1" hidden>
+        <div class="atlas-bar">
+          <label class="atlas-start">選擇起點
+            <select id="start" class="connection-picker"></select>
+          </label>
+          <nav id="guide-progress" aria-label="導讀次序"></nav>
+        </div>
+        <div class="atlas-grid">
+          <section class="atlas-map" aria-label="選擇分支">
+            <div class="atlas-map-bar">
+              <h2 id="branches"></h2>
+              <nav id="pages" aria-label="更多分支"></nav>
+            </div>
+            <div class="branches" id="diagram">
+              <div id="subject"></div>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="head" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+                    <path fill="#365c48" d="M0 0 10 5 0 10 2 5Z"/>
+                  </marker>
+                </defs>
+                <g id="lines"></g>
+              </svg>
+              <div id="targets"></div>
+            </div>
+            <div class="line-key">
+              <span><b>→</b> 影響方向</span><span><b>↔</b> 雙向交流</span><span><b>┄</b> 背景或比較，未建立因果</span>
+            </div>
+          </section>
+          <article id="interpretation" tabindex="-1" aria-label="關係解說"></article>
+        </div>
+        <p class="atlas-scope" id="scope"></p>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="review-link" href="./sources.html">查閱全站史料核對表</a>
+        <a href="./index.html#about">關於選編</a>
+      </div>
+    </footer>
+  </body>
+</html>

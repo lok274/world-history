@@ -245,7 +245,7 @@ export const events = [
     summary: '波托西白銀影響歐洲經濟，部分也流入亞洲市場。',
     background: '波托西位於今天玻利維亞的安第斯山區。',
     what: '1545 年，西班牙殖民統治下的波托西開始開採銀礦。早期的原住民工人用本地技術煉銀。\n\n到了 1570 年代，西班牙殖民政府規定部分安第斯社群要輪流派人到礦場工作。礦場也有按日領工資的工人。同一人有時會兼具兩種身分。',
-    why: '西班牙殖民政府向銀礦徵稅。波托西的白銀沿着多條商路流通。部分波托西白銀流入印度。經馬尼拉運往亞洲的白銀則有來自墨西哥的。\n\n安第斯山區的礦工，跟遠方用白銀買賣絲綢和瓷器的商人，就這樣有了聯繫。',
+    why: '西班牙殖民政府向銀礦徵稅。波托西的白銀沿着多條商路流通。部分流入印度，另有商人把波托西白銀運到墨西哥，再透過馬尼拉帆船換取中國商品。\n\n安第斯山區的礦工，跟遠方用白銀買賣絲綢和瓷器的商人，就這樣有了聯繫。',
     related: ['manila-galleons', 'atlantic-slave-trade'],
     evidence: {
       date: [{ excerpt: '1545 年', note: '研究以 1545 年為西班牙殖民時期開採波托西銀礦的起點。', sourceIds: ['cambridge-potosi'] }],
@@ -263,7 +263,7 @@ export const events = [
       ],
       why: [
         { excerpt: '西班牙殖民政府向銀礦徵稅。波托西的白銀沿着多條商路流通。', note: '殖民政府從銀礦徵稅。研究記錄波托西和其他美洲銀礦與遠程貿易相連。', sourceIds: ['cambridge-potosi', 'cambridge-india'] },
-        { excerpt: '部分波托西白銀流入印度。經馬尼拉運往亞洲的白銀則有來自墨西哥的。', note: '研究提到波托西與墨西哥白銀都曾流入印度，描述馬尼拉帆船時特別提到墨西哥白銀。', sourceIds: ['met-manila', 'cambridge-india'], caveat: '無法從貿易總量逐批確認波托西銀的路徑。' },
+        { excerpt: '部分流入印度，另有商人把波托西白銀運到墨西哥，再透過馬尼拉帆船換取中國商品。', note: '商業檔案顯示，十六世紀末有秘魯商人經阿卡普爾科運送白銀、購買中國商品。另有研究追蹤流入印度的白銀。', sourceIds: ['bonialian-pacific', 'cambridge-india'], caveat: '帆船也運載墨西哥白銀，現有資料無法逐航次確認各礦場的比例。' },
         { excerpt: '安第斯山區的礦工，跟遠方用白銀買賣絲綢和瓷器的商人，就這樣有了聯繫。', note: '這是把白銀來源、礦工勞動及跨太平洋商品交換連起來的歷史解釋。', sourceIds: ['cambridge-potosi', 'met-manila'] },
       ],
     },
@@ -279,6 +279,7 @@ export const events = [
       { id: 'unesco-potosi', kind: 'reference', label: '聯合國教科文組織｜波托西銀山與歐洲經濟', url: 'https://whc.unesco.org/en/activities/747/', locator: 'City of Potosí 段落' },
       { id: 'cambridge-india', kind: 'research', label: '劍橋大學出版社｜印度與世界的白銀商路', url: 'https://www.cambridge.org/core/books/india-and-the-world/introduction/BD700D2547742E009262E1D8E9B09B8C', locator: 'Introduction：美洲白銀及馬尼拉帆船段落' },
       { id: 'met-manila', kind: 'research', label: '大都會藝術博物館｜馬尼拉帆船貿易與美洲白銀', url: 'https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815' },
+      { id: 'bonialian-pacific', kind: 'research', label: '智利《Historia》｜波托西白銀與中國商品的跨太平洋貿易', url: 'https://www.scielo.cl/scielo.php?pid=S0717-71942022000100043&script=sci_arttext', locator: '1580–1604 年的商人、銀貨與貿易合約' },
     ],
   },
   {
@@ -312,7 +313,7 @@ export const events = [
         { excerpt: '兩座港口連起了亞洲、美洲和歐洲原有的商路。', note: '貨物經菲律賓、墨西哥到西班牙，使多地商路相連。', sourceIds: ['met-manila'] },
         { excerpt: '部分貨物從墨西哥轉運到西班牙。', note: '博物館描述商品從阿卡普爾科橫穿墨西哥再運往西班牙。', sourceIds: ['met-manila'] },
         { excerpt: '許多瓷器等商品則留在美洲，影響了當地工藝。', note: '博物館指出部分亞洲貨物留在美洲並影響當地藝術。', sourceIds: ['met-manila'] },
-        { excerpt: '有些墨西哥陶器的圖案就帶有亞洲瓷器的風格。', note: '博物館以墨西哥陶器作跨太平洋工藝影響的例子。', sourceIds: ['met-manila'] },
+        { excerpt: '有些墨西哥陶器的圖案就帶有亞洲瓷器的風格。', note: '普埃布拉的陶工參考了經馬尼拉輸入的中國瓷器。博物館也指出歐洲流行的藍白陶器可能有影響。', sourceIds: ['met-manila', 'met-puebla'] },
       ],
     },
     question: {
@@ -324,6 +325,7 @@ export const events = [
     },
     sources: [
       { id: 'met-manila', kind: 'research', label: '大都會藝術博物館｜馬尼拉帆船貿易', url: 'https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815' },
+      { id: 'met-puebla', kind: 'research', label: '大都會藝術博物館｜墨西哥普埃布拉的彩釉陶器', url: 'https://www.metmuseum.org/es/essays/talavera-de-puebla', locator: 'Talavera de Puebla' },
       { id: 'nps-guns-san-diego', kind: 'research', label: '美國國家公園管理局｜1565 年菲律賓返航', url: 'https://irma.nps.gov/DataStore/FileSource/Get/2181829?filename=Cabrillo_NM__The_Guns_of_San_Diego_-_Historic_Resource_Study.pdf', locator: '第一章，第 10–11 頁' },
     ],
   },

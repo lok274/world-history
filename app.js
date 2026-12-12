@@ -1,11 +1,12 @@
 import { appendParagraphs, readingLinks } from "./reading.js?v=review-1";
-import { events } from "./events.js?v=review-1";
-import { makeEventMap } from "./event-map.js?v=review-1";
-import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=review-1";
-import { renderQuestion } from "./question-ui.js?v=review-1";
+import { events } from "./events.js?v=links-1";
+import { makeEventMap } from "./event-map.js?v=links-1";
+import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=links-1";
+import { renderQuestion } from "./question-ui.js?v=links-1";
 import { figuresByEvent } from "./figures.js?v=review-1";
-import "./regional-history.js?v=review-1";
-import "./people-ui.js?v=review-1";
+import "./regional-history.js?v=links-1";
+import "./people-ui.js?v=links-1";
+import { appendConnections } from "./connection-ui.js?v=links-1";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");
@@ -61,6 +62,7 @@ function renderEvent(event) {
     const evidence = makeEvidenceDisclosure(event.evidence?.[field], event.sources, "查看這段依據");
     if (evidence) section.append(evidence);
   }
+  appendConnections(row.querySelector(".explanation"), event.id, "h3");
   const question = renderQuestion(event.id, event.question, event.sources);
   if (question) row.querySelector(".event-links").before(question);
   const people = figuresByEvent.get(event.id);

@@ -1,9 +1,10 @@
 import { appendParagraphs, readingLinks } from "./reading.js?v=review-1";
-import { events } from "./events.js?v=review-1";
-import { regionalHistories } from "./regional-history-data.js?v=review-1";
-import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=review-1";
-import { renderQuestion } from "./question-ui.js?v=review-1";
+import { events } from "./events.js?v=links-1";
+import { regionalHistories } from "./regional-history-data.js?v=links-1";
+import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=links-1";
+import { renderQuestion } from "./question-ui.js?v=links-1";
 import { figures } from "./figures.js?v=review-1";
+import { appendConnections } from "./connection-ui.js?v=links-1";
 
 const regions = [
   ["east-asia", "東亞"],
@@ -67,6 +68,7 @@ function renderFigure(figure) {
     if (evidence) part.append(evidence);
     body.append(part);
   }
+  appendConnections(body, details.id, "h4");
   body.append(renderQuestion("person-" + figure.id, figure.question, figure.sources, "h4"));
 
   const related = document.createElement("section");
