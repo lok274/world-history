@@ -1,7 +1,7 @@
 import { land } from "./assets/world-land.js";
 import { earlyMaps } from "./map-data-early.js?v=all-routes";
 import { lateMaps } from "./map-data-late.js?v=all-routes";
-import { buildRoutePlayback } from "./route-playback.js?v=all-routes";
+import { buildRoutePlayback } from "./route-playback.js?v=route-seek";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
 const routeColors = { sea: "#17736c", land: "#a04b31", mixed: "#68538d" };
@@ -68,6 +68,9 @@ export function makeEventMap(id, disclosure) {
   const routeGroup = panel.querySelector(".map-route-options");
   const playbackPanel = panel.querySelector(".map-playback");
   const playButton = panel.querySelector(".map-play");
+  const progress = panel.querySelector(".map-progress-input");
+  const progressValue = panel.querySelector(".map-progress-value");
+  const stopList = panel.querySelector(".map-stop-list");
   const readout = panel.querySelector(".map-voyage-readout");
   const traveller = panel.querySelector(".map-route-marker");
   const zoomIn = panel.querySelector(".map-zoom-in");
@@ -104,13 +107,19 @@ export function makeEventMap(id, disclosure) {
   let elapsed = 0;
   let startedAt = null;
   let playbackRequest = 0;
+  let stopButtons = [];
+  let currentStop = null;
   const reducedMotion = playbackRoute ? matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   const pins = data.places.map((place, index) => {
     const marker = button(String(index + 1), "map-pin");
     marker.setAttribute("aria-label", place.name);
     marker.title = place.name;
-    marker.addEventListener("click", () => select("place", place));
+    marker.addEventListener("click", () => {
+      const entry = playbackRoute?.playback.stops.find(({ stop }) => stop.place.id === place.id);
+      if (entry) seekPlayback(entry.time);
+      else select("place", place);
+    });
     markers.append(marker);
     const option = button(`${index + 1} ${place.name}`, "map-option");
     option.addEventListener("click", () => select("place", place));
@@ -159,16 +168,19 @@ export function makeEventMap(id, disclosure) {
     if (context && !requestedFrame) requestedFrame = requestAnimationFrame(draw);
   }
 
+  function revealPosition(lon, lat) {
+    if (!width || !height) return;
+    const [x, y] = project(longitudeNear(lon, view.lon), lat);
+    if (x < 18 || x > width - 18 || y < 18 || y > height - 18) {
+      view.lon = longitudeNear(lon, home.lon);
+      view.lat = lat;
+      scheduleDraw();
+    }
+  }
+
   function select(type, item) {
     selected = item && selected?.item !== item ? { type, item } : null;
-    if (selected?.type === "place" && width) {
-      const lon = longitudeNear(item.lon, view.lon);
-      const [x, y] = project(lon, item.lat);
-      if (x < 18 || x > width - 18 || y < 18 || y > height - 18) {
-        view.lon = longitudeNear(item.lon, home.lon);
-        view.lat = item.lat;
-      }
-    }
+    if (selected?.type === "place") revealPosition(item.lon, item.lat);
     if (selected?.type === "route") Object.assign(view, home, { zoom: 1 });
     for (const { place, marker, option } of pins) {
       const pressed = String(place === selected?.item);
@@ -215,12 +227,30 @@ export function makeEventMap(id, disclosure) {
     }
   }
 
-  function showPlaybackFrame(frame) {
+  function updatePlaybackProgress(frame) {
+    const stop = frame?.stop ?? null;
+    const percent = frame?.finished ? 100 : Math.min(99, Math.round(100 * elapsed / playbackRoute.playback.duration));
+    if (progress.valueAsNumber !== percent) progress.valueAsNumber = percent;
+    const valueText = `${percent}%`;
+    if (progressValue.textContent !== valueText) progressValue.textContent = valueText;
+    const accessibleValue = stop ? `${valueText}，${stop.place.name}` : valueText;
+    if (progress.getAttribute("aria-valuetext") !== accessibleValue) progress.setAttribute("aria-valuetext", accessibleValue);
+    if (stop === currentStop) return;
+    currentStop = stop;
+    for (const { control, entry } of stopButtons) {
+      if (entry.stop === stop) control.setAttribute("aria-current", "step");
+      else control.removeAttribute("aria-current");
+    }
+  }
+
+  function showPlaybackFrame(frame, seeking = false) {
     playbackFrame = frame;
-    if (!reducedMotion.matches || frame.stop) {
+    if (seeking) revealPosition(frame.lon, frame.lat);
+    if (seeking || !reducedMotion.matches || frame.stop) {
       travellerFrame = frame;
       paintTraveller();
     }
+    updatePlaybackProgress(frame);
     if (frame.stop) {
       const { action, place } = frame.stop;
       const { kind, forced } = playbackRoute;
@@ -230,6 +260,8 @@ export function makeEventMap(id, disclosure) {
         arrival: forced ? "被運抵" : stopActions.arrival,
       };
       showCue(frame.stop, `${labels[action]} · ${place.name}`, place.description);
+    } else if (seeking) {
+      showCue("paused", "已暫停");
     } else {
       const title = playbackRoute.forced ? "被迫遷徙途中" : playbackRoute.kind === "sea" ? "航行中" : "行進中";
       showCue("travelling", title, reducedMotion.matches ? "標記會在下一個沿途地點更新位置。" : "");
@@ -261,7 +293,29 @@ export function makeEventMap(id, disclosure) {
     traveller.dataset.kind = playbackRoute.forced ? "forced" : playbackRoute.kind;
     paintTraveller();
     playButton.textContent = "播放";
-    showCue("ready", "沿途地點", routes.length > 1 ? "選擇路線並按播放，查看沿途地點。" : "按播放，查看沿途地點。");
+    stopList.replaceChildren();
+    stopButtons = playbackRoute.playback.stops.map(entry => {
+      const item = document.createElement("li");
+      const control = document.createElement("button");
+      control.type = "button";
+      control.className = "map-option";
+      control.textContent = entry.stop.place.name;
+      control.addEventListener("click", () => seekPlayback(entry.time));
+      item.append(control);
+      stopList.append(item);
+      return { control, entry };
+    });
+    updatePlaybackProgress(null);
+    showCue("ready", "揀一個沿途地點，或按播放開始。");
+  }
+
+  function seekPlayback(time) {
+    if (startedAt !== null) stopPlaybackClock();
+    const playback = playbackRoute.playback;
+    elapsed = range(time, 0, playback.duration);
+    const frame = playback.frameAt(elapsed);
+    showPlaybackFrame(frame, true);
+    playButton.textContent = frame.finished ? "重播" : elapsed === 0 ? "播放" : "繼續播放";
   }
 
   function tickPlayback(timestamp) {
@@ -279,6 +333,8 @@ export function makeEventMap(id, disclosure) {
     playbackPanel.prepend(routeGroup);
     playbackPanel.hidden = false;
     resetPlayback();
+    progress.addEventListener("pointerdown", pausePlayback);
+    progress.addEventListener("input", () => seekPlayback(playbackRoute.playback.duration * progress.valueAsNumber / 100));
     playButton.addEventListener("click", () => {
       if (startedAt !== null) {
         pausePlayback();

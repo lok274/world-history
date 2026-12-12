@@ -27,6 +27,7 @@ export function buildPlayback(line, stops, { motionMs = 18000, stopMs = 2250 } =
   let holdTime = 0;
   let stopIndex = 0;
   const intervals = [];
+  const stopTimes = [];
   const currentTime = () => holdTime + (totalDistance ? motionMs * (distanceTravelled / totalDistance) : 0);
 
   for (let index = 0; index < line.length; index += 1) {
@@ -37,6 +38,7 @@ export function buildPlayback(line, stops, { motionMs = 18000, stopMs = 2250 } =
     while (stopIndex < stops.length - 1 && stops[stopIndex].index === index) {
       const start = currentTime();
       const stop = stops[stopIndex];
+      stopTimes.push({ time: start, stop });
       holdTime += stopMs;
       stopIndex += 1;
       if (stopMs > 0) {
@@ -58,8 +60,10 @@ export function buildPlayback(line, stops, { motionMs = 18000, stopMs = 2250 } =
   const [finalLon, finalLat] = line.at(-1);
   const finalStop = stops.at(-1);
   const duration = currentTime();
+  stopTimes.push({ time: duration, stop: finalStop });
   return {
     duration,
+    stops: stopTimes,
     frameAt(elapsed) {
       const time = Math.max(0, elapsed);
       const interval = intervals.find(step => time < step.end);

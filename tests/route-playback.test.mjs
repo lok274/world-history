@@ -31,6 +31,11 @@ test("holds each nonfinal stop in order and returns the arrival after the trip",
   });
 
   assert.equal(playback.duration, 1500);
+  assert.deepEqual(playback.stops, [
+    { time: 0, stop: departure },
+    { time: 350, stop: passing },
+    { time: 1500, stop: arrival },
+  ]);
   assert.equal(playback.frameAt(0).stop, departure);
   assert.equal(playback.frameAt(249).stop, departure);
   assert.equal(playback.frameAt(275).lon, 0.25);
@@ -83,6 +88,42 @@ test("an entirely stationary route has hold time without dividing by zero", () =
   });
 });
 
+test("seeks backward to exact stops across the date line after reaching the destination", () => {
+  const departure = stop(0, "Departure", "departure");
+  const passing = stop(1, "Passing", "passing");
+  const arrival = stop(2, "Arrival", "arrival");
+  const playback = buildPlayback([[172, 13], [181.5, 14], [199, 19]], [departure, passing, arrival]);
+  const [first, middle, last] = playback.stops;
+  assert.equal(first.time, 0);
+  assert.ok(middle.time > first.time && middle.time < last.time);
+  assert.equal(last.time, playback.duration);
+
+  for (const { time, stop: selected } of [last, middle, first]) {
+    const frame = playback.frameAt(time);
+    assert.equal(frame.stop, selected);
+    assert.equal(frame.finished, selected === arrival);
+  }
+  const waypoint = playback.frameAt(middle.time);
+  assert.equal(waypoint.lon, 181.5);
+  assert.equal(waypoint.lat, 14);
+});
+
+test("reports simultaneous stop times when zero-hold cues share a position", () => {
+  const departure = stop(0, "Departure", "departure");
+  const passing = stop(1, "Passing", "passing");
+  const arrival = stop(2, "Arrival", "arrival");
+  const playback = buildPlayback([[0, 0], [0, 0], [10, 0]], [departure, passing, arrival], {
+    motionMs: 1000, stopMs: 0,
+  });
+  assert.deepEqual(playback.stops, [
+    { time: 0, stop: departure },
+    { time: 0, stop: passing },
+    { time: 1000, stop: arrival },
+  ]);
+  assert.equal(playback.frameAt(0).stop, null);
+  assert.equal(playback.frameAt(1000).stop, arrival);
+});
+
 function fixtureLongitude(eventId, routeIndex, lon) {
   // Pacific routes use a longitude range consistent with their documented direction.
   if (eventId === "manila-galleons" && routeIndex === 0) return lon < 0 ? lon + 360 : lon;
@@ -120,17 +161,14 @@ test("every published route plays its named places in order and reaches its dest
 
       const playback = buildRoutePlayback(route, places, line);
       assert.ok(Number.isFinite(playback?.duration) && playback.duration > 0, label);
-      const seen = new Map();
-      for (let elapsed = 0; elapsed < playback.duration; elapsed += 250) {
-        const frame = playback.frameAt(elapsed);
-        if (frame.stop) seen.set(frame.stop.index, frame);
-      }
-      const arrival = playback.frameAt(playback.duration);
-      assert.equal(arrival.finished, true, label);
-      assert.deepEqual([arrival.lon, arrival.lat], line.at(-1), label);
-      seen.set(arrival.stop.index, arrival);
-      const observed = [...seen.values()].map(({ lon, lat, stop: cue }) => {
-        assert.deepEqual([lon, lat], line[cue.index], label);
+      assert.equal(playback.stops[0].time, 0, label);
+      assert.equal(playback.stops.at(-1).time, playback.duration, label);
+      const observed = playback.stops.map(({ time, stop: cue }, index) => {
+        assert.ok(index === 0 || time > playback.stops[index - 1].time, label);
+        const frame = playback.frameAt(time);
+        assert.equal(frame.stop, cue, label);
+        assert.equal(frame.finished, index === playback.stops.length - 1, label);
+        assert.deepEqual([frame.lon, frame.lat], line[cue.index], label);
         return { placeId: cue.place.id, action: cue.action, description: cue.place.description };
       });
       assert.deepEqual(observed, cues, label);

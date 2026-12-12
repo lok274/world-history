@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Serif+HK:wght@600;700;900&display=swap">
-    <link rel="stylesheet" href="./styles.css?v=all-routes">
-    <script type="module" src="./app.js?v=all-routes"></script>
+    <link rel="stylesheet" href="./styles.css?v=route-seek">
+    <script type="module" src="./app.js?v=route-seek"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#timeline">跳至時間線</a>
@@ -168,8 +168,19 @@
         <div class="map-playback" hidden>
           <div class="map-playback-controls">
             <button type="button" class="map-play">播放</button>
-            <div class="map-voyage-readout" role="status" aria-atomic="true"></div>
+            <div class="map-progress">
+              <label class="map-progress-label">
+                <span>播放進度</span>
+                <input class="map-progress-input" type="range" min="0" max="100" step="1" value="0">
+              </label>
+              <span class="map-progress-value" aria-hidden="true">0%</span>
+            </div>
           </div>
+          <div>
+            <h4>沿途地點</h4>
+            <ol class="map-stop-list" role="list"></ol>
+          </div>
+          <div class="map-voyage-readout" role="status" aria-atomic="true"></div>
         </div>
         <div class="map-stage" tabindex="0" role="group" aria-label="地圖，可拖曳或用方向鍵移動">
           <canvas aria-hidden="true"></canvas>
