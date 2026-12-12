@@ -348,9 +348,9 @@ button { cursor: pointer; }
   background: #eeede4;
   scroll-margin-top: 1rem;
 }
-.region-index, .region-track-index { display: flex; flex-wrap: wrap; gap: .55rem; }
+.region-index { display: flex; flex-wrap: wrap; gap: .55rem; }
 .region-index { margin-bottom: 1.25rem; }
-.region-index-link, .region-track-index a {
+.region-index-link {
   display: grid;
   gap: .1rem;
   min-height: 2.75rem;
@@ -364,7 +364,7 @@ button { cursor: pointer; }
   text-decoration: none;
 }
 .region-index-link span + span { font-size: .75rem; font-weight: 500; color: var(--muted); }
-.region-index-link:hover, .region-track-index a:hover { border-color: #557562; background: #e3eadf; }
+.region-index-link:hover { border-color: #557562; background: #e3eadf; }
 .region-article {
   margin-top: 1rem;
   padding: clamp(.8rem, 2.5vw, 1.5rem);
@@ -385,8 +385,77 @@ button { cursor: pointer; }
   color: #594833;
   font-size: .875rem;
 }
-.region-track-index { margin-block: 1rem 1.4rem; }
-.region-track-index a { display: inline-flex; }
+.region-diagram {
+  margin-block: 1.25rem;
+  padding: clamp(.8rem, 2vw, 1.2rem);
+  border: 1px solid #c7cec0;
+  border-radius: .4rem;
+  background: #f4f3eb;
+}
+.region-diagram-title { font: 800 1.2rem / 1.4 var(--serif); }
+.region-diagram-note { margin-top: .3rem; color: var(--muted); font-size: .875rem; }
+.region-diagram-nav { margin-top: 1rem; }
+.region-diagram-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.region-diagram-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: .45rem .8rem;
+  border: 1px solid #65816e;
+  border-radius: .3rem;
+  background: #e4ece1;
+  font-weight: 800;
+}
+.region-diagram-root::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 100%;
+  height: .75rem;
+  border-inline-start: 2px solid #829c88;
+}
+.region-diagram-branches {
+  display: grid;
+  gap: .65rem;
+  margin: .75rem 0 0 1rem;
+  padding: 0 0 0 1rem;
+  border-inline-start: 2px solid #829c88;
+  list-style: none;
+}
+.region-diagram-branch {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr);
+  align-items: stretch;
+  gap: .65rem;
+  min-width: 0;
+}
+.region-diagram-branch::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: 100%;
+  top: 50%;
+  width: 1rem;
+  border-top: 2px solid #829c88;
+}
+.region-diagram-track, .region-diagram-example {
+  display: grid;
+  align-content: center;
+  min-height: 3.5rem;
+  padding: .55rem .75rem;
+  border: 1px solid #b4c2b5;
+  border-radius: .3rem;
+  background: var(--surface);
+  text-decoration: none;
+}
+.region-diagram-track { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .6rem; font-weight: 700; }
+.region-diagram-index { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid #7d9582; border-radius: 50%; font-size: .75rem; }
+.region-diagram-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.region-diagram-example { height: 100%; border-inline-start: 3px solid #98613e; }
+.region-diagram-date { color: #52695a; font-size: .75rem; font-weight: 700; }
+.region-diagram-name { font-size: .875rem; font-weight: 600; line-height: 1.45; }
+.region-diagram-track:hover, .region-diagram-example:hover { border-color: #557562; background: #e3eadf; }
 .regional-track {
   padding-block: 1.1rem;
   border-top: 1px solid var(--line);
@@ -744,6 +813,9 @@ footer { border-top: 1px solid var(--line); background: #eeede4; }
   .explanation, .event-links { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .footer-inner { flex-direction: column; }
   .region-article { padding: .8rem; }
+  .region-diagram { margin-inline: -.35rem; padding: .65rem; }
+  .region-diagram-nav { overflow-x: auto; }
+  .region-diagram-branches { min-width: 36rem; }
   .regional-milestone > summary { padding: .65rem; }
   .regional-milestone-content { padding-inline: .65rem; }
   .people-list { grid-template-columns: minmax(0, 1fr); }

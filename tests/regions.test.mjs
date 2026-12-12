@@ -31,13 +31,9 @@ test("regional histories cover ten distinct areas with traceable milestones", ()
           region.id + ": incomplete milestone");
         assert.ok(milestone.sources?.length, region.id + ": milestone lacks sources");
         for (const id of milestone.sources) assert.ok(sourceIds.has(id), region.id + ": unknown source " + id);
-        if (region.id !== "china" && region.id !== "americas") {
-          assert.match(milestone.id, /^[a-z0-9-]+$/, region.id + ": milestone needs an ID");
-        }
-        if (milestone.id) {
-          assert.ok(!milestoneIds.has(milestone.id), region.id + ": duplicate milestone ID " + milestone.id);
-          milestoneIds.add(milestone.id);
-        }
+        assert.match(milestone.id, /^[a-z0-9-]+$/, region.id + ": milestone needs an ID");
+        assert.ok(!milestoneIds.has(milestone.id), region.id + ": duplicate milestone ID " + milestone.id);
+        milestoneIds.add(milestone.id);
       }
     }
     assert.ok(count >= 8, region.id + ": fewer than eight milestones");

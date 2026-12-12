@@ -1,6 +1,7 @@
-import { regionalHistories } from "./regional-history-data.js?v=regions-ten-1";
+import { regionalHistories } from "./regional-history-data.js?v=region-diagrams-1";
 import { makeSourceList } from "./evidence-ui.js?v=regions-1";
 import { figuresByMilestone } from "./figures.js?v=regions-seven-1";
+import { renderRegionDiagram } from "./region-diagram.js?v=region-diagrams-1";
 
 export function renderRegion(region, titleLevel = 1) {
     const article = document.createElement("article");
@@ -27,20 +28,12 @@ export function renderRegion(region, titleLevel = 1) {
       heading.append(note);
     }
 
-    const jumpLinks = document.createElement("nav");
-    jumpLinks.className = "region-track-index";
-    jumpLinks.setAttribute("aria-label", region.title + "章節");
     const trackRoot = document.createElement("div");
     trackRoot.className = "region-tracks";
     const sourceIds = new Set(region.sources.map(source => source.id));
 
     for (const [trackIndex, track] of region.tracks.entries()) {
       const trackId = "history-" + region.id + "-track-" + (trackIndex + 1);
-      const trackLink = document.createElement("a");
-      trackLink.href = "#" + trackId;
-      trackLink.textContent = track.title;
-      jumpLinks.append(trackLink);
-
       const section = document.createElement("section");
       section.className = "regional-track";
       section.id = trackId;
@@ -122,7 +115,7 @@ export function renderRegion(region, titleLevel = 1) {
       trackRoot.append(section);
     }
 
-    article.append(heading, jumpLinks, trackRoot);
+    article.append(heading, renderRegionDiagram(region), trackRoot);
     return article;
 }
 

@@ -3,8 +3,8 @@ import { makeEventMap } from "./event-map.js?v=evidence-1";
 import { makeEvidenceDisclosure } from "./evidence-ui.js?v=evidence-1";
 import { renderQuestion } from "./question-ui.js?v=people-1";
 import { figuresByEvent } from "./figures.js?v=regions-seven-1";
-import "./regional-history.js?v=region-pages-1";
-import "./people-ui.js?v=region-pages-1";
+import "./regional-history.js?v=region-diagrams-1";
+import "./people-ui.js?v=region-diagrams-1";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");

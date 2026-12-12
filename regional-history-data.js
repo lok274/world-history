@@ -31,6 +31,7 @@ export const regionalHistories = [
         subtitle: "考古文化並不是單一路線直線發展成今日的國家。",
         milestones: [
           {
+            id: "china-neolithic",
             date: "約前 8000–2000 年",
             title: "新石器社群在不同地區發展",
             summary: "農耕、聚落、陶器和玉器在各地以不同方式出現。",
@@ -38,6 +39,7 @@ export const regionalHistories = [
             sources: ["met-neolithic", "met-8000"],
           },
           {
+            id: "china-xia",
             date: "傳統約前 2100–1600 年",
             title: "夏朝：傳說年代與考古證據要分開",
             summary: "古代文獻把夏列為早期王朝，學界對其可確認程度仍有爭論。",
@@ -54,6 +56,7 @@ export const regionalHistories = [
             sources: ["met-8000", "met-2000", "met-rulers"],
           },
           {
+            id: "china-zhou",
             date: "約前 1046–256 年",
             title: "周與諸侯並立的東周",
             summary: "周王室權力變化，春秋和戰國諸國競爭並改革。",
@@ -61,6 +64,7 @@ export const regionalHistories = [
             sources: ["met-1000", "met-rulers"],
           },
           {
+            id: "china-qin",
             date: "前 221–206 年",
             title: "秦統一多個戰國政權",
             summary: "秦建立跨區域的中央政權，推行一系列行政和度量衡制度。",
@@ -68,6 +72,7 @@ export const regionalHistories = [
             sources: ["met-1000", "met-rulers"],
           },
           {
+            id: "china-han",
             date: "前 206 年–公元 220 年",
             title: "漢代帝國制度延續和擴展",
             summary: "漢代形成延續多世紀的帝國行政模式，期間亦有短暫改朝。",
@@ -75,6 +80,7 @@ export const regionalHistories = [
             sources: ["met-1-500", "met-rulers"],
           },
           {
+            id: "china-fragmentation-sui-tang",
             date: "220–907 年",
             title: "分裂、南北政權與隋唐重建",
             summary: "漢末之後多個政權並立，隋重新統一，唐代再形成大型帝國。",
@@ -82,6 +88,7 @@ export const regionalHistories = [
             sources: ["met-1-500", "met-500-1000", "met-rulers"],
           },
           {
+            id: "china-song-liao-jin-yuan",
             date: "907–1368 年",
             title: "宋、遼、金與元：同時代有多個政權",
             summary: "中國北方和南方並非一直由同一朝廷統治。",
@@ -147,6 +154,7 @@ export const regionalHistories = [
         subtitle: "多個原住民族群、聯盟與城市；其後是歐洲殖民、擴張和土地爭奪。",
         milestones: [
           {
+            id: "americas-indigenous-societies",
             date: "數萬年前至 15 世紀",
             title: "原住民社群在不同環境建立多樣生活",
             summary: "美洲原住民不是單一族群，各地有多種語言、政治制度和生活方式。",
@@ -154,6 +162,7 @@ export const regionalHistories = [
             sources: ["loc-precontact", "loc-1492", "nmai-understand"],
           },
           {
+            id: "americas-chaco",
             date: "約公元 700–1300 年",
             title: "查科峽谷成為普韋布洛社群的重要中心",
             summary: "大型建築群和廣域聯繫見於美洲西南部。",
@@ -161,6 +170,7 @@ export const regionalHistories = [
             sources: ["nps-chaco"],
           },
           {
+            id: "americas-cahokia",
             date: "約公元 1000–1350 年",
             title: "卡霍基亞與密西西比文化網絡",
             summary: "密西西比河流域出現大型土丘城市及廣泛文化聯繫。",
@@ -168,6 +178,7 @@ export const regionalHistories = [
             sources: ["nps-cahokia", "loc-1492"],
           },
           {
+            id: "americas-royal-proclamation",
             date: "1763 年起",
             title: "英國王室公告與第一民族土地權利",
             summary: "皇家公告設立殖民邊界和土地交易規則，成為加拿大原住民族條約史的重要文件。",
@@ -175,6 +186,7 @@ export const regionalHistories = [
             sources: ["canada-proclamation", "canada-treaties"],
           },
           {
+            id: "americas-us-independence",
             date: "1776–1787 年",
             title: "英屬殖民地宣告獨立並制定憲法",
             summary: "殖民地建立共和政府，但宣稱的普遍自由未包括所有人。",
@@ -182,6 +194,7 @@ export const regionalHistories = [
             sources: ["archives-declaration", "archives-constitution", "nmai-understand"],
           },
           {
+            id: "americas-indian-removal",
             date: "1830 年代起",
             title: "美國政府強迫原住民族遷離家園",
             summary: "切羅基等族群運用法律、請願和其他方式抵抗遷移政策。",
@@ -198,6 +211,7 @@ export const regionalHistories = [
             caveat: "宣言的法律適用範圍有限，不能說 1863 年所有被奴役者即時獲得自由。",
           },
           {
+            id: "americas-navajo-long-walk",
             date: "1863–1868 年",
             title: "迪內族（納瓦霍）被迫遷移及返鄉",
             summary: "長途遷徙和集中安置造成沉重傷害，迪內族其後透過條約返鄉。",
@@ -205,6 +219,7 @@ export const regionalHistories = [
             sources: ["nmai-navajo"],
           },
           {
+            id: "americas-canada-confederation",
             date: "1867 年",
             title: "加拿大建立聯邦，主權仍逐步發展",
             summary: "安大略、魁北克、新斯科舍和新不倫瑞克組成聯邦，並未即時脫離英國。",
@@ -212,6 +227,7 @@ export const regionalHistories = [
             sources: ["canada-confederation"],
           },
           {
+            id: "americas-wounded-knee",
             date: "1890 年",
             title: "傷膝溪事件：名稱本身反映觀點差異",
             summary: "Lakota 族 Ghost Dance 運動遭美軍鎮壓，事件常稱「傷膝溪大屠殺」。",
@@ -234,6 +250,7 @@ export const regionalHistories = [
             sources: ["nmai-meso", "loc-precontact"],
           },
           {
+            id: "americas-mexica-alliance",
             date: "15 世紀至 1521 年",
             title: "墨西加三方聯盟建立區域霸權",
             summary: "特諾奇蒂特蘭是強大首都，但中美洲仍有其他獨立政權。",
@@ -265,6 +282,7 @@ export const regionalHistories = [
             sources: ["state-haiti"],
           },
           {
+            id: "americas-mexico-independence",
             date: "1810–1821 年",
             title: "新西班牙獨立運動形成墨西哥",
             summary: "起義、談判和不同政治力量的聯盟先後改變運動方向。",
@@ -278,6 +296,7 @@ export const regionalHistories = [
         subtitle: "山地、海岸和雨林地帶都有自己的政治社群與歷史。",
         milestones: [
           {
+            id: "americas-chimu-inka",
             date: "約 1100–1533 年",
             title: "奇穆和印加帝國發展道路與灌溉網",
             summary: "安第斯地區有多個政權；印加帝國承接並改造先前社群的制度。",
@@ -285,6 +304,7 @@ export const regionalHistories = [
             sources: ["nmai-inka"],
           },
           {
+            id: "americas-vilcabamba",
             date: "1532–1572 年",
             title: "印加王權受挫，地方抵抗仍持續",
             summary: "西班牙遠征軍抓捕阿塔瓦爾帕後，並未立即完全控制安第斯。",
@@ -300,6 +320,7 @@ export const regionalHistories = [
             sources: ["nmai-inka", "nmai-understand"],
           },
           {
+            id: "americas-south-american-independence",
             date: "1810–1825 年",
             title: "西屬南美各地展開獨立戰爭",
             summary: "殖民地在不同年份與條件下脫離西班牙，並非一次完成。",
@@ -307,6 +328,7 @@ export const regionalHistories = [
             sources: ["nmai-inka", "loc-1492"],
           },
           {
+            id: "americas-brazil-abolition",
             date: "16–19 世紀",
             title: "葡屬巴西成為帝國並在 1888 年廢除奴隸制",
             summary: "巴西的歷史路徑不同於西班牙美洲共和國。",
