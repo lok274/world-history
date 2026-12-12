@@ -41,6 +41,7 @@ export const regionalHistories = [
             sources: ["met-rulers", "met-2000"],
           },
           {
+            id: "china-shang",
             date: "約前 1600–1046 年",
             title: "商：甲骨卜辭留下早期文字記錄",
             summary: "青銅禮器、王室祭祀和占卜記錄構成商代的重要證據。",
@@ -83,6 +84,7 @@ export const regionalHistories = [
             sources: ["met-500-1000", "met-1000-1400", "met-rulers"],
           },
           {
+            id: "china-ming",
             date: "1368–1644 年",
             title: "明朝建立與帝國社會變化",
             summary: "元朝結束後明朝建立，城市生產、手工業及海外貿易不斷變動。",
@@ -90,6 +92,7 @@ export const regionalHistories = [
             sources: ["met-1400-1600", "met-rulers"],
           },
           {
+            id: "china-qing",
             date: "1644–1912 年",
             title: "清朝擴張、十九世紀危機與帝制終結",
             summary: "滿洲統治者建立清朝；十九世紀的內亂、戰爭與改革衝擊帝國。",
@@ -181,6 +184,7 @@ export const regionalHistories = [
             sources: ["archives-removal", "nmai-removal"],
           },
           {
+            id: "americas-us-civil-war",
             date: "1861–1865 年",
             title: "美國內戰與奴隸制度的終結進程",
             summary: "戰爭起初以維持聯邦為目標；被奴役者也積極爭取自身自由。",
@@ -217,6 +221,7 @@ export const regionalHistories = [
         subtitle: "多個城市文明和島嶼社會延續至今，殖民衝擊也各不相同。",
         milestones: [
           {
+            id: "americas-maya",
             date: "約前 1500 年起",
             title: "奧爾梅克、特奧蒂瓦坎與瑪雅社會",
             summary: "中美洲不同文明建立城市、文字、曆法及跨地區貿易網絡。",
@@ -231,6 +236,7 @@ export const regionalHistories = [
             sources: ["loc-1492", "nmai-meso"],
           },
           {
+            id: "americas-caribbean-contact",
             date: "1492 年起",
             title: "加勒比島嶼經歷歐洲殖民與暴力衝擊",
             summary: "歐洲航行者到來前，泰諾等社群已在島上生活、耕作和航行。",
@@ -238,6 +244,7 @@ export const regionalHistories = [
             sources: ["loc-1492", "loc-encounter", "nmai-understand"],
           },
           {
+            id: "americas-conquest",
             date: "1519–1521 年",
             title: "特諾奇蒂特蘭陷落與中美洲政治重組",
             summary: "西班牙遠征軍與原住民盟友作戰，戰事和新傳入疾病共同造成巨大改變。",
@@ -245,6 +252,7 @@ export const regionalHistories = [
             sources: ["loc-cortes", "loc-encounter"],
           },
           {
+            id: "americas-haiti",
             date: "1791–1804 年",
             title: "海地革命推翻奴隸殖民制度",
             summary: "聖多明各被奴役者及自由有色人群參與革命，海地於 1804 年宣告獨立。",
@@ -279,6 +287,7 @@ export const regionalHistories = [
             sources: ["nmai-inka", "oup-vilcabamba"],
           },
           {
+            id: "americas-andes-colonial",
             date: "16–18 世紀",
             title: "殖民統治改造土地、勞動與宗教生活",
             summary: "西班牙殖民制度強徵原住民勞動，原住民社會也持續調整和抵抗。",

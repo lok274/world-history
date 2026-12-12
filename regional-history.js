@@ -1,5 +1,6 @@
-import { regionalHistories } from "./regional-history-data.js?v=regions-1";
+import { regionalHistories } from "./regional-history-data.js?v=people-1";
 import { makeSourceList } from "./evidence-ui.js?v=regions-1";
+import { figuresByMilestone } from "./figures.js?v=people-1";
 
 const root = document.querySelector("#regional-history-content");
 if (root) {
@@ -61,6 +62,7 @@ if (root) {
         const item = document.createElement("li");
         const details = document.createElement("details");
         details.className = "regional-milestone";
+        if (milestone.id) details.id = milestone.id;
         const summary = document.createElement("summary");
         const text = document.createElement("span");
         text.className = "regional-milestone-heading";
@@ -99,6 +101,24 @@ if (root) {
         } else {
           body.append(makeSourceList(milestone.sources, region.sources));
         }
+        const people = figuresByMilestone.get(milestone.id);
+        if (people?.length) {
+          const heading = document.createElement("h5");
+          heading.className = "regional-people-title";
+          heading.textContent = "相關人物";
+          const list = document.createElement("ul");
+          list.className = "regional-people-list";
+          for (const { figure, relation } of people) {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = "#person-" + figure.id;
+            link.textContent = figure.name;
+            item.append(link);
+            if (relation === "context") item.append(" · 背景關聯");
+            list.append(item);
+          }
+          body.append(heading, list);
+        }
         details.append(summary, body);
         item.append(details);
         list.append(item);
@@ -122,4 +142,14 @@ if (root) {
   }
 
   root.before(picker);
+
+  function openMilestoneFromHash() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.classList.contains("regional-milestone")) return;
+    target.open = true;
+    target.querySelector("summary").focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", openMilestoneFromHash);
+  openMilestoneFromHash();
 }

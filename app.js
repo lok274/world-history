@@ -1,7 +1,10 @@
 import { events } from "./events.js?v=evidence-1";
 import { makeEventMap } from "./event-map.js?v=evidence-1";
-import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=evidence-1";
-import "./regional-history.js?v=regions-1";
+import { makeEvidenceDisclosure } from "./evidence-ui.js?v=evidence-1";
+import { renderQuestion } from "./question-ui.js?v=people-1";
+import { figuresByEvent } from "./figures.js?v=people-1";
+import "./regional-history.js?v=people-1";
+import "./people-ui.js?v=people-1";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");
@@ -23,57 +26,6 @@ function appendLink(list, label, url) {
   link.href = url;
   item.append(link);
   list.append(item);
-}
-
-function renderQuestion(event) {
-  const { question } = event;
-  if (!question) return null;
-
-  const form = document.createElement("form");
-  form.className = "evidence-question";
-  const heading = document.createElement("h3");
-  heading.id = `question-${event.id}`;
-  heading.textContent = "試判斷";
-  form.setAttribute("aria-labelledby", heading.id);
-  const choices = document.createElement("fieldset");
-  const prompt = document.createElement("legend");
-  prompt.textContent = question.prompt;
-  choices.append(prompt);
-  for (const [index, answer] of question.options.entries()) {
-    const label = document.createElement("label");
-    const input = document.createElement("input");
-    input.type = "radio";
-    input.name = `answer-${event.id}`;
-    input.value = String(index);
-    label.append(input, answer);
-    choices.append(label);
-  }
-  const check = document.createElement("button");
-  check.type = "submit";
-  check.className = "secondary-button";
-  check.textContent = "檢查答案";
-  const feedback = document.createElement("p");
-  feedback.className = "question-feedback";
-  feedback.setAttribute("role", "status");
-  const references = document.createElement("div");
-  form.append(heading, choices, check, feedback, references);
-  form.addEventListener("change", () => {
-    feedback.textContent = "";
-    references.replaceChildren();
-  });
-  form.addEventListener("submit", submitEvent => {
-    submitEvent.preventDefault();
-    const chosen = form.querySelector('input[type="radio"]:checked');
-    if (!chosen) {
-      feedback.textContent = "請先揀一個答案。";
-      references.replaceChildren();
-      return;
-    }
-    const correct = Number(chosen.value) === question.answerIndex;
-    feedback.textContent = `${correct ? "答啱。" : "再諗諗。"}${question.explanation}`;
-    references.replaceChildren(makeSourceList(question.sourceIds, event.sources));
-  });
-  return form;
 }
 
 function renderEvent(event) {
@@ -104,8 +56,20 @@ function renderEvent(event) {
     const evidence = makeEvidenceDisclosure(event.evidence?.[field], event.sources, label);
     if (evidence) row.querySelector(`.event-${field}`).after(evidence);
   }
-  const question = renderQuestion(event);
+  const question = renderQuestion(event.id, event.question, event.sources);
   if (question) row.querySelector(".event-links").before(question);
+  const people = figuresByEvent.get(event.id);
+  if (people?.length) {
+    const section = document.createElement("section");
+    const heading = document.createElement("h3");
+    heading.textContent = "相關人物";
+    const list = document.createElement("ul");
+    for (const { figure, relation } of people) {
+      appendLink(list, figure.name + (relation === "context" ? "（背景關聯）" : ""), "#person-" + figure.id);
+    }
+    section.append(heading, list);
+    row.querySelector(".event-links").append(section);
+  }
   details.addEventListener("toggle", () => {
     if (!details.open || mapSlot.hasChildNodes()) return;
     const map = makeEventMap(event.id, details);
