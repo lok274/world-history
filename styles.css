@@ -164,6 +164,14 @@ button { max-width: 100%; }
   text-decoration: none;
 }
 .primary-link:hover { background: #f4e8cc; border-color: #f4e8cc; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1.7rem; }
+.hero-actions .primary-link { margin: 0; padding-inline: 1em; }
+.hero-actions .play-link { gap: .45em; color: #fff2ce; background: #19352fdf; border-color: #c9b98c; }
+.hero-actions .play-link:hover { background: #2a4b41; border-color: #fff2ce; }
+@media (max-width: 48rem) {
+  .hero-actions { margin-top: 1.2rem; }
+  .hero-actions .primary-link { flex: 1 1 auto; padding-inline: .6em; }
+}
 .hero :focus-visible { outline-color: #f9e5ae; }
 
 .timeline-section { padding-block: 3.25rem 4.5rem; scroll-margin-top: 1rem; }
