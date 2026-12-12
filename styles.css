@@ -374,7 +374,7 @@ button { cursor: pointer; }
   scroll-margin-top: 1rem;
 }
 .region-header { max-width: 56rem; }
-.region-header h3 { font: 900 clamp(1.65rem, 3vw, 2.2rem) / 1.25 var(--serif); }
+.region-header h1, .region-header h3 { font: 900 clamp(1.65rem, 3vw, 2.2rem) / 1.25 var(--serif); }
 .region-period { margin-top: .3rem; color: #365145; font-weight: 700; }
 .region-introduction { margin-top: .65rem; color: var(--muted); }
 .region-scope-note {
@@ -392,7 +392,7 @@ button { cursor: pointer; }
   border-top: 1px solid var(--line);
   scroll-margin-top: 1rem;
 }
-.regional-track h4 { font: 800 1.2rem / 1.4 var(--serif); }
+.regional-track h2, .regional-track h4 { font: 800 1.2rem / 1.4 var(--serif); }
 .regional-track-subtitle { margin-block: .25rem .75rem; color: var(--muted); }
 .regional-timeline { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .regional-milestone {

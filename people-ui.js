@@ -15,14 +15,17 @@ const regions = [
   ["oceania", "大洋洲"],
 ];
 const eventNames = new Map(events.map(event => [event.id, event.title]));
-const milestoneNames = new Map(regionalHistories.flatMap(region =>
-  region.tracks.flatMap(track => track.milestones.filter(milestone => milestone.id).map(milestone => [milestone.id, milestone.title])),
+const milestoneLinks = new Map(regionalHistories.flatMap(region =>
+  region.tracks.flatMap(track => track.milestones.filter(milestone => milestone.id).map(milestone => [
+    milestone.id,
+    { title: milestone.title, href: `./region.html?region=${region.id}#${milestone.id}` },
+  ])),
 ));
 
-function makeRelatedLink(id, name, relation) {
+function makeRelatedLink(href, name, relation) {
   const item = document.createElement("li");
   const link = document.createElement("a");
-  link.href = "#" + id;
+  link.href = href;
   link.textContent = name;
   item.append(link, " · " + (relation === "direct" ? "直接相關" : "背景關聯"));
   return item;
@@ -72,10 +75,11 @@ function renderFigure(figure) {
   relatedTitle.textContent = "關聯閱讀";
   const relatedList = document.createElement("ul");
   for (const link of figure.relatedEvents) {
-    relatedList.append(makeRelatedLink(link.id, eventNames.get(link.id), link.relation));
+    relatedList.append(makeRelatedLink("#" + link.id, eventNames.get(link.id), link.relation));
   }
   for (const link of figure.relatedMilestones) {
-    relatedList.append(makeRelatedLink(link.id, milestoneNames.get(link.id), link.relation));
+    const target = milestoneLinks.get(link.id);
+    relatedList.append(makeRelatedLink(target.href, target.title, link.relation));
   }
   if (relatedList.hasChildNodes()) {
     related.append(relatedTitle, relatedList);
