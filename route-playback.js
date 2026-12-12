@@ -1,5 +1,15 @@
 const radiansPerDegree = Math.PI / 180;
 
+export function buildRoutePlayback(route, places, line) {
+  if (!route.playbackStops?.length) return null;
+  const stops = route.playbackStops.map(({ placeId, action, description }) => ({
+    index: route.points.indexOf(placeId),
+    place: { ...places.get(placeId), description },
+    action,
+  }));
+  return buildPlayback(line, stops, { stopMs: 3200 });
+}
+
 export function buildPlayback(line, stops, { motionMs = 18000, stopMs = 2250 } = {}) {
   const legs = line.slice(1).map(([endLon, endLat], index) => {
     const [startLon, startLat] = line[index];

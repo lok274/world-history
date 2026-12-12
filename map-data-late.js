@@ -25,12 +25,19 @@ export const lateMaps = {
         name: '奮進號由大溪地到新西蘭', kind: 'sea',
         points: ['matavai', [-150.2, -17.15], [-150.96, -16.58], 'raiatea', [-152.03, -16.64], [-152.70, -19.68], 'rurutu', [-153.85, -30.3], [-147.7, -40.25], [-155.2, -39.7], [-170.4, -37.9], [-179.5, -38.1], [179.5, -38.3], 'turanganui'],
         description: '示意航程先經太平洋島嶼，再南下至約南緯 40 度，最後向西抵達新西蘭。',
+        playbackStops: [
+          { placeId: 'matavai', action: 'departure', description: '1769 年 7 月，圖帕伊亞和奮進號一起從大溪地出發。' },
+          { placeId: 'raiatea', action: 'supplies', description: '奮進號在島上補充淡水。圖帕伊亞亦曾帶船員參觀家鄉的祭祀地。' },
+          { placeId: 'rurutu', action: 'passing', description: '奮進號駛近魯魯圖島。小艇未有登岸，船隊之後繼續南下。' },
+          { placeId: 'turanganui', action: 'arrival', description: '10 月，奮進號在這個海灣停泊。圖帕伊亞其後協助船員與當地毛利人溝通。' },
+        ],
       },
     ],
     sources: [
       { label: '新南威爾士州立圖書館｜奮進號航海日誌', url: 'https://archival.sl.nsw.gov.au/Details/archive/110330179' },
       { label: '坎特伯雷大學｜奮進號往新西蘭航程圖（圖 2.4）', url: 'https://ir.canterbury.ac.nz/server/api/core/bitstreams/efbd90cf-59b1-4209-ab02-6ed51d724eb6/content#page=36' },
       { label: '新西蘭百科全書 Te Ara｜圖帕伊亞在各地的經歷', url: 'https://teara.govt.nz/en/biographies/6t2/tupaia/print' },
+      { label: '庫克船長學會｜1769 年 7 至 9 月航海日誌節錄', url: 'https://www.captaincooksociety.com/cooks-voyages/first-pacific-voyage/july-september-1769' },
     ],
   },
   'haitian-revolution': {
@@ -87,6 +94,12 @@ export const lateMaps = {
         name: '蘇伊士運河水道', kind: 'sea',
         points: ['port-said', [32.322, 31.043], [32.317, 30.848], [32.336, 30.668], [32.326, 30.605], 'ismailia', [32.340, 30.529], [32.359, 30.421], 'great-bitter-lake', [32.489, 30.257], [32.542, 30.153], [32.570, 30.022], 'port-tawfiq'],
         description: '這條水道穿過埃及，連接地中海和紅海。線條展示大致走向。',
+        playbackStops: [
+          { placeId: 'port-said', action: 'departure', description: '船隻從地中海一側駛進運河。1869 年的開幕儀式在塞得港舉行。' },
+          { placeId: 'ismailia', action: 'passing', description: '航道經過提姆薩湖，伊斯梅利亞就在湖畔。' },
+          { placeId: 'great-bitter-lake', action: 'passing', description: '船隻沿運河向南，駛過較開闊的大苦湖。' },
+          { placeId: 'port-tawfiq', action: 'arrival', description: '到達運河南端後，船隻可沿蘇伊士灣繼續駛往紅海。' },
+        ],
       },
     ],
     sources: [

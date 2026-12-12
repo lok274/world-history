@@ -1,11 +1,11 @@
 import { land } from "./assets/world-land.js";
 import { earlyMaps } from "./map-data-early.js";
 import { lateMaps } from "./map-data-late.js";
-import { buildPlayback } from "./route-playback.js";
+import { buildRoutePlayback } from "./route-playback.js";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
 const routeColors = { sea: "#17736c", land: "#a04b31", mixed: "#68538d" };
-const stopActions = { departure: "啟航", passing: "途經", supplies: "補給", arrival: "抵達" };
+const stopActions = { passing: "途經", supplies: "補給", arrival: "抵達" };
 const range = (value, min, max) => Math.max(min, Math.min(max, value));
 
 function longitudeNear(lon, reference) {
@@ -69,7 +69,7 @@ export function makeEventMap(id, disclosure) {
   const playbackPanel = panel.querySelector(".map-playback");
   const playButton = panel.querySelector(".map-play");
   const readout = panel.querySelector(".map-voyage-readout");
-  const boat = panel.querySelector(".map-boat");
+  const traveller = panel.querySelector(".map-route-marker");
   const zoomIn = panel.querySelector(".map-zoom-in");
   const zoomOut = panel.querySelector(".map-zoom-out");
   const resetView = panel.querySelector(".map-reset");
@@ -83,12 +83,7 @@ export function makeEventMap(id, disclosure) {
       return [place.lon, place.lat];
     });
     const line = routeLine(points);
-    const stops = route.playbackStops?.map(({ placeId, action, description }) => ({
-      index: route.points.indexOf(placeId),
-      place: { ...places.get(placeId), description },
-      action,
-    }));
-    const playback = stops ? buildPlayback(line, stops, { stopMs: 3200 }) : null;
+    const playback = buildRoutePlayback(route, places, line);
     return { ...route, points, line, bounds: boundsOf(line), playback };
   });
   const coordinates = [...data.places.map(({ lon, lat }) => [lon, lat]), ...routes.flatMap(route => route.points)];
@@ -104,7 +99,7 @@ export function makeEventMap(id, disclosure) {
   let pointer = null;
   let playbackRoute = context ? routes.find(route => route.playback) : null;
   let playbackFrame = null;
-  let boatFrame = null;
+  let travellerFrame = null;
   let lastCue = null;
   let elapsed = 0;
   let startedAt = null;
@@ -207,54 +202,73 @@ export function makeEventMap(id, disclosure) {
     }
   }
 
-  function paintBoat() {
-    if (!boatFrame || !width || !height) {
-      boat.hidden = true;
+  function paintTraveller() {
+    if (!travellerFrame || !width || !height) {
+      traveller.hidden = true;
       return;
     }
-    const [x, y] = project(longitudeNear(boatFrame.lon, view.lon), boatFrame.lat);
-    boat.hidden = x < 0 || x > width || y < 0 || y > height;
-    boat.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-    boat.toggleAttribute("data-west", Math.cos(boatFrame.angle) < 0);
+    const [x, y] = project(longitudeNear(travellerFrame.lon, view.lon), travellerFrame.lat);
+    traveller.hidden = x < 0 || x > width || y < 0 || y > height;
+    traveller.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+    if (traveller.dataset.kind === "sea") {
+      traveller.toggleAttribute("data-west", Math.cos(travellerFrame.angle) < 0);
+    }
   }
 
   function showPlaybackFrame(frame) {
     playbackFrame = frame;
     if (!reducedMotion.matches || frame.stop) {
-      boatFrame = frame;
-      paintBoat();
+      travellerFrame = frame;
+      paintTraveller();
     }
     if (frame.stop) {
       const { action, place } = frame.stop;
-      showCue(frame.stop, `${stopActions[action]} · ${place.name}`, place.description);
+      const { kind, forced } = playbackRoute;
+      const labels = {
+        ...stopActions,
+        departure: forced ? "被迫離開" : kind === "sea" ? "啟航" : "出發",
+        arrival: forced ? "被運抵" : stopActions.arrival,
+      };
+      showCue(frame.stop, `${labels[action]} · ${place.name}`, place.description);
     } else {
-      showCue("sailing", "航行中", reducedMotion.matches ? "船隻會在下一個沿途地點更新位置。" : "");
+      const title = playbackRoute.forced ? "被迫遷徙途中" : playbackRoute.kind === "sea" ? "航行中" : "行進中";
+      showCue("travelling", title, reducedMotion.matches ? "標記會在下一個沿途地點更新位置。" : "");
     }
+  }
+
+  function stopPlaybackClock() {
+    cancelAnimationFrame(playbackRequest);
+    document.removeEventListener("visibilitychange", pauseIfHidden);
+    startedAt = null;
   }
 
   function pausePlayback() {
     if (startedAt === null) return;
-    cancelAnimationFrame(playbackRequest);
-    startedAt = null;
+    stopPlaybackClock();
     playButton.textContent = "繼續播放";
     if (!playbackFrame.stop) showCue("paused", "已暫停");
+  }
+
+  function pauseIfHidden() {
+    if (document.hidden) pausePlayback();
   }
 
   function resetPlayback() {
     pausePlayback();
     elapsed = 0;
     playbackFrame = null;
-    boatFrame = null;
-    paintBoat();
+    travellerFrame = null;
+    traveller.dataset.kind = playbackRoute.forced ? "forced" : playbackRoute.kind;
+    paintTraveller();
     playButton.textContent = "播放";
-    showCue("ready", "沿途地點", "選擇東行或西行，跟着帆船探索沿途地點。");
+    showCue("ready", "沿途地點", routes.length > 1 ? "選擇路線並按播放，查看沿途地點。" : "按播放，查看沿途地點。");
   }
 
   function tickPlayback(timestamp) {
     elapsed = Math.max(0, timestamp - startedAt);
     showPlaybackFrame(playbackRoute.playback.frameAt(elapsed));
     if (playbackFrame.finished) {
-      startedAt = null;
+      stopPlaybackClock();
       playButton.textContent = "重播";
     } else {
       playbackRequest = requestAnimationFrame(tickPlayback);
@@ -277,11 +291,9 @@ export function makeEventMap(id, disclosure) {
       }
       showPlaybackFrame(playbackRoute.playback.frameAt(elapsed));
       startedAt = performance.now() - elapsed;
+      document.addEventListener("visibilitychange", pauseIfHidden);
       playButton.textContent = "暫停";
       playbackRequest = requestAnimationFrame(tickPlayback);
-    });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) pausePlayback();
     });
     disclosure.addEventListener("toggle", () => {
       if (!disclosure.open) pausePlayback();
@@ -392,7 +404,7 @@ export function makeEventMap(id, disclosure) {
     }
     zoomIn.disabled = view.zoom >= 4;
     zoomOut.disabled = view.zoom <= 0.65;
-    if (boatFrame) paintBoat();
+    if (travellerFrame) paintTraveller();
   }
 
   function zoom(factor) {

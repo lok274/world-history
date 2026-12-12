@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildPlayback } from "../route-playback.js";
+import { earlyMaps } from "../map-data-early.js";
+import { lateMaps } from "../map-data-late.js";
+import { buildPlayback, buildRoutePlayback } from "../route-playback.js";
 
 function stop(index, name, action) {
   return { index, place: { name }, action };
@@ -79,4 +81,59 @@ test("an entirely stationary route has hold time without dividing by zero", () =
   assert.deepEqual(playback.frameAt(250), {
     lon: 121, lat: 14, angle: 0, stop: arrival, finished: true,
   });
+});
+
+function fixtureLongitude(eventId, routeIndex, lon) {
+  // Pacific routes use a longitude range consistent with their documented direction.
+  if (eventId === "manila-galleons" && routeIndex === 0) return lon < 0 ? lon + 360 : lon;
+  if (eventId === "manila-galleons" || eventId === "tupaia") return lon > 0 ? lon - 360 : lon;
+  return lon;
+}
+
+test("every published route plays its named places in order and reaches its destination", () => {
+  const mapEntries = Object.entries({ ...earlyMaps, ...lateMaps }).filter(([, map]) => map.routes.length);
+  assert.equal(mapEntries.length, 10);
+  assert.equal(mapEntries.reduce((count, [, map]) => count + map.routes.length, 0), 13);
+  const validActions = new Set(["departure", "passing", "supplies", "arrival"]);
+
+  for (const [eventId, map] of mapEntries) {
+    const places = new Map(map.places.map(place => [place.id, place]));
+    for (const [routeIndex, route] of map.routes.entries()) {
+      const label = `${eventId} – ${route.name}`;
+      const namedPoints = route.points.filter(point => typeof point === "string");
+      const cues = route.playbackStops;
+      assert.ok(Array.isArray(cues), label);
+      assert.deepEqual(cues.map(cue => cue.placeId), namedPoints, label);
+      assert.deepEqual([cues[0].placeId, cues[0].action], [route.points[0], "departure"], label);
+      assert.deepEqual([cues.at(-1).placeId, cues.at(-1).action], [route.points.at(-1), "arrival"], label);
+      for (const { placeId, action, description } of cues) {
+        assert.ok(places.has(placeId), `${label}: ${placeId}`);
+        assert.ok(validActions.has(action), label);
+        assert.ok(typeof description === "string" && description.trim(), label);
+      }
+
+      const line = route.points.map(point => {
+        const { lon, lat } = places.get(point) ?? { lon: point[0], lat: point[1] };
+        return [fixtureLongitude(eventId, routeIndex, lon), lat];
+      });
+      assert.ok(line.every(([lon], index) => !index || Math.abs(lon - line[index - 1][0]) <= 180), label);
+
+      const playback = buildRoutePlayback(route, places, line);
+      assert.ok(Number.isFinite(playback?.duration) && playback.duration > 0, label);
+      const seen = new Map();
+      for (let elapsed = 0; elapsed < playback.duration; elapsed += 250) {
+        const frame = playback.frameAt(elapsed);
+        if (frame.stop) seen.set(frame.stop.index, frame);
+      }
+      const arrival = playback.frameAt(playback.duration);
+      assert.equal(arrival.finished, true, label);
+      assert.deepEqual([arrival.lon, arrival.lat], line.at(-1), label);
+      seen.set(arrival.stop.index, arrival);
+      const observed = [...seen.values()].map(({ lon, lat, stop: cue }) => {
+        assert.deepEqual([lon, lat], line[cue.index], label);
+        return { placeId: cue.place.id, action: cue.action, description: cue.place.description };
+      });
+      assert.deepEqual(observed, cues, label);
+    }
+  }
 });

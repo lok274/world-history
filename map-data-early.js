@@ -17,6 +17,11 @@ export const earlyMaps = {
           [101.36, 2.35], [100.85, 2.95], [100.52, 3.79], [98.15, 5.83], [95.0, 6.28], [89, 8.0], [83.1, 6.7],
           [81.3, 5.2], [79.5, 6.0], [76.69, 7.83], [75.46, 11.06], 'calicut',
         ],
+        playbackStops: [
+          { placeId: 'changle', action: 'departure', description: '明朝船隊曾在長樂集結，等待合適的風向出海。' },
+          { placeId: 'malacca', action: 'passing', description: '船隊曾停靠馬六甲。商船常經這一帶往來南海和印度洋。' },
+          { placeId: 'calicut', action: 'arrival', description: '船隊到訪印度西南岸的古里。這座商港是早期遠航的主要目的地之一。' },
+        ],
         description: '示意早期航行所到的中國沿海、東南亞和印度港口。船隊分多次出航，各次停靠地點有所不同。',
       },
       {
@@ -25,6 +30,10 @@ export const earlyMaps = {
         points: [
           'aden', [45.34, 12.53], [48.4, 12.33], [51.1, 12.23], [52.39, 11.31],
           [51.22, 8.0], [48.76, 4.6], [45.55, 1.54], [43.9, -0.16], [42.1, -2.0], 'malindi',
+        ],
+        playbackStops: [
+          { placeId: 'aden', action: 'departure', description: '第五次航行期間，船隊由亞丁一帶續往東非海岸。' },
+          { placeId: 'malindi', action: 'arrival', description: '船隊到訪馬林迪。這座港口位於今天的肯尼亞，是圖示航段的終點。' },
         ],
         description: '船隊在 1417–1419 年間從亞丁一帶前往東非海岸，曾到摩加迪沙、布拉瓦和馬林迪。線條只示意這一段。',
       },
@@ -45,6 +54,10 @@ export const earlyMaps = {
         name: '從沙漠鹽礦到廷巴克圖',
         kind: 'land',
         points: ['taghaza', [-4.92, 22.18], [-4.54, 20.7], [-3.88, 19.43], [-3.38, 18.1], 'timbuktu'],
+        playbackStops: [
+          { placeId: 'taghaza', action: 'departure', description: '商隊從塔加扎鹽礦一帶出發，把鹽運過撒哈拉沙漠。' },
+          { placeId: 'timbuktu', action: 'arrival', description: '商隊把鹽帶到廷巴克圖出售。這個市場也買賣黃金和手稿。' },
+        ],
         description: '商隊由塔加扎一帶把鹽運到廷巴克圖出售。線條表示兩地之間的貿易方向，實際路線會隨水源和季節而變。',
       },
     ],
@@ -69,6 +82,11 @@ export const earlyMaps = {
           [-15.31, 28.17], [-15.62, 27.68], [-16.7, 27.73], 'gomera', [-17.23, 27.96],
           [-25, 27.6], [-40, 26.9], [-55, 25.8], [-67, 25.5], [-72, 24.41], [-74.26, 24.21], 'guanahani',
         ],
+        playbackStops: [
+          { placeId: 'palos', action: 'departure', description: '1492 年，哥倫布船隊由西班牙南部的帕洛斯啟航。' },
+          { placeId: 'gomera', action: 'passing', description: '船隊先停靠加那利群島的拉戈梅拉島，其後向西橫渡大西洋。' },
+          { placeId: 'guanahani', action: 'arrival', description: '船隊登上原住民稱為瓜納哈尼的島嶼。確切島址仍有爭議。' },
+        ],
         description: '這條線由帕洛斯經加那利群島畫到加勒比海初次登陸地，依記載的主要站點示意。',
       },
     ],
@@ -88,19 +106,29 @@ export const earlyMaps = {
       {
         name: '西非沿岸往牙買加',
         kind: 'sea',
+        forced: true,
         points: [
           'ouidah', [2.10, 6.02], [-1, 3.6], [-15, 1], [-32, 4.7], [-49, 10.1], [-59, 15.2],
           [-62.4, 16.85], [-68.8, 16.0], [-74.7, 16.7], [-76.61, 17.58], [-76.89, 17.88],
           [-76.87, 17.93], [-76.83, 17.94], 'jamaica',
+        ],
+        playbackStops: [
+          { placeId: 'ouidah', action: 'departure', description: '1714 年，非洲人在維達沿岸被迫登上莎拉號，被運往牙買加。' },
+          { placeId: 'jamaica', action: 'arrival', description: '被販運的非洲人在金斯敦被迫下船，繼續受奴隸制度控制。' },
         ],
         description: '以 1714 年莎拉號從維達強迫運送被奴役者到金斯敦的航程為例，按記錄的出發及抵達地點示意跨洋航段。',
       },
       {
         name: '安哥拉往巴西',
         kind: 'sea',
+        forced: true,
         points: [
           'luanda', [13.12, -8.69], [12.89, -8.72], [12.38, -9.6], [8, -12], [-3, -15], [-16, -18], [-32, -21.5],
           [-40.5, -23.6], [-43.05, -23.10], [-43.14, -22.96], [-43.15, -22.91], 'rio',
+        ],
+        playbackStops: [
+          { placeId: 'luanda', action: 'departure', description: '許多被奴役的非洲人在羅安達被迫登船，從安哥拉被運往巴西。' },
+          { placeId: 'rio', action: 'arrival', description: '瓦隆古碼頭是 19 世紀被販運的非洲人在里約熱內盧被迫下船的地點之一。' },
         ],
         description: '羅安達和里約熱內盧之間有多次強迫跨洋運送。這條線展示其中一個常見方向，涵蓋的海域及停靠點會隨航次而變。',
       },
@@ -125,6 +153,10 @@ export const earlyMaps = {
           [79.4, 5.66], [82.81, 5.56], [88.0, 6.5], [95.0, 6.3], [98.16, 5.83],
           [100.52, 3.79], [100.85, 2.95], [101.36, 2.35], 'malacca-port',
         ],
+        playbackStops: [
+          { placeId: 'goa', action: 'departure', description: '葡萄牙艦隊由印度西岸的果阿一帶出發，前往馬六甲。' },
+          { placeId: 'malacca-port', action: 'arrival', description: '1511 年，葡萄牙艦隊抵達並攻佔馬六甲港。' },
+        ],
         description: '1511 年葡萄牙艦隊由印度一帶出發攻打馬六甲。線條示意經印度洋和海峽的航行方向，途中各站因史料而異。',
       },
     ],
@@ -144,6 +176,10 @@ export const earlyMaps = {
         name: '波托西至阿里卡的白銀陸路',
         kind: 'land',
         points: ['mint', [-66.54, -19.0], [-67.51, -18.78], [-68.42, -18.55], [-69.03, -18.28], [-69.89, -18.45], 'arica'],
+        playbackStops: [
+          { placeId: 'mint', action: 'departure', description: '波托西出產的白銀從城內運往海岸。地圖以鑄幣廠標示波托西城。' },
+          { placeId: 'arica', action: 'arrival', description: '白銀抵達阿里卡港，再由船隻沿海路轉運。' },
+        ],
         description: '殖民時期，白銀從波托西越過安第斯山區運往阿里卡，港口另向礦區轉運水銀。圖線大致沿其中一條歷史道路。',
       },
     ],
@@ -221,10 +257,15 @@ export const earlyMaps = {
       {
         name: '班達群島往巴達維亞的強迫遷徙',
         kind: 'sea',
+        forced: true,
         points: [
           'banda-neira', [129.87, -4.53], [129.75, -4.75], [127.5, -4.96], [125.2, -5.76],
           [122.15, -6.92], [120.14, -6.90], [118.0, -6.6], [114.5, -5.6], [111.55, -5.75],
           [108.35, -5.6], [106.85, -5.9], 'batavia',
+        ],
+        playbackStops: [
+          { placeId: 'banda-neira', action: 'departure', description: '部分班達居民被俘後遭強迫登船。圖上以班達奈拉島示意出發一帶。' },
+          { placeId: 'batavia', action: 'arrival', description: '被運到巴達維亞的居民，有些被強行安置在城外一帶，無法自由返回家園。' },
         ],
         description: '征服後，公司以船把部分被俘居民從班達群島送往巴達維亞。出發點取班達群島港口作示意，航線未必經過圖上的每處海域。',
       },

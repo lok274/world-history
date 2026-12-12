@@ -366,7 +366,7 @@ button { cursor: pointer; }
 .map-voyage-readout { min-height: 3.15rem; flex: 1 1 12rem; color: var(--ink); font-size: .875rem; }
 .map-voyage-readout strong, .map-voyage-readout span { display: block; }
 .map-voyage-readout strong { font-size: .9375rem; }
-.map-boat {
+.map-route-marker {
   position: absolute;
   top: 0;
   left: 0;
@@ -381,20 +381,34 @@ button { cursor: pointer; }
   box-shadow: 0 1px 6px #56382566;
   pointer-events: none;
 }
-.map-boat span { position: relative; width: 1.3rem; height: 1.3rem; }
-.map-boat[data-west] span { scale: -1 1; }
-.map-boat span::before, .map-boat span::after { position: absolute; content: ""; }
-.map-boat span::before {
+.map-route-marker span { position: relative; width: 1.3rem; height: 1.3rem; }
+.map-route-marker[data-kind="sea"][data-west] span { scale: -1 1; }
+.map-route-marker span::before, .map-route-marker span::after { position: absolute; content: ""; }
+.map-route-marker[data-kind="sea"] span::before {
   inset: 0 .2rem .44rem;
   background: #975232;
   clip-path: polygon(46% 0, 100% 92%, 54% 92%, 54% 100%, 45% 100%, 45% 83%, 0 83%);
 }
-.map-boat span::after {
+.map-route-marker[data-kind="sea"] span::after {
   inset: auto 0 .04rem;
   height: .43rem;
   background: #493625;
   clip-path: polygon(0 10%, 100% 0, 77% 100%, 26% 100%);
 }
+.map-route-marker:not([data-kind="sea"]) span::before {
+  inset: .22rem;
+  rotate: 45deg;
+  border-radius: .1rem;
+  background: #975232;
+}
+.map-route-marker:not([data-kind="sea"]) span::after {
+  inset: .5rem;
+  border-radius: 50%;
+  background: #ffedc9;
+}
+.map-route-marker[data-kind="forced"] { border-color: #465c52; background: #f4f0e6; }
+.map-route-marker[data-kind="forced"] span::before { background: #465c52; }
+.map-route-marker[data-kind="forced"] span::after { background: #f4f0e6; }
 .map-pin {
   position: absolute;
   z-index: 1;
