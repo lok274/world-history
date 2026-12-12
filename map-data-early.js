@@ -175,6 +175,11 @@ export const earlyMaps = {
           [-114.2, 25.8], [-110.6, 21.4], [-106.1, 18.5], [-103.2, 17.1], [-100.05, 16.49],
           [-99.91, 16.77], 'acapulco',
         ],
+        playbackStops: [
+          { placeId: 'manila', action: 'departure', description: '帆船可從馬尼拉灣內的甲米地港啟航，載着亞洲貨物出海。' },
+          { placeId: 'san-bernardino', action: 'passing', description: '帆船穿過海峽，離開菲律賓群島，駛入太平洋。' },
+          { placeId: 'acapulco', action: 'arrival', description: '帆船抵達墨西哥西岸，在港口卸下絲綢、瓷器等亞洲貨物。' },
+        ],
         description: '帆船離開菲律賓後多向北尋找西風，再橫跨北太平洋，沿北美西岸南下到墨西哥。這是後來常用的航線示意。',
       },
       {
@@ -190,11 +195,18 @@ export const earlyMaps = {
           [121.71, 13.38], [121.48, 13.54], [121.08, 13.58], [120.67, 13.69], [120.46, 13.75],
           [120.33, 14.04], [120.49, 14.30], [120.65, 14.34], 'manila',
         ],
+        playbackStops: [
+          { placeId: 'acapulco', action: 'departure', description: '帆船載着美洲白銀，從墨西哥西岸啟航。' },
+          { placeId: 'guam', action: 'supplies', description: '西行帆船可在關島近岸向查莫羅人換取食水和水果。' },
+          { placeId: 'san-bernardino', action: 'passing', description: '帆船由太平洋穿過海峽，駛入菲律賓群島水域。' },
+          { placeId: 'manila', action: 'arrival', description: '帆船返回馬尼拉灣，美洲白銀由此進入亞洲貿易網。' },
+        ],
         description: '西行主要借助較低緯度的信風，帆船可經關島一帶補給，再到菲律賓。海上天氣和不同年代的做法會改變行程。',
       },
     ],
     sources: [
       { label: 'Guampedia｜帆船東行與西行的停靠點', url: 'https://www.guampedia.com/stops-along-the-manila-galleon-trade-route/' },
+      { label: 'UNESCO 世界遺產中心｜馬尼拉灣與甲米地港', url: 'https://whc.unesco.org/en/tentativelists/6718/' },
       { label: '西班牙海軍海事史研究所｜跨太平洋航線圖', url: 'https://armada.defensa.gob.es/archivo/mardigitalrevistas/cuadernosihcn/66cuaderno/CM66.pdf#page=41' },
       { label: '《海事考古學期刊》｜馬里亞納群島與馬尼拉帆船', url: 'https://link.springer.com/article/10.1007/s11457-026-09519-0' },
     ],

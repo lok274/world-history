@@ -41,7 +41,7 @@ function renderEvent(event) {
   const mapSlot = row.querySelector(".event-map-slot");
   details.addEventListener("toggle", () => {
     if (!details.open || mapSlot.hasChildNodes()) return;
-    const map = makeEventMap(event.id);
+    const map = makeEventMap(event.id, details);
     if (map) mapSlot.append(map);
   });
   const status = row.querySelector(".copy-status");

@@ -340,6 +340,61 @@ button { cursor: pointer; }
 .map-stage.is-panning { cursor: grabbing; }
 .map-stage canvas, .map-markers { position: absolute; inset: 0; pointer-events: none; }
 .map-stage canvas { width: 100%; height: 100%; }
+.map-playback {
+  display: grid;
+  gap: .7rem;
+  margin-bottom: .7rem;
+  padding: .75rem;
+  border: 1px solid #c7d2c5;
+  border-radius: .35rem;
+  background: #e6ede3;
+}
+.map-playback h4 { margin: 0 0 .35rem; font-size: .875rem; }
+.map-playback-controls { display: flex; flex-wrap: wrap; align-items: start; gap: .65rem .8rem; }
+.map-play {
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: .4rem .65rem;
+  border: 1px solid #294e40;
+  border-radius: .3rem;
+  background: #294e40;
+  color: #fffdf8;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.map-play:hover { background: #1c392d; }
+.map-voyage-readout { min-height: 3.15rem; flex: 1 1 12rem; color: var(--ink); font-size: .875rem; }
+.map-voyage-readout strong, .map-voyage-readout span { display: block; }
+.map-voyage-readout strong { font-size: .9375rem; }
+.map-boat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  border: 2px solid #975232;
+  border-radius: 50%;
+  background: #ffedc9;
+  box-shadow: 0 1px 6px #56382566;
+  pointer-events: none;
+}
+.map-boat span { position: relative; width: 1.3rem; height: 1.3rem; }
+.map-boat[data-west] span { scale: -1 1; }
+.map-boat span::before, .map-boat span::after { position: absolute; content: ""; }
+.map-boat span::before {
+  inset: 0 .2rem .44rem;
+  background: #975232;
+  clip-path: polygon(46% 0, 100% 92%, 54% 92%, 54% 100%, 45% 100%, 45% 83%, 0 83%);
+}
+.map-boat span::after {
+  inset: auto 0 .04rem;
+  height: .43rem;
+  background: #493625;
+  clip-path: polygon(0 10%, 100% 0, 77% 100%, 26% 100%);
+}
 .map-pin {
   position: absolute;
   z-index: 1;
@@ -421,6 +476,7 @@ footer { border-top: 1px solid var(--line); background: #eeede4; }
   .event-card summary { padding: .85rem; gap: .65rem; }
   .event-content { padding-inline: .85rem; }
   .event-map { margin-inline: -.35rem; padding-inline: .55rem; }
+  .map-voyage-readout { min-height: 4.5rem; }
   .map-options:has(.map-route-options:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
   .explanation, .event-links { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .footer-inner { flex-direction: column; }

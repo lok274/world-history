@@ -1,9 +1,11 @@
 import { land } from "./assets/world-land.js";
 import { earlyMaps } from "./map-data-early.js";
 import { lateMaps } from "./map-data-late.js";
+import { buildPlayback } from "./route-playback.js";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
 const routeColors = { sea: "#17736c", land: "#a04b31", mixed: "#68538d" };
+const stopActions = { departure: "啟航", passing: "途經", supplies: "補給", arrival: "抵達" };
 const range = (value, min, max) => Math.max(min, Math.min(max, value));
 
 function longitudeNear(lon, reference) {
@@ -53,7 +55,7 @@ function button(label, className) {
   return element;
 }
 
-export function makeEventMap(id) {
+export function makeEventMap(id, disclosure) {
   const data = eventMaps[id];
   if (!data) return null;
   const panel = document.querySelector("#map-template").content.firstElementChild.cloneNode(true);
@@ -63,6 +65,11 @@ export function makeEventMap(id) {
   const markers = stage.querySelector(".map-markers");
   const placesList = panel.querySelector(".map-places");
   const routeList = panel.querySelector(".map-routes");
+  const routeGroup = panel.querySelector(".map-route-options");
+  const playbackPanel = panel.querySelector(".map-playback");
+  const playButton = panel.querySelector(".map-play");
+  const readout = panel.querySelector(".map-voyage-readout");
+  const boat = panel.querySelector(".map-boat");
   const zoomIn = panel.querySelector(".map-zoom-in");
   const zoomOut = panel.querySelector(".map-zoom-out");
   const resetView = panel.querySelector(".map-reset");
@@ -76,7 +83,13 @@ export function makeEventMap(id) {
       return [place.lon, place.lat];
     });
     const line = routeLine(points);
-    return { ...route, points, line, bounds: boundsOf(line) };
+    const stops = route.playbackStops?.map(({ placeId, action, description }) => ({
+      index: route.points.indexOf(placeId),
+      place: { ...places.get(placeId), description },
+      action,
+    }));
+    const playback = stops ? buildPlayback(line, stops, { stopMs: 3200 }) : null;
+    return { ...route, points, line, bounds: boundsOf(line), playback };
   });
   const coordinates = [...data.places.map(({ lon, lat }) => [lon, lat]), ...routes.flatMap(route => route.points)];
   const extent = eventBounds(coordinates);
@@ -89,6 +102,14 @@ export function makeEventMap(id) {
   let requestedFrame = 0;
   let selected = null;
   let pointer = null;
+  let playbackRoute = context ? routes.find(route => route.playback) : null;
+  let playbackFrame = null;
+  let boatFrame = null;
+  let lastCue = null;
+  let elapsed = 0;
+  let startedAt = null;
+  let playbackRequest = 0;
+  const reducedMotion = playbackRoute ? matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   const pins = data.places.map((place, index) => {
     const marker = button(String(index + 1), "map-pin");
@@ -104,13 +125,23 @@ export function makeEventMap(id) {
   const routeOptions = routes.map(route => {
     const option = button(route.name, "map-option map-route");
     option.style.setProperty("--route-color", routeColors[route.kind]);
-    option.addEventListener("click", () => select("route", route));
+    option.addEventListener("click", () => {
+      if (playbackRoute && route.playback) {
+        if (route !== playbackRoute) {
+          playbackRoute = route;
+          resetPlayback();
+        }
+        if (route !== selected?.item) select("route", route);
+      } else {
+        select("route", route);
+      }
+    });
     routeList.append(option);
     return { route, option };
   });
-  panel.querySelector(".map-route-options").hidden = !routes.length;
+  routeGroup.hidden = !routes.length;
   panel.querySelector(".map-note").textContent = routes.length
-    ? "地點以現今座標定位，虛線為依史料編繪的路線示意。"
+    ? "地點以現今座標定位，虛線為依史料編繪的路線示意。" + (playbackRoute ? "播放時間經過壓縮。" : "")
     : "此事件以相關地點呈現。地點以現今座標定位。";
 
   for (const source of [...data.sources, {
@@ -150,7 +181,7 @@ export function makeEventMap(id) {
       option.setAttribute("aria-pressed", pressed);
     }
     for (const { route, option } of routeOptions) {
-      option.setAttribute("aria-pressed", String(route === selected?.item));
+      option.setAttribute("aria-pressed", String(route === (playbackRoute ?? selected?.item)));
     }
     description.replaceChildren();
     if (selected) {
@@ -161,6 +192,103 @@ export function makeEventMap(id) {
       description.textContent = routes.length ? "點選地點或路線，查看它與事件的關係。" : "點選地點，查看它與事件的關係。";
     }
     scheduleDraw();
+  }
+
+  function showCue(key, title, text = "") {
+    if (key === lastCue) return;
+    lastCue = key;
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+    readout.replaceChildren(heading);
+    if (text) {
+      const body = document.createElement("span");
+      body.textContent = text;
+      readout.append(body);
+    }
+  }
+
+  function paintBoat() {
+    if (!boatFrame || !width || !height) {
+      boat.hidden = true;
+      return;
+    }
+    const [x, y] = project(longitudeNear(boatFrame.lon, view.lon), boatFrame.lat);
+    boat.hidden = x < 0 || x > width || y < 0 || y > height;
+    boat.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+    boat.toggleAttribute("data-west", Math.cos(boatFrame.angle) < 0);
+  }
+
+  function showPlaybackFrame(frame) {
+    playbackFrame = frame;
+    if (!reducedMotion.matches || frame.stop) {
+      boatFrame = frame;
+      paintBoat();
+    }
+    if (frame.stop) {
+      const { action, place } = frame.stop;
+      showCue(frame.stop, `${stopActions[action]} · ${place.name}`, place.description);
+    } else {
+      showCue("sailing", "航行中", reducedMotion.matches ? "船隻會在下一個沿途地點更新位置。" : "");
+    }
+  }
+
+  function pausePlayback() {
+    if (startedAt === null) return;
+    cancelAnimationFrame(playbackRequest);
+    startedAt = null;
+    playButton.textContent = "繼續播放";
+    if (!playbackFrame.stop) showCue("paused", "已暫停");
+  }
+
+  function resetPlayback() {
+    pausePlayback();
+    elapsed = 0;
+    playbackFrame = null;
+    boatFrame = null;
+    paintBoat();
+    playButton.textContent = "播放";
+    showCue("ready", "沿途地點", "選擇東行或西行，跟着帆船探索沿途地點。");
+  }
+
+  function tickPlayback(timestamp) {
+    elapsed = Math.max(0, timestamp - startedAt);
+    showPlaybackFrame(playbackRoute.playback.frameAt(elapsed));
+    if (playbackFrame.finished) {
+      startedAt = null;
+      playButton.textContent = "重播";
+    } else {
+      playbackRequest = requestAnimationFrame(tickPlayback);
+    }
+  }
+
+  if (playbackRoute) {
+    playbackPanel.prepend(routeGroup);
+    playbackPanel.hidden = false;
+    resetPlayback();
+    playButton.addEventListener("click", () => {
+      if (startedAt !== null) {
+        pausePlayback();
+        return;
+      }
+      if (!playbackFrame || playbackFrame.finished) {
+        elapsed = 0;
+        Object.assign(view, home, { zoom: 1 });
+        scheduleDraw();
+      }
+      showPlaybackFrame(playbackRoute.playback.frameAt(elapsed));
+      startedAt = performance.now() - elapsed;
+      playButton.textContent = "暫停";
+      playbackRequest = requestAnimationFrame(tickPlayback);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pausePlayback();
+    });
+    disclosure.addEventListener("toggle", () => {
+      if (!disclosure.open) pausePlayback();
+    });
+    disclosure.querySelector("summary").addEventListener("click", () => {
+      if (disclosure.open) pausePlayback();
+    });
   }
 
   function trace(line, turn) {
@@ -176,7 +304,10 @@ export function makeEventMap(id) {
     requestedFrame = 0;
     width = stage.clientWidth;
     height = stage.clientHeight;
-    if (!width || !height) return;
+    if (!width || !height) {
+      pausePlayback();
+      return;
+    }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pixelWidth = Math.round(width * dpr);
     const pixelHeight = Math.round(height * dpr);
@@ -235,7 +366,7 @@ export function makeEventMap(id) {
       });
     }
     context.lineCap = "round";
-    const activeRoute = selected?.type === "route" ? selected.item : null;
+    const activeRoute = playbackRoute ?? (selected?.type === "route" ? selected.item : null);
     for (const route of routes) {
       context.globalAlpha = activeRoute && activeRoute !== route ? 0.28 : 1;
       context.lineWidth = activeRoute === route ? 3.5 : 2.5;
@@ -261,6 +392,7 @@ export function makeEventMap(id) {
     }
     zoomIn.disabled = view.zoom >= 4;
     zoomOut.disabled = view.zoom <= 0.65;
+    if (boatFrame) paintBoat();
   }
 
   function zoom(factor) {
@@ -314,6 +446,7 @@ export function makeEventMap(id) {
     stage.hidden = true;
     panel.querySelector(".map-actions").hidden = true;
   }
-  select();
+  if (playbackRoute) select("route", playbackRoute);
+  else select();
   return panel;
 }

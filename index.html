@@ -165,9 +165,16 @@
             <button type="button" class="map-reset">重設視野</button>
           </div>
         </div>
+        <div class="map-playback" hidden>
+          <div class="map-playback-controls">
+            <button type="button" class="map-play">播放</button>
+            <div class="map-voyage-readout" role="status" aria-atomic="true"></div>
+          </div>
+        </div>
         <div class="map-stage" tabindex="0" role="group" aria-label="地圖，可拖曳或用方向鍵移動">
           <canvas aria-hidden="true"></canvas>
           <div class="map-markers"></div>
+          <div class="map-boat" aria-hidden="true" hidden><span></span></div>
         </div>
         <div class="map-options">
           <div>
