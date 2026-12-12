@@ -2,9 +2,9 @@ import { events } from "./events.js?v=evidence-1";
 import { makeEventMap } from "./event-map.js?v=evidence-1";
 import { makeEvidenceDisclosure } from "./evidence-ui.js?v=evidence-1";
 import { renderQuestion } from "./question-ui.js?v=people-1";
-import { figuresByEvent } from "./figures.js?v=people-1";
-import "./regional-history.js?v=people-1";
-import "./people-ui.js?v=people-1";
+import { figuresByEvent } from "./figures.js?v=regions-seven-1";
+import "./regional-history.js?v=regions-seven-1";
+import "./people-ui.js?v=regions-seven-1";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");

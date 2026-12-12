@@ -1,8 +1,8 @@
 import { events } from "./events.js?v=evidence-1";
-import { regionalHistories } from "./regional-history-data.js?v=people-1";
+import { regionalHistories } from "./regional-history-data.js?v=regions-seven-1";
 import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=evidence-1";
 import { renderQuestion } from "./question-ui.js?v=people-1";
-import { figures } from "./figures.js?v=people-1";
+import { figures } from "./figures.js?v=regions-seven-1";
 
 const regions = [
   ["east-asia", "東亞"],

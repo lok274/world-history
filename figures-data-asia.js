@@ -180,7 +180,7 @@ export const figuresAsia = [
       sourceIds: ['mah-openstax', 'mah-springer']
     },
     relatedEvents: [{ id: 'malacca', relation: 'direct' }],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: 'southeast-asia-malacca-1511', relation: 'direct' }],
     sources: [
       { id: 'mah-openstax', label: 'OpenStax《世界史》：馬六甲蘇丹國', url: 'https://openstax.org/books/world-history-volume-2/pages/2-2-the-malacca-sultanate', kind: 'research', locator: 'European Malacca' },
       { id: 'mah-springer', label: 'Springer：葡萄牙時期馬六甲的跨文化研究', url: 'https://link.springer.com/chapter/10.1007/978-981-96-3608-2_16', kind: 'research', locator: '第 16.3 節，關於港口與蘇丹國的區分' }
@@ -226,7 +226,7 @@ export const figuresAsia = [
       sourceIds: ['dip-unesco', 'dip-nomination']
     },
     relatedEvents: [],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: 'southeast-asia-java-war', relation: 'direct' }],
     sources: [
       { id: 'dip-unesco', label: 'UNESCO 世界記憶名錄：《迪波內戈羅編年史》', url: 'https://www.unesco.org/en/memory-world/babad-diponegoro-or-autobiographical-chronicle-prince-diponegoro-1785-1855-javanese-nobleman', kind: 'reference', locator: '名錄頁，原稿說明及館藏位置' },
       { id: 'dip-nomination', label: 'UNESCO 世界記憶名錄申報文件', url: 'https://media.unesco.org/sites/default/files/webform/mow001/indonesia_netherlands_babad_diponegoro.pdf', kind: 'research', locator: '第 1–2、10–11 頁；由印尼與荷蘭機構提交' }
@@ -273,7 +273,7 @@ export const figuresAsia = [
       sourceIds: ['shah-archive', 'shah-openstax']
     },
     relatedEvents: [{ id: 'bengal-diwani', relation: 'direct' }],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: 'south-asia-bengal-diwani', relation: 'direct' }],
     sources: [
       { id: 'shah-archive', label: '印度國家檔案館：1765 年沙阿・阿拉姆敕令英文抄本目錄', url: 'https://nationalarchives.nic.in/sites/default/files/2026-01/34.%20Our%20Heritage.pdf#page=5', kind: 'reference', locator: 'Public Records，第 5 頁，Farman of Emperor Shah Alam' },
       { id: 'shah-bl', label: '英國圖書館：1765 年迪瓦尼授權紀念畫目錄', url: 'https://searcharchives.bl.uk/catalog/032-003264600', kind: 'reference', locator: 'Foster 29；目錄說明畫作並非事件真實場景' },
@@ -320,7 +320,7 @@ export const figuresAsia = [
       sourceIds: ['beg-rct']
     },
     relatedEvents: [],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: 'south-asia-1857', relation: 'direct' }],
     sources: [
       { id: 'beg-rct', label: '英國皇家收藏信託：哈茲拉特・瑪哈爾畫像與 1858 年公告', url: 'https://www.rct.uk/collection/publications/eastern-encounters/wajid-ali-shah-receives-hazrat-mahal', kind: 'primary', locator: 'Ishqnama 畫作 RCIN 1005035；附研究說明與宣言節錄' },
       { id: 'beg-cambridge', label: '劍橋大學出版社：維多利亞女王 1858 年公告研究', url: 'https://www.cambridge.org/core/journals/victorian-literature-and-culture/article/queens-urdu-translating-colonial-secularity-in-victorias-1858-proclamation/FEDAAA206FC297608EBD643A088C1022', kind: 'research', locator: 'The Queen’s Urdu，關於 Begum Hazrat Mahal 的段落' },
@@ -366,7 +366,7 @@ export const figuresAsia = [
       sourceIds: ['sul-tughra']
     },
     relatedEvents: [],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: 'west-asia-suleiman', relation: 'direct' }],
     sources: [
       { id: 'sul-met-empire', label: '大都會藝術博物館：奧斯曼帝國教材', url: 'https://www.metmuseum.org/it/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two/the-ottoman-empire', kind: 'research', locator: 'The Ottoman Empire，蘇萊曼一世段落' },
       { id: 'sul-met-age', label: '大都會藝術博物館：蘇萊曼的時代', url: 'https://www.metmuseum.org/fr/essays/the-age-of-suleyman-the-magnificent-r-1520-1566', kind: 'research', locator: 'The Age of Süleyman' },

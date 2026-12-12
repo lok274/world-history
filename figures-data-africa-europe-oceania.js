@@ -39,7 +39,7 @@ export const figuresAfricaEuropeOceania = [
       sourceIds: ["unesco-tomb", "met-chronology"],
     },
     relatedEvents: [{ id: "songhai", relation: "direct" }],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: "africa-songhai", relation: "direct" }],
     sources: [
       { id: "met-chronology", label: "大都會藝術博物館｜西非 1400–1600 年年表", url: "https://artistproject.metmuseum.org/toah/ht/08/afu.html", kind: "research", locator: "宋海 1465–1591；阿斯基亞 1493–1528" },
       { id: "met-sahel", label: "大都會藝術博物館｜薩赫勒藝術與帝國", url: "https://www.metmuseum.org/ko/exhibitions/sahel-art-empire-sahara/inside-the-exhibition", kind: "research", locator: "Songhay Empire 段落" },
@@ -87,7 +87,7 @@ export const figuresAfricaEuropeOceania = [
       sourceIds: ["smithsonian-painting", "open-adwa", "dw-taytu"],
     },
     relatedEvents: [{ id: "adwa", relation: "direct" }],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: "africa-adwa", relation: "direct" }],
     sources: [
       { id: "open-adwa", label: "英國開放大學｜阿杜瓦戰役與反殖民抵抗", url: "https://www.open.edu/openlearn/mod/oucontent/view.php?id=142149&section=2", kind: "research", locator: "Resisting colonisation 段落" },
       { id: "smithsonian-painting", label: "史密森尼學會｜阿杜瓦戰役畫作館藏", url: "https://www.si.edu/object/nmnhanthropology_8378154", kind: "primary", locator: "館藏圖像" },
@@ -134,7 +134,10 @@ export const figuresAfricaEuropeOceania = [
       sourceIds: ["kcl-journal", "loc-journal"],
     },
     relatedEvents: [{ id: "caribbean-1492", relation: "direct" }],
-    relatedMilestones: [{ id: "americas-caribbean-contact", relation: "direct" }],
+    relatedMilestones: [
+      { id: "americas-caribbean-contact", relation: "direct" },
+      { id: "europe-atlantic-expansion", relation: "direct" },
+    ],
     sources: [
       { id: "loc-columbus", label: "美國國會圖書館｜哥倫布：人物與傳說", url: "https://wwws.loc.gov/exhibits/1492/columbus.html", kind: "research", locator: "Christopher Columbus: Man and Myth" },
       { id: "loc-americas", label: "美國國會圖書館｜1492 年的美洲與歐洲接觸", url: "https://wwws.loc.gov/exhibits/1492/", kind: "research", locator: "展覽概覽與美洲原住民章節" },
@@ -182,7 +185,7 @@ export const figuresAfricaEuropeOceania = [
       sourceIds: ["cnrs-suez", "bnf-suez"],
     },
     relatedEvents: [{ id: "suez", relation: "direct" }],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: "africa-suez", relation: "direct" }],
     sources: [
       { id: "cnrs-suez", label: "法國國家科學研究中心｜蘇伊士運河歷史訪談", url: "https://news.cnrs.fr/articles/the-turbulent-history-of-the-suez-canal", kind: "research", locator: "1854 年特許、施工勞動與死亡數字、1875 年賣股" },
       { id: "bnf-suez", label: "法國國家圖書館｜蘇伊士運河專題", url: "https://heritage.bnf.fr/bibliothequesorient/canal-suez", kind: "research", locator: "工程前史、1869 年開幕、埃及財政與主權" },
@@ -228,7 +231,7 @@ export const figuresAfricaEuropeOceania = [
       sourceIds: ["teara-tupaia", "anmm-tupaia"],
     },
     relatedEvents: [{ id: "tupaia", relation: "direct" }],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: "oceania-tupaia", relation: "direct" }],
     sources: [
       { id: "teara-tupaia", label: "紐西蘭人物傳記｜圖帕伊亞", url: "https://teara.govt.nz/en/biographies/6t2/tupaia", kind: "research", locator: "The Endeavour in the Pacific；Tupaia in New Zealand；Final days" },
       { id: "anmm-tupaia", label: "澳洲國家海事博物館｜庫克與圖帕伊亞航程", url: "https://www.sea.museum/en/learn/resource/navigators/james-cook-and-tupaia/where-did-they-go", kind: "research", locator: "Life in Tahiti；The two islands of Aotearoa" },
@@ -274,7 +277,7 @@ export const figuresAfricaEuropeOceania = [
       sourceIds: ["nzh-heke", "nzh-heke-declaration"],
     },
     relatedEvents: [{ id: "waitangi", relation: "direct" }],
-    relatedMilestones: [],
+    relatedMilestones: [{ id: "oceania-waitangi", relation: "direct" }],
     sources: [
       { id: "nzh-heke", label: "紐西蘭文化與遺產部｜霍內・赫凱", url: "https://nzhistory.govt.nz/people/hone-heke", kind: "research", locator: "簽署次序與砍旗杆" },
       { id: "nzh-heke-declaration", label: "紐西蘭文化與遺產部｜赫凱的獨立宣言簽名與書信", url: "https://nzhistory.govt.nz/politics/declaration/signatory/h%C5%8Dne-wiremu-heke-p%C5%8Dkai", kind: "research", locator: "1835 年簽名、1849 年書信摘錄" },

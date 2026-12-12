@@ -1,6 +1,6 @@
-import { figuresAsia } from "./figures-data-asia.js?v=people-1";
-import { figuresAfricaEuropeOceania } from "./figures-data-africa-europe-oceania.js?v=people-1";
-import { figuresAmericas } from "./figures-data-americas.js?v=people-1";
+import { figuresAsia } from "./figures-data-asia.js?v=regions-seven-1";
+import { figuresAfricaEuropeOceania } from "./figures-data-africa-europe-oceania.js?v=regions-seven-1";
+import { figuresAmericas } from "./figures-data-americas.js?v=regions-seven-1";
 
 export const figures = [...figuresAsia, ...figuresAfricaEuropeOceania, ...figuresAmericas];
 

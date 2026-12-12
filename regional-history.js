@@ -1,6 +1,6 @@
-import { regionalHistories } from "./regional-history-data.js?v=people-1";
+import { regionalHistories } from "./regional-history-data.js?v=regions-seven-1";
 import { makeSourceList } from "./evidence-ui.js?v=regions-1";
-import { figuresByMilestone } from "./figures.js?v=people-1";
+import { figuresByMilestone } from "./figures.js?v=regions-seven-1";
 
 const root = document.querySelector("#regional-history-content");
 if (root) {

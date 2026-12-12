@@ -1,3 +1,7 @@
+import { eastAndSoutheastAsianHistories } from "./regional-history-data-east-se.js?v=regions-seven-1";
+import { southAndWestAsianHistories } from "./regional-history-data-south-west.js?v=regions-seven-1";
+import { africaEuropeOceaniaHistories } from "./regional-history-data-africa-europe-oceania.js?v=regions-seven-1";
+
 export const regionalHistories = [
   {
     id: "china",
@@ -313,4 +317,7 @@ export const regionalHistories = [
       },
     ],
   },
+  ...eastAndSoutheastAsianHistories,
+  ...southAndWestAsianHistories,
+  ...africaEuropeOceaniaHistories,
 ];
