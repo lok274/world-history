@@ -1,9 +1,9 @@
-import { appendParagraphs, readingLinks } from "./reading.js?v=reading-1";
-import { events } from "./events.js?v=reading-1";
-import { regionalHistories } from "./regional-history-data.js?v=reading-1";
-import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=reading-1";
-import { renderQuestion } from "./question-ui.js?v=reading-1";
-import { figures } from "./figures.js?v=reading-1";
+import { appendParagraphs, readingLinks } from "./reading.js?v=review-1";
+import { events } from "./events.js?v=review-1";
+import { regionalHistories } from "./regional-history-data.js?v=review-1";
+import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=review-1";
+import { renderQuestion } from "./question-ui.js?v=review-1";
+import { figures } from "./figures.js?v=review-1";
 
 const regions = [
   ["east-asia", "東亞"],

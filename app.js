@@ -1,11 +1,11 @@
-import { appendParagraphs, readingLinks } from "./reading.js?v=reading-1";
-import { events } from "./events.js?v=reading-1";
-import { makeEventMap } from "./event-map.js?v=reading-1";
-import { makeEvidenceDisclosure } from "./evidence-ui.js?v=reading-1";
-import { renderQuestion } from "./question-ui.js?v=reading-1";
-import { figuresByEvent } from "./figures.js?v=reading-1";
-import "./regional-history.js?v=reading-1";
-import "./people-ui.js?v=reading-1";
+import { appendParagraphs, readingLinks } from "./reading.js?v=review-1";
+import { events } from "./events.js?v=review-1";
+import { makeEventMap } from "./event-map.js?v=review-1";
+import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=review-1";
+import { renderQuestion } from "./question-ui.js?v=review-1";
+import { figuresByEvent } from "./figures.js?v=review-1";
+import "./regional-history.js?v=review-1";
+import "./people-ui.js?v=review-1";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");
@@ -40,9 +40,7 @@ function renderEvent(event) {
   for (const id of event.related) {
     appendLink(row.querySelector(".related-list"), byId.get(id).title, `#${id}`);
   }
-  for (const source of event.sources) {
-    appendLink(row.querySelector(".source-list"), source.label, source.url);
-  }
+  row.querySelector(".source-list").replaceWith(makeSourceList(event.sources.map(s => s.id), event.sources));
   const details = row.querySelector("details");
   const mapSlot = row.querySelector(".event-map-slot");
   row.querySelector(".event-question").textContent = event.leadQuestion;

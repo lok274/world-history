@@ -1,5 +1,8 @@
+import { sourceReviews } from "./source-reviews.js?v=review-1";
+
+const reviews = new Map(sourceReviews.map(entry => [entry.url, entry]));
 const sourceKinds = {
-  primary: "當時記錄",
+  primary: "原始史料或譯文",
   research: "研究與博物館",
   reference: "參考資料",
 };
@@ -26,6 +29,15 @@ export function makeSourceList(sourceIds, sources) {
         locator.textContent = source.locator;
         item.append(locator);
       }
+      const review = reviews.get(source.url);
+      if (review?.status === "partial") {
+        const limit = document.createElement("p");
+        limit.className = "source-limit";
+        const title = document.createElement("strong");
+        title.textContent = "只核對到部分資料";
+        limit.append(title, review.note);
+        item.append(limit);
+      }
     }
     list.append(item);
   }
@@ -39,7 +51,7 @@ export function makeEvidenceDisclosure(claims, sources, label = "查看依據") 
   const disclosure = document.createElement("details");
   disclosure.className = "evidence-disclosure";
   const heading = document.createElement("summary");
-  heading.textContent = `${label}（${claims.length} 項）${claims.some(claim => claim.caveat) ? " · 有待考證" : ""}`;
+  heading.textContent = `${label}（${claims.length} 項）`;
   const list = document.createElement("ul");
   list.className = "evidence-claims";
 
@@ -52,19 +64,26 @@ export function makeEvidenceDisclosure(claims, sources, label = "查看依據") 
     const note = document.createElement("p");
     note.textContent = claim.note;
     detail.append(claimHeading, note);
-    if (claim.caveat) {
-      const caveat = document.createElement("p");
-      caveat.className = "evidence-caveat";
-      const label = document.createElement("strong");
-      label.textContent = "仍難確定的地方";
-      caveat.append(label, claim.caveat);
-      detail.append(caveat);
-    }
     detail.append(makeSourceList(claim.sourceIds, sources));
     item.append(detail);
     list.append(item);
   }
 
   disclosure.append(heading, list);
-  return disclosure;
+  const caveats = [...new Set(claims.map(claim => claim.caveat).filter(Boolean))];
+  if (!caveats.length) return disclosure;
+
+  const group = document.createElement("div");
+  const notice = document.createElement("aside");
+  notice.className = "evidence-caveat";
+  const title = document.createElement("strong");
+  title.textContent = "不同說法與史料限制";
+  notice.append(title);
+  for (const caveat of caveats) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = caveat;
+    notice.append(paragraph);
+  }
+  group.append(notice, disclosure);
+  return group;
 }

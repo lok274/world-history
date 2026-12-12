@@ -1,8 +1,8 @@
-import { appendParagraphs, readingLinks } from "./reading.js?v=reading-1";
-import { regionalHistories } from "./regional-history-data.js?v=reading-1";
-import { makeSourceList } from "./evidence-ui.js?v=reading-1";
-import { figuresByMilestone } from "./figures.js?v=reading-1";
-import { renderRegionDiagram } from "./region-diagram.js?v=reading-1";
+import { appendParagraphs, readingLinks } from "./reading.js?v=review-1";
+import { regionalHistories } from "./regional-history-data.js?v=review-1";
+import { makeSourceList } from "./evidence-ui.js?v=review-1";
+import { figuresByMilestone } from "./figures.js?v=review-1";
+import { renderRegionDiagram } from "./region-diagram.js?v=review-1";
 
 export function renderRegion(region, titleLevel = 1) {
     const article = document.createElement("article");
@@ -76,7 +76,7 @@ export function renderRegion(region, titleLevel = 1) {
           const caveat = document.createElement("p");
           caveat.className = "regional-caveat";
           const label = document.createElement("strong");
-          label.textContent = "史料與用詞提示";
+          label.textContent = "不同說法與史料限制";
           caveat.append(label, milestone.caveat);
           body.append(caveat);
         }

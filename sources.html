@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="text-scale" content="scale">
+    <meta name="theme-color" content="#152722">
+    <title>史料核對表｜世界歷史</title>
+    <link rel="stylesheet" href="./styles.css?v=review-1">
+    <script type="module" src="./sources.js?v=review-1"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#review-filters">跳至搜尋</a>
+    <header class="page-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="./" aria-label="世界歷史，返回首頁"><span class="compass" aria-hidden="true">✦</span> 世界歷史</a>
+        <nav aria-label="網站導覽">
+          <a href="./index.html#timeline">時間線</a>
+          <a href="./index.html#regional-history">地區歷史</a>
+          <a href="./index.html#people">人物故事</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap review-page">
+      <header class="section-intro">
+        <div>
+          <h1>史料核對表</h1>
+          <p class="review-date">核對日期　<time datetime="2026-12-12">2026 年 12 月 12 日</time></p>
+          <p id="review-counts"></p>
+          <p>「已核對」表示讀過與該說法相關的段落或物件說明。遇到史料之間有分歧，文章會列明不同說法及其限制。</p>
+          <p>「部分核對」表示只能讀到摘要、目錄或部分圖文。每項都列明可核實的範圍。「已替換」列出舊網址，方便追查改動。</p>
+        </div>
+      </header>
+      <search id="review-filters" aria-label="搜尋全站史料" hidden>
+        <label class="field">搜尋史料
+          <input id="review-keyword" type="search" placeholder="篇名、地區、機構或關鍵字">
+        </label>
+        <label class="field">核對情況
+          <select id="review-filter">
+            <option value="current">全部現用來源</option>
+            <option value="partial">部分核對</option>
+            <option value="checked">已核對</option>
+            <option value="replaced">已替換的舊網址</option>
+          </select>
+        </label>
+      </search>
+      <p role="status" id="review-results"></p>
+      <ol id="review-list"></ol>
+      <div class="review-paging" hidden>
+        <button type="button" id="prev-page" class="secondary-button">上一頁</button>
+        <button type="button" id="next-page" class="secondary-button">下一頁</button>
+      </div>
+      <noscript>請啟用 JavaScript 以讀取史料核對表。</noscript>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a href="./index.html#about">返回關於選編</a>
+        <a href="#top">返回頁首</a>
+      </div>
+    </footer>
+  </body>
+</html>

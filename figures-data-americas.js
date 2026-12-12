@@ -4,7 +4,7 @@ export const figuresAmericas = [
     name: '帕卡爾',
     years: '約 603–683 年',
     region: 'americas',
-    summary: '帕卡爾約十二歲登上王位，他在馬雅城邦帕倫克留下的神廟，後來成了他的陵墓。',
+    summary: '帕卡爾約十二歲登上王位，在他統治的馬雅城邦帕倫克，神廟下藏着他的墓室。',
     sections: [
       {
         heading: '處境',
@@ -24,17 +24,17 @@ export const figuresAmericas = [
       },
       {
         heading: '行動',
-        text: '帕卡爾統治期間，帕倫克大興土木，宮殿也擴建了。王室把自己的歷史刻在石頭上，留給後人。這些刻在石頭等物件上的文字叫「銘文」。\n\n城裏有一座後來成為帕卡爾陵墓的銘文神廟。建造神廟需要石匠、其他工匠和居民一起出力。在留存下來的文字中，我們卻更常讀到國王的名字。',
+        text: '帕卡爾統治期間，帕倫克大興土木，宮殿是其中一項大工程。王室把自己的歷史刻在石頭上，留給後人。這些刻在石頭等物件上的文字叫「銘文」。\n\n帕卡爾的墓室就在城裏的銘文神廟下方。建造神廟需要石匠、其他工匠和居民一起出力。在留存下來的文字中，我們卻更常讀到國王的名字。',
         evidence: [
           {
-            excerpt: '帕卡爾統治期間，帕倫克大興土木，宮殿也擴建了。',
+            excerpt: '帕卡爾統治期間，帕倫克大興土木，宮殿是其中一項大工程。',
             note: '博物館介紹帕卡爾統治時期的宮殿工程和其他建築計劃。',
             sourceIds: ['pakal-met-essay'],
           },
           {
-            excerpt: '後來成為帕卡爾陵墓的銘文神廟。',
+            excerpt: '帕卡爾的墓室就在城裏的銘文神廟下方。',
             note: '墨西哥國家人類學與歷史研究所介紹帕卡爾墓室及其考古發現。',
-            sourceIds: ['pakal-inah'],
+            sourceIds: ['pakal-inah', 'pakal-met-essay'],
           },
         ],
       },
@@ -45,7 +45,7 @@ export const figuresAmericas = [
           {
             excerpt: '1952 年，考古學家在銘文神廟裏發現了帕卡爾的墓室。',
             note: '研究所記載阿爾韋托・魯斯在 1952 年發現墓室。',
-            sourceIds: ['pakal-inah'],
+            sourceIds: ['pakal-inah', 'pakal-met-essay'],
           },
           {
             excerpt: '石刻記下王室想讓人看見的事，卻很難讓我們知道帕卡爾私下在想甚麼。',
@@ -60,7 +60,7 @@ export const figuresAmericas = [
       prompt: '從帕倫克的宮殿和神廟，可以推斷甚麼？',
       options: ['帕卡爾親手完成了宮殿的石刻', '帕卡爾在位時，王室能動員人手興建大型建築', '全城居民都支持王室的建築計劃'],
       answerIndex: 1,
-      explanation: '擴建宮殿和建造神廟都需要大量人手。現存的建築可以說明工程規模，至於居民對工程有甚麼看法，還需要其他證據。',
+      explanation: '宮殿和神廟的工程都需要大量人手。現存的建築可以說明工程規模，至於居民對工程有甚麼看法，還需要其他證據。',
       sourceIds: ['pakal-inah', 'pakal-met-essay'],
     },
     relatedEvents: [],
@@ -80,17 +80,18 @@ export const figuresAmericas = [
     sections: [
       {
         heading: '處境',
-        text: '十六世紀初，西班牙人來到今天的墨西哥。這裏有很多由不同原住民群體管治的城市。各城跟當時勢力強大的墨西加政權有各自的利益和衝突。\n\n瑪琳欽當時受到奴役，有人把她交給了西班牙人埃爾南・科爾特斯一行。她後來又有了「多娜・瑪麗娜」這個名字。\n\n她小時候叫甚麼名字？現存記錄很難確定她的原名、童年經歷，以及出生和去世的年份。今天流傳的童年故事有多少出自她本人，也很難核實。',
+        text: '十六世紀初，西班牙人來到今天的墨西哥。這裏有很多由不同原住民群體管治的城市。各城跟當時勢力強大的墨西加政權有各自的利益和衝突。\n\n1519 年，當地的瓊塔爾馬雅統治者把受到奴役的瑪琳欽交給西班牙人埃爾南・科爾特斯一行。她後來又有了「多娜・瑪麗娜」這個名字。\n\n她小時候叫甚麼名字？現存記錄很難確定她的原名、童年經歷和確切生卒年。西班牙人迪亞斯寫過她的家世，學者對這段回憶的可信程度仍有疑問。',
         evidence: [
           {
-            excerpt: '瑪琳欽當時受到奴役，有人把她交給了西班牙人埃爾南・科爾特斯一行。',
+            excerpt: '1519 年，當地的瓊塔爾馬雅統治者把受到奴役的瑪琳欽交給西班牙人埃爾南・科爾特斯一行。',
             note: '德州大學本森拉丁美洲館藏展覽記述瑪琳欽受到奴役，以及被交給西班牙人的經過。',
             sourceIds: ['malintzin-ut'],
           },
           {
-            excerpt: '現存記錄很難確定她的原名、童年經歷，以及出生和去世的年份。',
-            note: '美國歷史學會介紹了瑪琳欽的原名、早年經歷和去世時間有哪些疑問。',
-            sourceIds: ['malintzin-aha'],
+            excerpt: '現存記錄很難確定她的原名、童年經歷和確切生卒年。',
+            note: '美國歷史學會比較了迪亞斯的回憶、書信和其他人對她身世的看法。',
+            sourceIds: ['malintzin-aha', 'malintzin-diaz'],
+            caveat: '迪亞斯有自己的判斷，沒有瑪琳欽的自述可以核對。',
           },
         ],
       },
@@ -152,17 +153,18 @@ export const figuresAmericas = [
     sections: [
       {
         heading: '處境',
-        text: '杜桑出生在法國殖民地聖多明各，一出生就受到奴役。他後來獲得自由，卻曾租地經營咖啡種植園，讓受奴役的人替他工作。\n\n1791 年，聖多明各北部受奴役的人發動大規模起義，反抗殖民統治和種植園制度。在這場革命中，杜桑的立場也有了變化。\n\n杜桑後來成為革命領袖之一，推動革命的還有許多起義者。法國、西班牙和英國先後捲入戰事。白人殖民者、已經自由的有色人種和起義者之間，也多次改變結盟關係。',
+        text: '杜桑出生在法國殖民地聖多明各，一出生就受到奴役。他後來獲得自由。公證文件顯示，他很可能曾租用一座靠受奴役者勞動的咖啡種植園。\n\n1791 年，聖多明各北部受奴役的人發動大規模起義，反抗殖民統治和種植園制度。在這場革命中，杜桑的立場也有了變化。\n\n杜桑後來成為革命領袖之一，推動革命的還有許多起義者。法國、西班牙和英國先後捲入戰事。白人殖民者、已經自由的有色人種和起義者之間，也多次改變結盟關係。',
         evidence: [
           {
             excerpt: '杜桑出生在法國殖民地聖多明各，一出生就受到奴役。',
-            note: '史密森尼非裔美國人歷史與文化國家博物館的人物介紹記載杜桑出生時受到奴役。',
+            note: '格雷欣學院的歷史講座介紹杜桑在聖多明各的種植園出生時受到奴役。',
             sourceIds: ['toussaint-smithsonian'],
           },
           {
-            excerpt: '曾租地經營咖啡種植園，讓受奴役的人替他工作。',
-            note: '博物館也記載杜桑獲得自由後，曾租地經營咖啡種植園，使用受奴役者的勞力。',
+            excerpt: '公證文件顯示，他很可能曾租用一座靠受奴役者勞動的咖啡種植園。',
+            note: '講座介紹了研究者從公證記錄找到的租用種植園線索。',
             sourceIds: ['toussaint-smithsonian'],
+            caveat: '研究者根據公證記錄推斷租用情況，沒有據此推斷杜桑對奴隸制度的一貫立場。',
           },
           {
             excerpt: '1791 年，聖多明各北部受奴役的人發動大規模起義，反抗殖民統治和種植園制度。',
@@ -178,12 +180,12 @@ export const figuresAmericas = [
       },
       {
         heading: '行動',
-        text: '1801 年，杜桑推動制定憲法和法律。憲法訂明政府怎樣組成、有甚麼權力。美國國會圖書館至今還保存着聖多明各當時公布的法令。\n\n他怎會有權推動立法？在此前多方交戰的日子裏，杜桑建立自己的軍事力量，逐漸控制了聖多明各。掌權後，他既要反對奴隸制度，也要處理種植園的勞動問題。各地居民未必都同意他的做法。',
+        text: '1801 年，杜桑公布新憲法，成為聖多明各的終身總督。憲法訂明政府怎樣組成、有甚麼權力。當地爭取到更大的自治權，當時仍屬法國殖民地。\n\n他怎會有權公布憲法？在此前多方交戰的日子裏，杜桑建立自己的軍事力量，逐漸控制了聖多明各。掌權後，他既要反對奴隸制度，也要處理種植園的勞動問題。各地居民未必都同意他的做法。',
         evidence: [
           {
-            excerpt: '1801 年，杜桑推動制定憲法和法律。',
-            note: '美國國會圖書館保存了 1801 年的法律原件，目錄記載法令在杜桑掌權時公布。',
-            sourceIds: ['toussaint-laws'],
+            excerpt: '1801 年，杜桑公布新憲法，成為聖多明各的終身總督。',
+            note: '美國國會圖書館保存當年公布憲法的報道，杜克大學的導讀解釋總督職權和殖民地地位。',
+            sourceIds: ['toussaint-laws', 'toussaint-duke', 'toussaint-smithsonian'],
           },
           {
             excerpt: '杜桑建立自己的軍事力量，逐漸控制了聖多明各。',
@@ -194,34 +196,35 @@ export const figuresAmericas = [
       },
       {
         heading: '影響與史料限制',
-        text: '1802 年，法國軍隊再次進攻聖多明各。杜桑被捕後押往法國，1803 年在獄中去世。其他革命者繼續抗爭，海地在 1804 年宣告獨立。\n\n想了解杜桑怎樣管治聖多明各，可以查閱當年的法令。美國的外交史則着重講述這場革命怎樣影響美國與其他地方的關係。\n\n兩種記錄裏，農民、士兵和受奴役者本人的聲音都有限。要知道他們怎樣看待杜桑的政策，還得找更多親歷者的記錄。',
+        text: '1802 年，法國軍隊再次進攻聖多明各。杜桑被捕後押往法國，1803 年在獄中去世。其他革命者繼續抗爭，海地在 1804 年宣告獨立。\n\n想了解杜桑怎樣管治聖多明各，可以查閱當年公布憲法的報道。美國的外交史則着重講述這場革命怎樣影響美國與其他地方的關係。\n\n兩種記錄裏，農民、士兵和受奴役者本人的聲音都有限。要知道他們怎樣看待杜桑的政策，還得找更多親歷者的記錄。',
         evidence: [
           {
             excerpt: '杜桑被捕後押往法國，1803 年在獄中去世。',
-            note: '國會圖書館的目錄記載杜桑被押到法國，1803 年在獄中去世。',
-            sourceIds: ['toussaint-laws'],
+            note: '格雷欣學院的講座記載杜桑被押到法國，1803 年在獄中去世。',
+            sourceIds: ['toussaint-smithsonian'],
           },
           {
             excerpt: '海地在 1804 年宣告獨立。',
             note: '國會圖書館的研究指南記載海地在 1804 年宣告獨立，當時杜桑已經去世。',
-            sourceIds: ['toussaint-laws', 'toussaint-loc-guide'],
+            sourceIds: ['toussaint-smithsonian', 'toussaint-laws', 'toussaint-loc-guide'],
           },
         ],
       },
     ],
     question: {
-      prompt: '杜桑推動立法、在獄中去世和海地獨立，三件事的先後次序是甚麼？',
-      options: ['推動立法，去世，海地獨立', '推動立法，海地獨立，去世', '海地獨立，推動立法，去世'],
+      prompt: '杜桑公布憲法、在獄中去世和海地獨立，三件事的先後次序是甚麼？',
+      options: ['公布憲法，去世，海地獨立', '公布憲法，海地獨立，去世', '海地獨立，公布憲法，去世'],
       answerIndex: 0,
-      explanation: '杜桑在 1801 年推動立法，1803 年在獄中去世。到 1804 年海地宣告獨立時，繼續革命的是其他人。',
-      sourceIds: ['toussaint-laws', 'toussaint-loc-guide'],
+      explanation: '杜桑在 1801 年公布憲法，1803 年在獄中去世。到 1804 年海地宣告獨立時，繼續革命的是其他人。',
+      sourceIds: ['toussaint-smithsonian', 'toussaint-laws', 'toussaint-loc-guide'],
     },
     relatedEvents: [{ id: 'haitian-revolution', relation: 'direct' }],
     relatedMilestones: [{ id: 'americas-haiti', relation: 'direct' }],
     sources: [
-      { id: 'toussaint-smithsonian', label: '史密森尼非裔美國人歷史與文化國家博物館｜杜桑・盧維杜爾', url: 'https://nmaahc.si.edu/latinx/toussaint-louverture', kind: 'research', locator: '出生、革命與被捕段落' },
+      { id: 'toussaint-smithsonian', label: '格雷欣學院｜杜桑・盧維杜爾與海地革命', url: 'https://www.gresham.ac.uk/watch-now/toussaint-louverture', kind: 'research', locator: '講座開首及關於公證文書的段落' },
       { id: 'toussaint-state', label: '美國國務院歷史辦公室｜海地革命', url: 'https://history.state.gov/milestones/1784-1800/haitian-rev', kind: 'reference', locator: '1791 年起義與杜桑崛起段落；此頁標為已退役文章' },
-      { id: 'toussaint-laws', label: '美國國會圖書館｜1801 年聖多明各法令', url: 'https://www.loc.gov/item/2021666967/', kind: 'primary', locator: '館藏說明及原件；法令反映政府公開政策' },
+      { id: 'toussaint-duke', label: '杜克大學海地數碼圖書館｜革命與憲法', url: 'https://sites.duke.edu/haitilab/english/haitian-revolution/', kind: 'research', locator: 'Louverture 的 1801 年憲法導讀' },
+      { id: 'toussaint-laws', label: '美國國會圖書館｜1801 年公布聖多明各憲法的報道', url: 'https://tile.loc.gov/storage-services/service/sgp/sgpbatches/batch_dlc_forest_ver01/data/sn83045242/print/1801081001/0001.pdf#page=1', kind: 'primary', locator: '1801 年 8 月 10 日第一頁，Promulgation of the Colonial Constitution' },
       { id: 'toussaint-loc-guide', label: '美國國會圖書館｜海地館藏研究指南', url: 'https://guides.loc.gov/francophone-caribbean-collections-library-of-congress/haiti', kind: 'research', locator: '革命領袖及 1804 年獨立段落' },
     ],
   },
@@ -234,7 +237,7 @@ export const figuresAmericas = [
     sections: [
       {
         heading: '處境',
-        text: '十八世紀，西班牙統治着南美洲安第斯山區。當地的原住民要向殖民政府繳稅，還得服徭役，也就是被官員強迫去工作。這些負擔讓許多社群難以承受。\n\n何塞・加夫列爾・孔多爾坎基就生活在這裏。他為了紀念十六世紀的印加領袖圖帕克・阿馬魯，改用「圖帕克・阿馬魯二世」這個名字。兩人的名字相似，生活的年代卻相隔約兩百年。',
+        text: '十八世紀，西班牙統治着南美洲安第斯山區。當地的原住民要向殖民政府繳稅，還得服徭役，也就是被官員強迫去工作。這些負擔讓許多社群難以承受。\n\n何塞・加夫列爾・孔多爾坎基就生活在這裏。他自稱是印加人的後裔，採用「圖帕克・阿馬魯二世」這個名字。讀到「二世」時，要留意還有一位生活在十六世紀的同名印加領袖。',
         evidence: [
           {
             excerpt: '要向殖民政府繳稅，還得服徭役，也就是被官員強迫去工作。',
@@ -242,9 +245,9 @@ export const figuresAmericas = [
             sourceIds: ['tupac-bnp-micaela'],
           },
           {
-            excerpt: '他為了紀念十六世紀的印加領袖圖帕克・阿馬魯，改用「圖帕克・阿馬魯二世」這個名字。',
-            note: '秘魯文化部說明他改名是為了紀念較早的維爾卡班巴印加領袖。',
-            sourceIds: ['tupac-minculture'],
+            excerpt: '他自稱是印加人的後裔，採用「圖帕克・阿馬魯二世」這個名字。',
+            note: '秘魯文化部圖錄列出他的原名。牛津的研究導讀說明他聲稱有印加血統，因而採用印加名字。',
+            sourceIds: ['tupac-minculture', 'tupac-oxford', 'tupac-bnp-micaela'],
           },
         ],
       },
@@ -254,24 +257,25 @@ export const figuresAmericas = [
         evidence: [
           {
             excerpt: '1780 年 11 月，圖帕克・阿馬魯二世和妻子米凱拉・巴斯蒂達斯聯同其他支持者，起兵反抗西班牙殖民政府。',
-            note: '秘魯國家圖書館記載起義在 1780 年 11 月爆發，參與者包括米凱拉和其他支持者。',
-            sourceIds: ['tupac-bnp-news'],
+            note: '秘魯文化部圖錄記載 1780 年 11 月的起義。研究文章指出夫妻二人都是領袖。',
+            sourceIds: ['tupac-bnp-news', 'tupac-minculture', 'tupac-oxford'],
           },
           {
             excerpt: '從當時的書信可以看到，米凱拉負責傳遞命令，協調人手和物資。',
             note: '秘魯國會的文獻集收錄米凱拉在起義期間的文書。國家圖書館的研究分析她負責的組織工作。',
-            sourceIds: ['tupac-congress-letters', 'tupac-bnp-micaela'],
+            sourceIds: ['tupac-congress-letters', 'tupac-bnp-micaela', 'tupac-oxford'],
           },
         ],
       },
       {
         heading: '影響與史料限制',
-        text: '1781 年，殖民政府逮捕並處決了圖帕克・阿馬魯二世和米凱拉。後來，安第斯地區有人把他們奉為民族英雄。這個稱呼能告訴我們後人怎樣記住他們。\n\n當年參與起義的人又是怎樣想的？審訊記錄留下不少細節，撰寫記錄的卻是鎮壓起義的殖民官員。官員用「叛亂」等罪名指控起義者。\n\n把這些指控跟米凱拉等人的書信放在一起，就能比較官員怎樣描述起義，以及起義者自己怎樣說明行動的理由。',
+        text: '1781 年，殖民政府逮捕了圖帕克・阿馬魯二世和米凱拉，兩人在五月遭處決。資料對處決日期有一天的出入。兩人死後，其他起義者繼續反抗，直到 1783 年。\n\n當年參與起義的人又是怎樣想的？審訊記錄留下不少細節，撰寫記錄的卻是鎮壓起義的殖民官員。官員用「叛亂」等罪名指控起義者。\n\n把這些指控跟米凱拉等人的書信放在一起，就能比較官員怎樣描述起義，以及起義者自己怎樣說明行動的理由。',
         evidence: [
           {
-            excerpt: '1781 年，殖民政府逮捕並處決了圖帕克・阿馬魯二世和米凱拉。',
-            note: '秘魯國家圖書館記載兩人在 1781 年被捕和遭處決的經過。',
-            sourceIds: ['tupac-bnp-news'],
+            excerpt: '1781 年，殖民政府逮捕了圖帕克・阿馬魯二世和米凱拉，兩人在五月遭處決。',
+            note: '柏克萊的文章和秘魯的紀念圖錄都把處決日期列在 1781 年五月。',
+            sourceIds: ['tupac-bnp-news', 'tupac-minculture', 'tupac-oxford'],
+            caveat: '秘魯圖錄和柏克萊文章列作 5 月 18 日，牛津書目導言則列為 17 日。正文保留共同確認的月份。',
           },
           {
             excerpt: '審訊記錄留下不少細節，撰寫記錄的卻是鎮壓起義的殖民官員。',
@@ -292,11 +296,12 @@ export const figuresAmericas = [
     relatedEvents: [],
     relatedMilestones: [{ id: 'americas-andes-colonial', relation: 'direct' }],
     sources: [
-      { id: 'tupac-bnp-news', label: '秘魯國家圖書館｜圖帕克・阿馬魯二世起義回顧', url: 'https://www.gob.pe/institucion/bnp/noticias/861957-bnp-recuerda-gesta-historica-de-tupac-amaru-ii', kind: 'reference', locator: '1780 年起義、米凱拉及 1781 年處決段落' },
+      { id: 'tupac-bnp-news', label: '加州大學柏克萊分校｜回顧圖帕克・阿馬魯起義', url: 'https://clacs.berkeley.edu/node/1340', kind: 'reference', locator: '起義領袖、1781 年處決和後世紀念' },
       { id: 'tupac-bnp-micaela', label: '秘魯國家圖書館｜米凱拉・巴斯蒂達斯研究', url: 'https://repositoriodigital.bnp.gob.pe/bnp/recursos/2/html/micaela-bastidas/', kind: 'research', locator: '殖民徭役、1780 年起義與書信段落' },
-      { id: 'tupac-congress-letters', label: '秘魯國會｜圖帕克・阿馬魯起義文獻集第六卷', url: 'https://www.congreso.gob.pe/Docs/FondoEditorial/bicentenario/Tupac_Amaru_6/Tupac-Amaru-volumen-6.pdf', kind: 'primary', locator: '1781 年米凱拉寄給圖帕克・阿馬魯的文書' },
+      { id: 'tupac-congress-letters', label: '秘魯國會｜圖帕克・阿馬魯起義文獻集第六卷', url: 'https://www.congreso.gob.pe/Docs/FondoEditorial/bicentenario/Tupac_Amaru_6/Tupac-Amaru-volumen-6.pdf', kind: 'primary', locator: '文書第 20 至 22 號，1780 年十二月往來書信' },
       { id: 'tupac-congress-trial', label: '秘魯國會｜圖帕克・阿馬魯起義文獻集第四卷', url: 'https://www3.congreso.gob.pe/Docs/FondoEditorial/bicentenario/Tupac_Amaru_4/files/basic-html/page60.html', kind: 'primary', locator: '1781 年殖民審訊文書；須辨認當局立場' },
-      { id: 'tupac-minculture', label: '秘魯文化部｜圖帕克・阿馬魯與米凱拉起義紀念', url: 'https://www.gob.pe/institucion/cultura/noticias/667015-ministra-de-cultura-participo-de-la-conmemoracion-del-242-aniversario-de-la-rebelion-de-tupac-amaru-y-micaela-bastidas', kind: 'reference', locator: '採用圖帕克・阿馬魯二世之名的說明' },
+      { id: 'tupac-oxford', label: '牛津研究書目｜圖帕克・阿馬魯起義', url: 'https://academic.oup.com/reference/62379/reference-article-abstract/554976832', kind: 'research', locator: '導言，印加家世、組織和領袖被捕' },
+      { id: 'tupac-minculture', label: '秘魯文化部博物館｜起義 240 周年紀念圖錄', url: 'https://museos.cultura.pe/sites/default/files/publicaciones/pdf/240%20A%C3%91OS%20DE%20UNA%20GESTA%20LIBERTARIA.pdf#page=4', kind: 'reference', locator: 'José Gabriel Condorcanqui Noguera 生平段落' },
     ],
   },
   {
@@ -308,12 +313,13 @@ export const figuresAmericas = [
     sections: [
       {
         heading: '處境',
-        text: '哈麗雅特・塔布曼原名阿拉明塔・羅斯，出生在美國馬里蘭州，從小就受到奴役。人們通常把她的出生年份定在 1822 年左右，但確切日期仍有爭議。\n\n1849 年，塔布曼逃離了奴役。她仍可能被捕，再次失去自由。她的故事發生在十九世紀的美國境內，要跟橫渡大西洋的販奴航行分開來看。',
+        text: '哈麗雅特・塔布曼原名阿拉明塔・羅斯，出生在美國馬里蘭州，從小就受到奴役。塔布曼的出生年份仍是根據不同資料推算出來的。研究者從一筆助產開支和一則尋人廣告推算，她約在 1822 年出生。\n\n1849 年，塔布曼逃離了奴役。她從馬里蘭州逃到費城。即使離開了種植園，她仍有被捕和再次失去自由的危險。',
         evidence: [
           {
             excerpt: '原名阿拉明塔・羅斯，出生在美國馬里蘭州，從小就受到奴役。',
-            note: '美國國家檔案館的人物介紹列出塔布曼的原名、出生地及受奴役的處境。',
-            sourceIds: ['tubman-nara-bio'],
+            note: '美國國家檔案館列出她的原名和出生地，國家公園管理局解釋出生年份的推算方法。',
+            sourceIds: ['tubman-nara-bio', 'tubman-nps-birth'],
+            caveat: '1822 年的助產開支記錄沒有寫下嬰兒的姓名，出生年份仍是推算。',
           },
           {
             excerpt: '1849 年，塔布曼逃離了奴役。',
@@ -340,34 +346,37 @@ export const figuresAmericas = [
       },
       {
         heading: '影響與史料限制',
-        text: '晚年，塔布曼希望聯邦政府承認她在戰時的工作，向她發放一筆補助，這筆錢叫「撫恤金」。美國國家檔案館保存的申請文件裏，還有人為她的工作作證。\n\n檔案顯示，政府以退伍軍人遺孀的身分批給她撫恤金。「遺孀」是指丈夫已去世的妻子。這筆撫恤金的依據是丈夫的軍人身分，她自己在戰時的貢獻卻沒有得到同等承認。\n\n塔布曼的出生年份仍是根據不同資料推算出來的。至於她幫了多少人逃離奴役，也要先看統計時把哪些人和哪些行動算在內。',
+        text: '丈夫去世後，塔布曼以退伍軍人遺孀的身分，每月領取八美元撫恤金。她向國會申請增加金額，希望政府承認她本人的戰時服務。有人為她的工作作證。\n\n1899 年，國會通過法案，把塔布曼每月的撫恤金提高到二十美元。參議院報告把她本人的服務列為增額理由，最後通過的法案仍列她為退伍軍人遺孀。\n\n有的介紹強調她的護理工作，有的強調遺孀身分。把兩份文件放在一起看，就能分清楚為何加錢，以及按甚麼身分發放。',
         evidence: [
           {
-            excerpt: '檔案顯示，政府以退伍軍人遺孀的身分批給她撫恤金。',
-            note: '美國國家檔案館介紹她的撫恤金申請過程，並列出她獲批的遺孀撫恤金。',
-            sourceIds: ['tubman-nara-pension'],
+            excerpt: '1899 年，國會通過法案，把塔布曼每月的撫恤金提高到二十美元。',
+            note: '參議院報告提到她的服務和原有八美元撫恤金。1899 年 2 月 28 日獲批的法案列明每月二十美元。',
+            sourceIds: ['tubman-nara-pension', 'tubman-nara-act', 'tubman-nara-claim'],
+            caveat: '國家檔案館兩頁介紹各有側重。參議院肯定她的服務，最後法案仍以軍人遺孀列名。',
           },
           {
-            excerpt: '塔布曼的出生年份仍是根據不同資料推算出來的。',
-            note: '美國國家公園管理局比較了不同記錄，說明常見的出生年份仍是估計。',
-            sourceIds: ['tubman-nps-birth'],
-            caveat: '不同資料對救助人數的統計口徑可能不同，此處不採單一數字。',
+            excerpt: '參議院報告把她本人的服務列為增額理由，最後通過的法案仍列她為退伍軍人遺孀。',
+            note: '參議院報告及核准法案分別記載增額理由和法定名義。',
+            sourceIds: ['tubman-nara-act', 'tubman-nara-claim'],
+            caveat: '原本以護理人員身分領取二十五美元的提議沒有按原文通過。',
           },
         ],
       },
     ],
     question: {
-      prompt: '塔布曼的撫恤金檔案留下了哪些記錄？',
-      options: ['政府認為她沒有在戰時工作，拒絕批款', '政府只按她本人的職責批款，沒有人作證', '有人為她作證，政府按遺孀身分批款'],
+      prompt: '塔布曼的撫恤金在 1899 年有甚麼改變？',
+      options: ['政府取消了她原有的八美元撫恤金', '政府另發每月二十五美元的護理撫恤金', '政府把每月八美元提高到二十美元'],
       answerIndex: 2,
-      explanation: '檔案裏的證詞說明塔布曼本人做過哪些工作。批准撫恤金的文件卻列出她是退伍軍人的遺孀。兩份記錄回答的是不同問題。',
-      sourceIds: ['tubman-nara-pension'],
+      explanation: '每月二十五美元是早期提案的數目。參議院肯定塔布曼本人的貢獻，最後通過的法案仍以軍人遺孀的名義，把她每月的撫恤金提高到二十美元。',
+      sourceIds: ['tubman-nara-pension', 'tubman-nara-act'],
     },
     relatedEvents: [],
     relatedMilestones: [{ id: 'americas-us-civil-war', relation: 'direct' }],
     sources: [
       { id: 'tubman-nara-bio', label: '美國國家檔案館｜哈麗雅特・塔布曼人物介紹', url: 'https://www.archives.gov/research/african-americans/individuals/harriet-tubman', kind: 'research', locator: '逃離奴役、救援與南北戰爭段落' },
-      { id: 'tubman-nara-pension', label: '美國國家檔案館｜塔布曼的撫恤金申請文件', url: 'https://www.archives.gov/legislative/resources/education/tubman', kind: 'primary', locator: '戰時服務證詞與最後批准遺孀撫恤段落' },
+      { id: 'tubman-nara-act', label: '美國國家檔案館｜撫恤金案文件', url: 'https://www.archives.gov/files/legislative/resources/education/tubman/facsimiles.pdf#page=7', kind: 'primary', locator: '參議院報告及 1899 年 2 月 28 日第 188 號私人法案' },
+      { id: 'tubman-nara-claim', label: '美國國家檔案館｜塔布曼的撫恤金申請經過', url: 'https://www.archives.gov/legislative/features/claim-of-harriet-tubman', kind: 'research', locator: '申請書、證詞和提高金額的原因' },
+      { id: 'tubman-nara-pension', label: '美國國家檔案館｜塔布曼的撫恤金申請文件', url: 'https://www.archives.gov/legislative/resources/education/tubman', kind: 'research', locator: '撫恤金教學指南，文件索引和證人資料' },
       { id: 'tubman-nps-birth', label: '美國國家公園管理局｜考證塔布曼出生年份', url: 'https://home.nps.gov/articles/000/determining-harriet-tubman-s-birth-year.htm', kind: 'research', locator: '出生年證據比較' },
     ],
   },

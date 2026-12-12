@@ -1,9 +1,10 @@
 import { land } from "./assets/world-land.js";
 import { drawGlobe, projectGlobe } from "./globe-renderer.js";
-import { makeEvidenceDisclosure } from "./evidence-ui.js?v=reading-1";
-import { earlyMaps } from "./map-data-early.js?v=reading-1";
-import { lateMaps } from "./map-data-late.js?v=reading-1";
+import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=review-1";
+import { earlyMaps } from "./map-data-early.js?v=review-1";
+import { lateMaps } from "./map-data-late.js?v=review-1";
 import { buildRoutePlayback, firstCrossedStop, getAdjacentStops, playbackElapsed, playbackStart } from "./route-playback.js?v=evidence-1";
+import { landSource } from "./site-sources.js?v=review-1";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
 const routeColors = { sea: "#ffcf7a", land: "#a04b31", mixed: "#c4a1e7" };
@@ -163,21 +164,11 @@ export function makeEventMap(id, disclosure) {
     return { route, option };
   });
   routeGroup.hidden = !routes.length;
-  panel.querySelector(".map-note").textContent = routes.length
-    ? "拖曳地球轉動，放大可查看密集地名。地點以現今座標定位，虛線為依史料編繪的路線示意。" + (playbackRoute ? "播放時間經過壓縮。" : "")
-    : "拖曳地球轉動，放大可查看密集地名。此事件以相關地點呈現，地點以現今座標定位。";
-
-  for (const source of [...data.sources, {
-    label: "陸地底圖 · Natural Earth（公有領域）",
-    url: "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
-  }]) {
-    const link = document.createElement("a");
-    link.textContent = source.label;
-    link.href = source.url;
-    const item = document.createElement("li");
-    item.append(link);
-    sources.append(item);
-  }
+  panel.querySelector(".map-note").textContent = "拖曳地球轉動，放大可查看密集地名。" + (routes.length
+    ? "地圖以現代海岸線和約略位置示意。虛線連接相關地點，無法還原每天的行程。" + (playbackRoute ? "播放快慢不代表實際旅程所需的時間。" : "")
+    : "地圖採用現代海岸線。標記顯示相關地點的大致位置，古代疆域和地名可能不同。");
+  const mapSources = [...data.sources, landSource];
+  sources.replaceWith(makeSourceList(mapSources.map(s => s.id), mapSources));
 
   function project(lon, lat) {
     return projectGlobe(lon, lat, view, width, height, radius);
@@ -238,10 +229,11 @@ export function makeEventMap(id, disclosure) {
     cueEvidence.replaceChildren();
     const evidence = makeEvidenceDisclosure(claims, data.sources, "查看此站依據");
     if (evidence) {
-      evidence.addEventListener("toggle", () => {
-        if (evidence.open) pausePlayback();
-      });
       cueEvidence.append(evidence);
+      const disclosure = cueEvidence.querySelector(".evidence-disclosure");
+      disclosure.addEventListener("toggle", () => {
+        if (disclosure.open) pausePlayback();
+      });
     }
   }
 

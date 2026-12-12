@@ -9,9 +9,9 @@ export const figuresAsia = [
     sections: [
       {
         heading: '處境',
-        text: '商王武丁關心妻子婦好的生育情況，這件事怎會流傳到今天？商代晚期的王室常用龜甲和獸骨占卜，向神靈詢問吉凶。刻在甲骨上的占卜記錄叫作「卜辭」。\n\n中央研究院展出的一片龜甲上，就刻有武丁詢問婦好生育的卜辭。這片龜甲留下了武丁的問題，卻沒有記下婦好的感受。\n\n要了解婦好的一生，研究者還能把安陽出土的王室卜辭和婦好墓中的物品放在一起比對。',
+        text: '三千多年前，商王武丁的妻子婦好生育一事，為甚麼今天還有記錄可查？商代晚期的王室常用龜甲和獸骨占卜，向神靈詢問吉凶。刻在甲骨上的占卜記錄叫作「卜辭」。\n\n中央研究院展出的一片龜甲上，就刻有關於婦好生育的卜辭。展品說明沒有指明誰提出問題，卜辭也沒有記下婦好的感受。\n\n要了解婦好的一生，研究者還能把安陽出土的王室卜辭和婦好墓中的物品放在一起比對。',
         evidence: [
-          { excerpt: '中央研究院展出的一片龜甲上，就刻有武丁詢問婦好生育的卜辭。', note: '中央研究院史語所展品「丙編247」記下武丁就婦好生育所作的占卜。', sourceIds: ['fu-oracle'] },
+          { excerpt: '中央研究院展出的一片龜甲上，就刻有關於婦好生育的卜辭。', note: '中央研究院史語所展品「丙編247」記下武丁在位時有關婦好生育的占卜。', sourceIds: ['fu-oracle'], caveat: '展品說明沒有指明由誰提出問題。' },
           { excerpt: '研究者還能把安陽出土的王室卜辭和婦好墓中的物品放在一起比對。', note: '華盛頓大學教材把甲骨文字與婦好墓中的陪葬品放在一起研究。', sourceIds: ['fu-uw'] }
         ]
       },
@@ -24,10 +24,10 @@ export const figuresAsia = [
       },
       {
         heading: '影響與史料限制',
-        text: '婦好墓未遭盜掘，考古人員在墓中找到青銅器、玉器和武器。這些陪葬品反映了王室怎樣安葬婦好，卻無法證明每件武器她都用過。\n\n墓裏還有殉葬者和狗的遺骸。當時王室有「人殉」的習俗，會殺人陪葬。這些人的身分和經歷，我們所知甚少。\n\n卜辭記下王室關心的事，墓葬則留下王室葬禮的痕跡。若想知道商代一般百姓的日子怎樣過，還要找其他證據。',
+        text: '婦好墓未遭盜掘，考古人員在墓中找到青銅器、玉器和武器。這些陪葬品反映了王室怎樣安葬婦好，卻無法證明每件武器她都用過。\n\n墓裏還有十六人的骨骸和六隻狗的遺骸。商代王室有用人作祭品的習俗。至於墓中這些人是誰、如何去世，單憑這份出土清單無法確定。\n\n卜辭記下王室關心的事，墓葬則留下王室葬禮的痕跡。若想知道商代一般百姓的日子怎樣過，還要找其他證據。',
         evidence: [
           { excerpt: '婦好墓未遭盜掘，考古人員在墓中找到青銅器、玉器和武器。', note: '華盛頓大學教材介紹古墓的保存狀況和出土器物。', sourceIds: ['fu-uw'] },
-          { excerpt: '墓裏還有殉葬者和狗的遺骸。', note: '華盛頓大學教材記載，墓中有人和狗的遺骸。', sourceIds: ['fu-uw'], caveat: '遺骸可證明葬儀中的死亡，不足以重建每名死者的身分與經歷。' }
+          { excerpt: '墓裏還有十六人的骨骸和六隻狗的遺骸。', note: '華盛頓大學教材記載，墓中有人和狗的遺骸。', sourceIds: ['fu-uw'], caveat: '出土清單列出骨骸數目，未交代每名死者的死因。' }
         ]
       }
     ],
@@ -35,7 +35,7 @@ export const figuresAsia = [
       prompt: '有關婦好的哪項說法，能從甲骨上的文字找到證據？',
       options: ['她參與軍事行動，也主持祭祀', '她親自用過墓中的每件武器', '她曾寫下自己對生育的感受'],
       answerIndex: 0,
-      explanation: '卜辭提到婦好參與軍事和祭祀。關於生育，甲骨上刻的是武丁的問題，婦好的感受沒有留下記錄。',
+      explanation: '卜辭提到婦好參與軍事和祭祀。關於生育，甲骨記下的是占卜的問題，其中沒有婦好自己的感受。',
       sourceIds: ['fu-uw', 'fu-oracle']
     },
     relatedEvents: [],
@@ -50,23 +50,23 @@ export const figuresAsia = [
     name: '鄭和',
     years: '遠航活動：1405–1433',
     region: 'east-asia',
-    summary: '鄭和帶領明朝船隊沿着商人早已熟悉的航路遠行，最遠到達東非海岸。',
+    summary: '鄭和參與的明朝遠航沿着已有的貿易航路，最遠到達東非海岸。',
     sections: [
       {
         heading: '處境',
-        text: '永樂年間，明朝皇帝派鄭和率領船隊出使「西洋」。當時所說的「西洋」，包括東南亞和印度洋一帶。\n\n皇帝為何要派這麼多船出海？學者提出幾種可能，包括展示明朝的實力、吸引各地派人來朝貢，以及促進貿易。朝貢指外地使節到皇帝面前獻上禮物。哪一點最重要，學者仍有爭論。\n\n在鄭和出發前，中國、印度和穆斯林商人早已往來於東南亞和印度洋的港口。各地都有自己的統治者和生意往來。',
+        text: '永樂年間，明朝皇帝派鄭和率領船隊出使「西洋」。當時所說的「西洋」，包括東南亞和印度洋一帶。\n\n皇帝為何要派這麼多船出海？學者提出幾種可能，包括吸引各地派人來朝貢、鞏固皇帝的威望，以及促進貿易。朝貢指外地使節到皇帝面前獻上禮物。哪一點最重要，學者仍有爭論。\n\n在鄭和出發前，中國、印度和穆斯林商人早已往來於東南亞和印度洋的港口。各地都有自己的統治者和生意往來。',
         evidence: [
           { excerpt: '永樂年間，明朝皇帝派鄭和率領船隊出使「西洋」。', note: '哥倫比亞大學和劍橋大學耶穌學院都記述了鄭和在永樂年間受命出海的經過。', sourceIds: ['zh-columbia', 'zh-church'] },
-          { excerpt: '學者提出幾種可能，包括展示明朝的實力、吸引各地派人來朝貢，以及促進貿易。', note: '劍橋大學耶穌學院記錄學者 Sally Church 的看法。吸引朝貢、鞏固皇帝威望和促進貿易都是可能的動機。', sourceIds: ['zh-church'], caveat: '勿把明廷遠航的單一動機寫成已證實事實。' },
+          { excerpt: '學者提出幾種可能，包括吸引各地派人來朝貢、鞏固皇帝的威望，以及促進貿易。', note: '劍橋大學耶穌學院記錄學者 Sally Church 的看法。吸引朝貢、鞏固皇帝威望和促進貿易都是可能的動機。', sourceIds: ['zh-church'], caveat: '研究者仍在討論遠航的動機。' },
           { excerpt: '中國、印度和穆斯林商人早已往來於東南亞和印度洋的港口。', note: '哥倫比亞大學教材「Preparing the Fleet」介紹了船隊出發前已有的海上貿易。', sourceIds: ['zh-columbia'] }
         ]
       },
       {
         heading: '行動',
-        text: '1405 至 1433 年間，明朝先後派船隊遠航七次。鄭和多次親自帶隊，但第二次遠航由鄭和籌辦，他沒有親自領航。\n\n船隊經過東南亞和印度西南岸，後來更到達波斯灣、紅海入口和東非海岸。除了駕船的人，船上還有醫護人員和負責外交的人員。\n\n地圖把幾次遠航的路線合在一起，方便比較各港口的位置。單看這條線，無法知道某一艘船在一次航行中到過哪些地方。',
+        text: '1405 至 1433 年間，明朝先後派船隊遠航七次。大都會藝術博物館概稱鄭和統領七次遠航。哥倫比亞大學逐次介紹時則指出，第二次由他籌辦，沒有親自領航。\n\n船隊經過東南亞和印度西南岸，後來更到達波斯灣、紅海入口和東非海岸。除了駕船的人，船上還有醫護人員和負責外交的人員。\n\n地圖把幾次遠航的路線合在一起，方便比較各港口的位置。單看這條線，無法知道某一艘船在一次航行中到過哪些地方。',
         evidence: [
           { excerpt: '1405 至 1433 年間，明朝先後派船隊遠航七次。', note: '哥倫比亞大學教材列出七次航行的年份和到訪地區。', sourceIds: ['zh-columbia'] },
-          { excerpt: '第二次遠航由鄭和籌辦，他沒有親自領航。', note: '哥倫比亞大學教材「The Seven Voyages」特別說明，鄭和籌辦第二次遠航，卻沒有隨船出發。', sourceIds: ['zh-columbia'], caveat: '「七次下西洋」指明廷系列遠航，不等於鄭和親自登上每次船隊。' }
+          { excerpt: '哥倫比亞大學逐次介紹時則指出，第二次由他籌辦，沒有親自領航。', note: '哥倫比亞大學教材對 1407 至 1409 年的記述區分了籌辦和親自領航。', sourceIds: ['zh-columbia', 'zh-met'], caveat: '博物館概述七次出使，教材逐次交代分工。未親自領航和沒有登船是兩件事，不能從教材推斷他有否隨船。' }
         ]
       },
       {
@@ -80,10 +80,10 @@ export const figuresAsia = [
       }
     ],
     question: {
-      prompt: '明朝第二次派船隊下西洋時，鄭和負責甚麼？',
-      options: ['親自領航，第一次開通印度洋商路', '籌辦這次航行，交由別人領航', '率領一艘船走遍七次遠航的所有港口'],
+      prompt: '從 1405 至 1433 年，明朝七次遠航最遠到達哪個地區？',
+      options: ['只到東南亞，沒有進入印度洋', '越過印度西岸，抵達東非海岸', '繞過非洲南端，抵達歐洲'],
       answerIndex: 1,
-      explanation: '哥倫比亞大學的資料逐次列出七次遠航。第二次由鄭和籌辦，領航的另有其人。',
+      explanation: '第五次遠航的記錄提到東非海岸的摩加迪沙和馬林迪。這些港口屬於多次遠航的行程，並非每次都會到訪。',
       sourceIds: ['zh-columbia']
     },
     relatedEvents: [{ id: 'zheng-he', relation: 'direct' }],
@@ -91,7 +91,7 @@ export const figuresAsia = [
     sources: [
       { id: 'zh-columbia', label: '哥倫比亞大學 Asia for Educators：明代遠航', url: 'https://afe.easia.columbia.edu/special/china_1000ce_mingvoyages.htm', kind: 'research', locator: 'Preparing the Fleet；The Seven Voyages' },
       { id: 'zh-church', label: '劍橋耶穌學院：Sally Church 談鄭和遠航的證據與疑問', url: 'https://www.jesus.cam.ac.uk/articles/what-we-know-and-what-we-dont-know-about-zheng-hes-voyages', kind: 'research', locator: '講座摘要，關於出航動機的段落' },
-      { id: 'zh-met', label: '大都會藝術博物館：清代長頸鹿畫與鄭和遠航', url: 'https://www.metmuseum.org/art/collection/search/51649', kind: 'primary', locator: 'Giraffe with Two Keepers，館藏及策展說明' }
+      { id: 'zh-met', label: '大都會藝術博物館：清代長頸鹿畫與鄭和遠航', url: 'https://www.metmuseum.org/art/collection/search/51649', kind: 'research', locator: 'Giraffe with Two Keepers，館藏及策展說明' }
     ]
   },
   {
@@ -149,10 +149,10 @@ export const figuresAsia = [
     sections: [
       {
         heading: '處境',
-        text: '馬六甲扼守連接印度洋與南海的海峽，十五世紀已是繁忙的貿易港。港口裏，商人說着不同的語言，信奉不同的宗教。統治這裏的是馬末沙，他的頭銜「蘇丹」是當地對君主的稱呼。\n\n1509 年，葡萄牙人來到馬六甲，希望在港口設立貿易據點。古吉拉特商人反對跟葡萄牙人做生意，馬末沙的宮廷內也有不同意見。即使同在一個港口，各方的利益也有分別。',
+        text: '馬六甲扼守連接印度洋與南海的海峽，十五世紀已是繁忙的貿易港。港口裏，商人說着不同的語言，信奉不同的宗教。統治這裏的是馬末沙，他的頭銜「蘇丹」是當地對君主的稱呼。\n\n1509 年，葡萄牙人來到馬六甲，希望在港口設立貿易據點。不少古吉拉特商人反對跟葡萄牙人做生意，馬末沙起初卻准許葡萄牙人設立商站。即使同在一個港口，各方的利益也有分別。',
         evidence: [
           { excerpt: '馬六甲扼守連接印度洋與南海的海峽，十五世紀已是繁忙的貿易港。', note: 'OpenStax 教材介紹馬六甲在海峽的位置，以及當地的商貿活動。', sourceIds: ['mah-openstax'] },
-          { excerpt: '古吉拉特商人反對跟葡萄牙人做生意，馬末沙的宮廷內也有不同意見。', note: 'OpenStax 教材記載古吉拉特商人的反對意見，也提到宮廷內的分歧。', sourceIds: ['mah-openstax'] }
+          { excerpt: '不少古吉拉特商人反對跟葡萄牙人做生意，馬末沙起初卻准許葡萄牙人設立商站。', note: 'OpenStax 教材記載商人反對貿易。馬末沙起初准許設立商站，後來改變了立場。', sourceIds: ['mah-openstax'] }
         ]
       },
       {
@@ -165,7 +165,7 @@ export const figuresAsia = [
       },
       {
         heading: '影響與史料限制',
-        text: '1511 年究竟改變了甚麼？葡萄牙人佔領了馬六甲港，馬末沙卻仍在其他地方統治，直到 1528 年。港口易手和蘇丹國的統治結束，中間相隔了十多年。\n\n商人也有自己的選擇。部分商人避開葡萄牙人控制的港口，改到柔佛或亞齊做生意。各港口之間的生意因而有了變化。\n\n想知道當時誰支持哪一方，要把葡萄牙人的記錄和馬來人的記載放在一起讀，再跟後來的研究比較。',
+        text: '1511 年究竟改變了甚麼？葡萄牙人佔領了馬六甲港，馬末沙卻仍在其他地方統治，直到 1528 年。港口失守後，馬末沙的統治還延續了十多年。\n\n商人也有自己的選擇。部分商人避開葡萄牙人控制的港口，改到柔佛或亞齊做生意。各港口之間的生意因而有了變化。\n\n想知道當時誰支持哪一方，要把葡萄牙人的記錄和馬來人的記載放在一起讀，再跟後來的研究比較。',
         evidence: [
           { excerpt: '葡萄牙人佔領了馬六甲港，馬末沙卻仍在其他地方統治，直到 1528 年。', note: 'Springer 收錄的研究分別交代馬六甲港失守和馬末沙繼續統治的時間。', sourceIds: ['mah-springer'], caveat: '馬六甲作為港口失守，不等於馬來政權或其網絡在同年終結。' },
           { excerpt: '部分商人避開葡萄牙人控制的港口，改到柔佛或亞齊做生意。', note: 'OpenStax 教材記載部分穆斯林商人避開葡萄牙人控制的港口。', sourceIds: ['mah-openstax'] }
@@ -211,7 +211,7 @@ export const figuresAsia = [
       },
       {
         heading: '影響與史料限制',
-        text: '1831 至 1832 年，迪波內戈羅在流放地北蘇拉威西寫下《迪波內戈羅編年史》。編年史按時間先後記事。這本書也是他的自傳。\n\n他用爪哇語寫下自己對家鄉、信仰和戰爭的看法。從書裏可以讀到親歷者的聲音，但他寫書時戰爭已經結束，哪些事值得記下，也由他自己選擇。\n\n荷蘭軍方眼中的「叛亂者」，後來成了許多人心中的民族英雄。把他的回憶和荷蘭檔案並排來讀，就能比較雙方怎樣描述同一場戰爭。',
+        text: '1831 至 1832 年，迪波內戈羅在流放地北蘇拉威西寫下《迪波內戈羅編年史》。編年史按時間先後記事。這本書也是他的自傳。\n\n他用爪哇語寫下自己對家鄉、信仰和戰爭的看法。從書裏可以讀到親歷者的聲音，但他寫書時戰爭已經結束，哪些事值得記下，也由他自己選擇。\n\n迪波內戈羅後來成了印尼的民族英雄。把他的回憶和荷蘭檔案並排來讀，就能比較雙方怎樣描述同一場戰爭。',
         evidence: [
           { excerpt: '1831 至 1832 年，迪波內戈羅在流放地北蘇拉威西寫下《迪波內戈羅編年史》。', note: '聯合國教科文組織的《世界記憶名錄》列出他寫自傳的時間和流放地。', sourceIds: ['dip-unesco'] },
           { excerpt: '他用爪哇語寫下自己對家鄉、信仰和戰爭的看法。', note: '名錄和申報文件介紹了這份個人記錄的語言和內容。', sourceIds: ['dip-unesco', 'dip-nomination'], caveat: '自傳提供親歷者視角，仍需與別種檔案互相核對。' }
@@ -229,7 +229,7 @@ export const figuresAsia = [
     relatedMilestones: [{ id: 'southeast-asia-java-war', relation: 'direct' }],
     sources: [
       { id: 'dip-unesco', label: 'UNESCO 世界記憶名錄：《迪波內戈羅編年史》', url: 'https://www.unesco.org/en/memory-world/babad-diponegoro-or-autobiographical-chronicle-prince-diponegoro-1785-1855-javanese-nobleman', kind: 'reference', locator: '名錄頁，原稿說明及館藏位置' },
-      { id: 'dip-nomination', label: 'UNESCO 世界記憶名錄申報文件', url: 'https://media.unesco.org/sites/default/files/webform/mow001/indonesia_netherlands_babad_diponegoro.pdf', kind: 'research', locator: '第 1–2、10–11 頁；由印尼與荷蘭機構提交' }
+      { id: 'dip-nomination', label: 'UNESCO 世界記憶名錄申報文件', url: 'https://media.unesco.org/sites/default/files/webform/mow001/indonesia_netherlands_babad_diponegoro.pdf', kind: 'research', locator: '申報書第 1、2、6 頁，爪哇戰爭、被捕及徵費爭議' }
     ]
   },
   {
@@ -243,7 +243,7 @@ export const figuresAsia = [
         heading: '處境',
         text: '十八世紀，沙阿・阿拉姆二世雖是莫臥兒帝國的皇帝，卻已難以從德里直接管治各地。\n\n1764 年，沙阿・阿拉姆二世一方的聯軍在布克薩爾戰役中敗給了東印度公司。一家做生意的公司怎麼能打敗皇帝？\n\n當時，英國東印度公司已經有自己的軍隊和領地。戰敗後，皇帝要跟這個實力強大的對手商談條件。',
         evidence: [
-          { excerpt: '1764 年，沙阿・阿拉姆二世一方的聯軍在布克薩爾戰役中敗給了東印度公司。', note: 'OpenStax《世界史》記載皇帝一方在布克薩爾戰敗，沒有據此認定皇帝親自指揮。', sourceIds: ['shah-openstax'] },
+          { excerpt: '1764 年，沙阿・阿拉姆二世一方的聯軍在布克薩爾戰役中敗給了東印度公司。', note: 'OpenStax《世界史》記載皇帝一方在布克薩爾戰敗，該節也說明戰後雙方的勢力範圍。', sourceIds: ['shah-openstax'] },
           { excerpt: '英國東印度公司已經有自己的軍隊和領地。', note: 'OpenStax 教材介紹東印度公司怎樣靠軍事勝利取得更多土地和稅收。', sourceIds: ['shah-openstax'] }
         ]
       },
@@ -270,7 +270,7 @@ export const figuresAsia = [
       options: ['在孟加拉等三地徵稅和處理民事案件', '直接管治全印度，取代莫臥兒皇帝', '在孟加拉做生意，但不得向居民徵稅'],
       answerIndex: 0,
       explanation: '敕令點名孟加拉、比哈爾和奧里薩三地。「迪瓦尼」包括徵稅和處理民事案件，當時公司仍未直接管治全印度。',
-      sourceIds: ['shah-archive', 'shah-openstax']
+      sourceIds: ['shah-archive', 'shah-bl', 'shah-openstax']
     },
     relatedEvents: [{ id: 'bengal-diwani', relation: 'direct' }],
     relatedMilestones: [{ id: 'south-asia-bengal-diwani', relation: 'direct' }],
@@ -305,7 +305,7 @@ export const figuresAsia = [
       },
       {
         heading: '影響與史料限制',
-        text: '若只讀英國軍方對戰事的報告，很容易錯過起事者最關心的問題。到底誰有權統治奧德？\n\n畫像、印章、宣言和英國檔案各自留下了不同的線索。畫像讓我們認識她在宮廷的身分，宣言則讓我們讀到她本人對奧德前途的主張。\n\n英國皇家收藏信託的藏品說明引用了這份宣言。今天讀到的引文經過挑選、翻譯和解說，讀的時候也要留意哪些話來自她，哪些是後人的解讀。',
+        text: '哈茲拉特・瑪哈爾的宣言提出一個問題。到底誰有權統治奧德？\n\n畫像、印章、宣言和英國檔案各自留下了不同的線索。畫像讓我們認識她在宮廷的身分，宣言則讓我們讀到她本人對奧德前途的主張。\n\n英國皇家收藏信託的藏品說明引用了這份宣言。今天讀到的引文經過挑選、翻譯和解說，讀的時候也要留意哪些話來自她，哪些是後人的解讀。',
         evidence: [
           { excerpt: '畫像、印章、宣言和英國檔案各自留下了不同的線索。', note: '皇家收藏信託介紹宮廷畫像並引用宣言。博德明軍事博物館展出與她有關的印章。', sourceIds: ['beg-rct', 'beg-bodmin'] },
           { excerpt: '宣言則讓我們讀到她本人對奧德前途的主張。', note: '宣言中關於歸還奧德的提問，以及劍橋出版的研究，都讓人看到她的政治主張。', sourceIds: ['beg-rct', 'beg-cambridge'] }
@@ -322,9 +322,9 @@ export const figuresAsia = [
     relatedEvents: [],
     relatedMilestones: [{ id: 'south-asia-1857', relation: 'direct' }],
     sources: [
-      { id: 'beg-rct', label: '英國皇家收藏信託：哈茲拉特・瑪哈爾畫像與 1858 年公告', url: 'https://www.rct.uk/collection/publications/eastern-encounters/wajid-ali-shah-receives-hazrat-mahal', kind: 'primary', locator: 'Ishqnama 畫作 RCIN 1005035；附研究說明與宣言節錄' },
+      { id: 'beg-rct', label: '英國皇家收藏信託：哈茲拉特・瑪哈爾畫像與 1858 年公告', url: 'https://www.rct.uk/collection/publications/eastern-encounters/wajid-ali-shah-receives-hazrat-mahal', kind: 'research', locator: 'Ishqnama 畫作 RCIN 1005035；附研究說明與宣言節錄' },
       { id: 'beg-cambridge', label: '劍橋大學出版社：維多利亞女王 1858 年公告研究', url: 'https://www.cambridge.org/core/journals/victorian-literature-and-culture/article/queens-urdu-translating-colonial-secularity-in-victorias-1858-proclamation/FEDAAA206FC297608EBD643A088C1022', kind: 'research', locator: 'The Queen’s Urdu，關於 Begum Hazrat Mahal 的段落' },
-      { id: 'beg-bodmin', label: '博德明軍事博物館：勒克瑙與哈茲拉特・瑪哈爾印章', url: 'https://bodminkeep.org.uk/museum-history/exhibitions/1857-and-the-siege-of-lucknow/what-happened-at-lucknow', kind: 'primary', locator: 'What happened at Lucknow?，館藏印章說明' }
+      { id: 'beg-bodmin', label: '博德明軍事博物館：勒克瑙與哈茲拉特・瑪哈爾印章', url: 'https://bodminkeep.org.uk/museum-history/exhibitions/1857-and-the-siege-of-lucknow/what-happened-at-lucknow', kind: 'research', locator: 'What happened at Lucknow?，館藏印章說明' }
     ]
   },
   {
@@ -370,7 +370,7 @@ export const figuresAsia = [
     sources: [
       { id: 'sul-met-empire', label: '大都會藝術博物館：奧斯曼帝國教材', url: 'https://www.metmuseum.org/it/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two/the-ottoman-empire', kind: 'research', locator: 'The Ottoman Empire，蘇萊曼一世段落' },
       { id: 'sul-met-age', label: '大都會藝術博物館：蘇萊曼的時代', url: 'https://www.metmuseum.org/fr/essays/the-age-of-suleyman-the-magnificent-r-1520-1566', kind: 'research', locator: 'The Age of Süleyman' },
-      { id: 'sul-tughra', label: '大都會藝術博物館：蘇萊曼花押', url: 'https://www.metmuseum.org/-/media/files/learn/for%20educators/publications%20for%20educators/islamic%20teacher%20resource/unit5.pdf#page=22', kind: 'primary', locator: '教材第 127–128 頁，物件 38.149.1' }
+      { id: 'sul-tughra', label: '大都會藝術博物館：蘇萊曼花押', url: 'https://www.metmuseum.org/-/media/files/learn/for%20educators/publications%20for%20educators/islamic%20teacher%20resource/unit5.pdf#page=22', kind: 'research', locator: '教材第 128 頁（PDF 第 22 頁），物件 38.149.1' }
     ]
   }
 ];

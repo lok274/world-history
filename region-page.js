@@ -1,5 +1,5 @@
-import { regionalHistories } from "./regional-history-data.js?v=reading-1";
-import { renderRegion, openMilestoneFromHash } from "./regional-history.js?v=reading-1";
+import { regionalHistories } from "./regional-history-data.js?v=review-1";
+import { renderRegion, openMilestoneFromHash } from "./regional-history.js?v=review-1";
 
 const root = document.querySelector("#regional-history-content");
 const regionId = new URLSearchParams(location.search).get("region");

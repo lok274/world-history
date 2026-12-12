@@ -362,7 +362,18 @@ button { max-width: 100%; }
 }
 .evidence-claim { border-top: 1px solid #d3dfd1; }
 .evidence-claim p { margin: .35em .7rem .7em; }
-.evidence-claim .evidence-caveat { color: #783f2e; font-weight: 600; }
+.source-limit, .evidence-caveat {
+  margin-top: .65em;
+  padding: .65em .85em;
+  border-inline-start: 3px solid #98613e;
+  background: #fbf1de;
+  color: #59351f;
+  font-size: var(--small);
+  max-inline-size: var(--measure);
+}
+.source-limit strong, .evidence-caveat strong { display: block; color: #743b22; }
+.evidence-caveat p + p { margin-top: .4em; }
+.evidence-caveat strong { margin-bottom: .2em; }
 .evidence-sources { margin-top: .65rem; padding-inline-start: 1.25em; font-size: var(--small); overflow-wrap: anywhere; max-inline-size: var(--measure); }
 .evidence-claim .evidence-sources { margin: .35rem .7rem .75rem; }
 .evidence-sources a, .event-links a, .person-related a, .regional-people-list a { color: #21503f; text-decoration-thickness: 1px; }
@@ -377,7 +388,7 @@ button { max-width: 100%; }
 .evidence-question button:hover { background: #18362a; }
 .question-feedback:not(:empty) { margin: .7rem 0 .3rem; padding: .75em; background: #f4eee2; border-left: 3px solid #98613e; }
 .question-feedback[data-correct="true"]:not(:empty) { background: #e5eee2; border-color: #315847; }
-.question-feedback strong, .regional-caveat strong, .evidence-caveat strong { display: block; }
+.question-feedback strong, .regional-caveat strong { display: block; }
 .copy-status { overflow-wrap: anywhere; font-size: var(--small); }
 .copy-status:not(:empty) { margin-top: .5rem; }
 .empty-state { padding: 1.75rem; border: 1px dashed #9daf9e; border-radius: .4rem; text-align: center; }
@@ -814,7 +825,32 @@ footer { border-top: 1px solid var(--line); background: #eeede4; }
 .footer-inner { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding-block: 2rem 2.5rem; }
 .footer-inner h2 { margin-bottom: .4rem; font: 900 1.35rem / 1.35 var(--serif); }
 .footer-inner p { color: var(--muted); }
-.footer-inner a { white-space: nowrap; font-size: var(--small); font-weight: 700; text-decoration: none; }
+.footer-inner a { font-size: var(--small); font-weight: 700; text-decoration: none; }
+.footer-inner > a { flex: none; }
+.footer-inner .review-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: #245542; text-decoration: underline; }
+.review-page { max-width: 45em; padding-block: 2rem 3rem; }
+.review-page h1 { font: 900 1.9em / 1.4 var(--serif); }
+.review-page .review-date { font-size: var(--small); color: #7d381e; }
+#review-counts { font-weight: 600; color: var(--ink); }
+#review-filters { display: flex; flex-wrap: wrap; gap: .8em; padding: .9em; border: 1px solid var(--line); border-radius: .5rem; background: #eeede4; }
+#review-filters label { font-weight: 700; font-size: var(--small); flex-basis: 12em; }
+#review-filters label:first-child { flex-grow: 2; }
+#review-filters :is(select, input) { margin-top: .35em; font-weight: 400; appearance: auto; padding-inline: .45rem; }
+#review-results { margin-block: 1.4rem .6rem; font-weight: 600; scroll-margin-top: 1em; }
+#review-list { padding-inline-start: 2.3em; }
+#review-list > li { background: var(--surface); padding: .9em 1em; border: 1px solid var(--line); border-radius: .45rem; margin-bottom: .85rem; }
+#review-list h2 { font-size: 1.05em; line-height: 1.6; margin: .25em 0 .45em; }
+#review-list h2 a { color: #21503f; text-decoration-thickness: 1px; }
+.review-status { color: #285741; font-size: var(--small); font-weight: 700; }
+.review-status:not([data-status="checked"]) { color: #843919; }
+.review-usage { display: flex; flex-wrap: wrap; gap: 0 1rem; border-top: 1px solid var(--line); margin-top: .65em; padding-top: .3em; }
+.review-usage a { display: flex; align-items: center; min-height: 2.75rem; font-size: var(--small); color: #40564a; }
+.review-paging { display: flex; justify-content: space-between; gap: 1rem; }
+.review-paging button:disabled { opacity: .55; cursor: default; }
+@media (max-width: 36rem) {
+  #review-list { padding-inline-start: 0; list-style-position: inside; }
+  #review-list > li, #review-filters { padding: .6em; }
+}
 
 @media (max-width: 62rem) {
   .page-header nav { order: 1; width: 100%; justify-content: space-between; }

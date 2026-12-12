@@ -8,7 +8,7 @@ export const lateMaps = {
         { excerpt: '這裏是當時孟加拉的首府。地方統治者稱為納瓦卜。', note: '孟加拉國亞洲學會百科全書明確記載，當時納瓦卜從穆爾希達巴德統治孟加拉。', sourceIds: ['murshidabad-capital'] },
       ] },
       { id: 'patna-diwani', name: '巴特那', lon: 85.14, lat: 25.61, description: '巴特那是比哈爾的主要城市。比哈爾是公司有權徵稅的地區之一。', evidence: [
-        { excerpt: '巴特那是比哈爾的主要城市。', note: '巴特那長期是比哈爾的行政及商業中心。', sourceIds: ['patna-history'] },
+        { excerpt: '巴特那是比哈爾的主要城市。', note: '研究介紹巴特那在恆河沿岸的商業地位。', sourceIds: ['patna-history'] },
         { excerpt: '比哈爾是公司有權徵稅的地區之一。', note: '1765 年授予的 Diwani 包括比哈爾。巴特那在圖上作地區定位，並非授權儀式所在地。', sourceIds: ['colonial-period'], caveat: '標記採用巴特那現今位置，並非條約簽署點。' },
       ] },
     ],
@@ -34,7 +34,7 @@ export const lateMaps = {
         { excerpt: '奮進號曾駛近這座島，隨後繼續向南航行。', note: '1769 年 8 月日誌記錄船隊看見魯魯圖島，派出小艇但未登岸，隨後向南航行。', sourceIds: ['cook-july-september'] },
       ] },
       { id: 'turanganui', name: '圖朗阿努伊灣', lon: 178.02, lat: -38.72, description: '1769 年 10 月，奮進號抵達新西蘭，首先在這個海灣停泊。', evidence: [
-        { excerpt: '1769 年 10 月，奮進號抵達新西蘭，首先在這個海灣停泊。', note: '新西蘭地名機關將圖朗阿努伊灣／Poverty Bay 記為奮進號首次到訪的新西蘭海灣。', sourceIds: ['nz-geographic-board', 'endeavour-journal'] },
+        { excerpt: '1769 年 10 月，奮進號抵達新西蘭，首先在這個海灣停泊。', note: '州立圖書館記錄奮進號抵達新西蘭東岸並在 Poverty Bay 停泊。Te Ara 記錄船員在當地登岸。', sourceIds: ['nz-geographic-board', 'endeavour-journal'] },
       ] },
       { id: 'uawa', name: '烏阿瓦（托拉加灣）', lon: 178.31, lat: -38.38, description: '奮進號後來到訪烏阿瓦。圖帕伊亞幫助船員與毛利人交談。', evidence: [
         { excerpt: '奮進號後來到訪烏阿瓦。', note: '奮進號於 1769 年 10 月停泊烏阿瓦／托拉加灣。', sourceIds: ['nz-geographic-board-uawa'] },
@@ -48,21 +48,21 @@ export const lateMaps = {
         description: '圖中的航線先經過太平洋上的島嶼，再向南航行至南緯約 40 度，最後轉向西，抵達新西蘭。',
         evidence: [
           { excerpt: '圖中的航線先經過太平洋上的島嶼', note: '記錄顯示船隊先經胡阿希內及賴阿特阿等島嶼。', sourceIds: ['teara-tupaia', 'cook-july-september'] },
-          { excerpt: '再向南航行至南緯約 40 度，最後轉向西，抵達新西蘭。', note: '航程研究圖示意船隊南下後轉向西方並抵達新西蘭。', sourceIds: ['route-study'], caveat: '圖中節點之間的線條是依史料編繪的概略航跡，不代表每日精確位置。' },
+          { excerpt: '再向南航行至南緯約 40 度，最後轉向西，抵達新西蘭。', note: '航程研究圖 2.4 及附近正文說明向南及向西的走向。庫克日誌記錄船隻駛至南緯 40 度 22 分附近。', sourceIds: ['route-study', 'cook-july-september', 'endeavour-journal'], caveat: '圖中節點之間的線條是依史料編繪的概略航跡，不代表每日精確位置。' },
         ],
         playbackStops: [
           { placeId: 'matavai', action: 'departure', description: '1769 年 7 月，圖帕伊亞乘奮進號從大溪地出發。', evidence: [
             { excerpt: '1769 年 7 月，圖帕伊亞乘奮進號從大溪地出發。', note: '傳記與庫克日誌均記錄圖帕伊亞隨船於 7 月離開大溪地。', sourceIds: ['teara-tupaia', 'endeavour-journal'] },
           ] },
           { placeId: 'raiatea', action: 'supplies', description: '船員在島上補充淡水。圖帕伊亞還帶他們參觀家鄉的祭祀地。', evidence: [
-            { excerpt: '船員在島上補充淡水。', note: '庫克日誌記錄船隊在賴阿特阿島尋得並搬運淡水。', sourceIds: ['cook-july-september'] },
+            { excerpt: '船員在島上補充淡水。', note: '庫克日誌記錄船員在賴阿特阿島找到水源並搬運淡水。', sourceIds: ['cook-july-september'] },
             { excerpt: '圖帕伊亞還帶他們參觀家鄉的祭祀地。', note: '傳記記錄圖帕伊亞引領船員到塔普塔普阿泰阿。', sourceIds: ['teara-tupaia'] },
           ] },
-          { placeId: 'rurutu', action: 'passing', description: '奮進號駛近魯魯圖島。小艇沒有登岸，船隊繼續向南航行。', evidence: [
-            { excerpt: '奮進號駛近魯魯圖島。小艇沒有登岸，船隊繼續向南航行。', note: '庫克 8 月日誌記錄看見島嶼、派艇而未登岸，然後繼續向南。', sourceIds: ['cook-july-september'] },
+          { placeId: 'rurutu', action: 'passing', description: '奮進號駛近魯魯圖島。小艇沒有登岸，奮進號繼續向南航行。', evidence: [
+            { excerpt: '奮進號駛近魯魯圖島。小艇沒有登岸，奮進號繼續向南航行。', note: '庫克 8 月日誌記錄看見島嶼、派艇而未登岸，然後繼續向南。', sourceIds: ['cook-july-september'] },
           ] },
           { placeId: 'turanganui', action: 'arrival', description: '10 月，奮進號在這個海灣停泊。圖帕伊亞其後幫助船員和當地毛利人交談。', evidence: [
-            { excerpt: '10 月，奮進號在這個海灣停泊。', note: '地名資料記載 1769 年 10 月船隊進入圖朗阿努伊灣。', sourceIds: ['nz-geographic-board'] },
+            { excerpt: '10 月，奮進號在這個海灣停泊。', note: 'Te Ara 記載 1769 年 10 月抵達。州立圖書館記錄船員在 Poverty Bay 停泊。', sourceIds: ['nz-geographic-board', 'endeavour-journal'] },
             { excerpt: '圖帕伊亞其後幫助船員和當地毛利人交談。', note: '傳記記載圖帕伊亞其後與當地毛利人用可互通的語言交流。', sourceIds: ['teara-tupaia'] },
           ] },
         ],
@@ -73,15 +73,15 @@ export const lateMaps = {
       { id: 'route-study', kind: 'research', label: '坎特伯雷大學碩士論文｜奮進號往新西蘭航程圖（圖 2.4）', url: 'https://ir.canterbury.ac.nz/server/api/core/bitstreams/efbd90cf-59b1-4209-ab02-6ed51d724eb6/content#page=36', locator: '圖 2.4' },
       { id: 'teara-tupaia', kind: 'research', label: '新西蘭百科全書 Te Ara｜圖帕伊亞在各地的經歷', url: 'https://teara.govt.nz/en/biographies/6t2/tupaia/print', locator: 'The Endeavour in the Pacific、Tupaia in New Zealand' },
       { id: 'cook-july-september', kind: 'primary', label: '庫克船長學會｜1769 年 7 至 9 月航海日誌節錄', url: 'https://www.captaincooksociety.com/cooks-voyages/first-pacific-voyage/july-september-1769', locator: 'Raiatea、Rurutu 段落' },
-      { id: 'nz-geographic-board', kind: 'reference', label: '新西蘭地名委員會｜圖朗阿努伊灣／Poverty Bay', url: 'https://www.linz.govt.nz/our-work/new-zealand-geographic-board/place-name-stories/place-names-cooks-voyages/turanganui-kiwa-poverty-bay', locator: '1769 年抵達段落' },
-      { id: 'nz-geographic-board-uawa', kind: 'reference', label: '新西蘭地名委員會｜烏阿瓦／托拉加灣', url: 'https://www.linz.govt.nz/our-work/new-zealand-geographic-board/place-name-stories/place-names-cooks-voyages/tolaga-bay', locator: '1769 年停泊段落' },
+      { id: 'nz-geographic-board', kind: 'reference', label: '新西蘭百科全書 Te Ara｜新西蘭東岸的首次接觸', url: 'https://teara.govt.nz/en/east-coast-region/page-5', locator: 'European impact on Māori, 1769 to 1869' },
+      { id: 'nz-geographic-board-uawa', kind: 'reference', label: '新西蘭自然保育部｜托拉加灣地區', url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/east-coast/places/tolaga-bay-area/', locator: 'The Endeavour arrives in Cooks Cove' },
       { id: 'teara-uawa', kind: 'research', label: '新西蘭百科全書 Te Ara｜圖帕伊亞在烏阿瓦口譯', url: 'https://teara.govt.nz/en/te-reo-maori-the-maori-language/page-2', locator: 'Tupaia – the first translator' },
     ],
   },
   'haitian-revolution': {
     places: [
-      { id: 'bois-caiman', name: '布瓦凱芒（海地北部）', lon: -72.273, lat: 19.723, description: '按海地的傳統說法，這一帶的集會為 1791 年北部起義揭開序幕。', evidence: [
-        { excerpt: '按海地的傳統說法，這一帶的集會為 1791 年北部起義揭開序幕。', note: '海地角市政府介紹布瓦凱芒的集會傳統，並記述一週後北部爆發起義。', sourceIds: ['bois-caiman'], caveat: '集會確切日期、地點及經過仍有史學爭議。標記表示記憶地區。' },
+      { id: 'bois-caiman', name: '布瓦凱芒（海地北部）', lon: -72.273, lat: 19.723, description: '按海地的傳統說法，這一帶的集會為 1791 年北部起義揭開序幕。集會的確切日期、地點和經過仍有爭議。', evidence: [
+        { excerpt: '按海地的傳統說法，這一帶的集會為 1791 年北部起義揭開序幕。集會的確切日期、地點和經過仍有爭議。', note: '海地角市政府介紹布瓦凱芒的集會傳統，並記述一週後北部爆發起義。', sourceIds: ['bois-caiman'], caveat: '集會確切日期、地點及經過仍有史學爭議。標記表示記憶地區。' },
       ] },
       { id: 'vertieres', name: '韋爾蒂耶爾（海地角附近）', lon: -72.221, lat: 19.736, description: '1803 年，海地革命軍在這裏擊敗法國遠征軍。', evidence: [
         { excerpt: '1803 年，海地革命軍在這裏擊敗法國遠征軍。', note: '1803 年 11 月 18 日，德薩林率領的軍隊在韋爾蒂耶爾擊敗法軍。', sourceIds: ['vertieres-foundation'] },
@@ -147,7 +147,7 @@ export const lateMaps = {
   suez: {
     places: [
       { id: 'port-said', name: '塞得港', lon: 32.309, lat: 31.266, description: '塞得港位於運河北端。船隻從這裏進出地中海。', evidence: [
-        { excerpt: '塞得港位於運河北端。船隻從這裏進出地中海。', note: '1869 年地圖顯示塞得港位於運河的地中海入口。', sourceIds: ['suez-1869-map', 'suez-captain-log'] },
+        { excerpt: '塞得港位於運河北端。船隻從這裏進出地中海。', note: '1869 年的航行記錄從地中海一端的塞得港開始。', sourceIds: ['suez-1869-map', 'suez-captain-log'] },
       ] },
       { id: 'ismailia', name: '提姆薩湖（伊斯梅利亞旁）', lon: 32.289, lat: 30.578, description: '運河穿過提姆薩湖。伊斯梅利亞就在湖畔。', evidence: [
         { excerpt: '運河穿過提姆薩湖。伊斯梅利亞就在湖畔。', note: '1869 年船長記錄航道進入提姆薩湖，停泊於伊斯梅利亞。', sourceIds: ['suez-captain-log', 'suez-1869-map'] },
@@ -155,8 +155,8 @@ export const lateMaps = {
       { id: 'great-bitter-lake', name: '大苦湖', lon: 32.407, lat: 30.346, description: '大苦湖位於伊斯梅利亞和紅海之間，是運河水道的一部分。', evidence: [
         { excerpt: '大苦湖位於伊斯梅利亞和紅海之間，是運河水道的一部分。', note: '1869 年船長記錄由伊斯梅利亞南下，經過苦湖，再到蘇伊士。', sourceIds: ['suez-captain-log', 'suez-1869-map'] },
       ] },
-      { id: 'port-tawfiq', name: '蘇伊士（圖菲克港）', lon: 32.551, lat: 29.936, description: '圖菲克港位於運河南端。船隻可從這裏經蘇伊士灣駛往紅海。', evidence: [
-        { excerpt: '圖菲克港位於運河南端。船隻可從這裏經蘇伊士灣駛往紅海。', note: '1869 年船長記錄船隻抵達蘇伊士後駛進紅海。現今圖菲克港在運河南端。', sourceIds: ['suez-captain-log', 'suez-canal-authority'], caveat: '「圖菲克港」用於現今地點識別，1869 年的航海記錄多稱蘇伊士。' },
+      { id: 'port-tawfiq', name: '蘇伊士（圖菲克港）', lon: 32.551, lat: 29.936, description: '這裏是運河南端的蘇伊士。今天的圖菲克港就在附近，船隻可以經蘇伊士灣駛往紅海。', evidence: [
+        { excerpt: '這裏是運河南端的蘇伊士。今天的圖菲克港就在附近，船隻可以經蘇伊士灣駛往紅海。', note: '1869 年船長記錄船隊抵達蘇伊士及通往紅海的水道。現代運河規則列出圖菲克港。', sourceIds: ['suez-captain-log', 'suez-canal-authority'], caveat: '「圖菲克港」用於現今地點識別，1869 年的航海記錄多稱蘇伊士。' },
       ] },
     ],
     routes: [
@@ -166,7 +166,7 @@ export const lateMaps = {
         description: '蘇伊士運河穿過埃及，連接地中海和紅海。地圖顯示運河的大致走向。',
         evidence: [
           { excerpt: '蘇伊士運河穿過埃及，連接地中海和紅海。', note: '1869 年地圖及同年船長航海記錄展示兩海之間的通道。', sourceIds: ['suez-1869-map', 'suez-captain-log'] },
-          { excerpt: '地圖顯示運河的大致走向。', note: '路線按 1869 年地圖主要水道位置概繪。', sourceIds: ['suez-1869-map'], caveat: '圖上的折線不是 1869 年的精確測量線，亦不代表今天每一段的實際航道。' },
+          { excerpt: '地圖顯示運河的大致走向。', note: '按 1869 年航行記錄的地點次序概繪。另列同年的地圖和現代航行規則供對照。', sourceIds: ['suez-1869-map', 'suez-captain-log', 'suez-canal-authority'], caveat: '圖上的折線不是 1869 年的精確測量線，亦不代表今天每一段的實際航道。' },
         ],
         playbackStops: [
           { placeId: 'port-said', action: 'departure', description: '船隻從地中海駛進運河。1869 年，運河開幕儀式在塞得港舉行。', evidence: [
@@ -180,16 +180,16 @@ export const lateMaps = {
             { excerpt: '船隻沿運河向南航行，駛過水面較開闊的大苦湖。', note: '船長記錄 11 月 19 日由伊斯梅利亞進入苦湖，並描述大苦湖為較開闊水域。', sourceIds: ['suez-captain-log'] },
           ] },
           { placeId: 'port-tawfiq', action: 'arrival', description: '船隻到達運河南端，可以沿蘇伊士灣繼續駛往紅海。', evidence: [
-            { excerpt: '船隻到達運河南端，可以沿蘇伊士灣繼續駛往紅海。', note: '船長記錄 11 月 20 日抵達蘇伊士，完成運河通航並進入紅海。', sourceIds: ['suez-captain-log', 'suez-1869-map'] },
+            { excerpt: '船隻到達運河南端，可以沿蘇伊士灣繼續駛往紅海。', note: '船長記錄 11 月 20 日抵達蘇伊士，也描述了通往紅海的最後一段航道。', sourceIds: ['suez-captain-log', 'suez-1869-map'] },
           ] },
         ],
       },
     ],
     sources: [
-      { id: 'suez-1869-map', kind: 'primary', label: '瑞士蘇黎世聯邦理工學院圖書館｜1869 年蘇伊士運河地圖', url: 'https://www.e-rara.ch/zut/content/titleinfo/30405727', locator: 'The Engineer 1869 年 11 月 26 日附圖' },
+      { id: 'suez-1869-map', kind: 'reference', label: '瑞士蘇黎世聯邦理工學院圖書館｜1869 年蘇伊士運河地圖', url: 'https://www.e-rara.ch/zut/content/titleinfo/30405727', locator: 'The Engineer 1869 年 11 月 26 日附圖' },
       { id: 'suez-captain-log', kind: 'primary', label: '拿破崙基金會｜1869 年船長航海記錄', url: 'https://www.napoleon.org/wp-content/themes/napoleon/annexes/hors-serie/suez/en/html-content/inauguration/voyage/enmer_26-11-69.html', locator: '11 月 17 至 20 日航程及航道描述' },
       { id: 'suez-official-journal', kind: 'primary', label: '法國帝國官方公報｜1869 年塞得港開幕儀式', url: 'https://www.napoleon.org/wp-content/themes/napoleon/annexes/hors-serie/suez/en/html-content/inauguration/ceremonie/ceremonie2.html', locator: '1869 年 11 月 29 日公報節錄' },
-      { id: 'suez-canal-authority', kind: 'reference', label: '蘇伊士運河管理局｜運河歷史', url: 'https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/CanalHistory.aspx', locator: 'Port Said 至 Port Tawfiq 航道段落' },
+      { id: 'suez-canal-authority', kind: 'reference', label: '蘇伊士運河管理局｜航行規則', url: 'https://www.suezcanal.gov.eg/FlipPDFDocuments/Rules%20of%20Navigation.pdf#page=100', locator: 'Port Tewfik、Lake Timsah、Great Bitter Lakes' },
     ],
   },
   'berlin-conference': {
@@ -220,15 +220,15 @@ export const lateMaps = {
       ] },
       { id: 'addis-ababa', name: '亞的斯亞貝巴', lon: 38.76, lat: 9.03, description: '兩國在這裏簽訂戰後和約。意大利承認埃塞俄比亞獨立。', evidence: [
         { excerpt: '兩國在這裏簽訂戰後和約。', note: '1896 年 10 月 26 日的意大利與埃塞俄比亞和平條約於亞的斯亞貝巴簽署。', sourceIds: ['cambridge-treaty-list'] },
-        { excerpt: '意大利承認埃塞俄比亞獨立。', note: '當時公布的條約文本第三條摘要載明意大利承認埃塞俄比亞為主權獨立國家。', sourceIds: ['loc-treaty-text'] },
+        { excerpt: '意大利承認埃塞俄比亞獨立。', note: '國會圖書館所藏條約彙編的第三條摘要，記載意大利承認埃塞俄比亞為主權獨立國家。', sourceIds: ['loc-treaty-text'] },
       ] },
     ],
     routes: [],
     sources: [
-      { id: 'smithsonian-adwa', kind: 'reference', label: '史密森尼國家非洲藝術博物館｜阿杜瓦戰役', url: 'https://www.si.edu/object/battle-adwa%3Anmafa_2003-19-1', locator: 'Object Details' },
-      { id: 'ou-adwa', kind: 'research', label: '英國公開大學｜阿杜瓦戰役', url: 'https://www.open.edu/openlearn/mod/oucontent/view.php?id=142149&section=2', locator: '1 Resisting colonisation' },
+      { id: 'smithsonian-adwa', kind: 'reference', label: '史密森尼國家自然歷史博物館｜阿杜瓦戰役畫作', url: 'https://www.si.edu/object/nmnhanthropology_8378154', locator: 'African Voices 展品說明' },
+      { id: 'ou-adwa', kind: 'research', label: '英國開放大學｜阿杜瓦戰役', url: 'https://www.open.edu/openlearn/mod/oucontent/view.php?id=142149&section=2', locator: '1 Resisting colonisation' },
       { id: 'cambridge-treaty-list', kind: 'reference', label: '劍橋大學出版社｜1896 年和約書目', url: 'https://www.cambridge.org/core/books/abs/process-of-international-legal-reproduction/sources/CCEFBCFE474AE21528AB2B885A15DF93', locator: 'Treaty of Peace ... Addis Ababa, 26 October 1896' },
-      { id: 'loc-treaty-text', kind: 'primary', label: '美國國會圖書館｜1896 年和約文本刊本', url: 'https://tile.loc.gov/storage-services/service/gdc/gdclccn/a2/20/00/98/6/a22000986/a22000986.pdf#page=113', locator: '第 95 頁第 III 條摘要' },
+      { id: 'loc-treaty-text', kind: 'reference', label: '美國國會圖書館｜1896 年和約條文摘要', url: 'https://tile.loc.gov/storage-services/service/gdc/gdclccn/a2/20/00/98/6/a22000986/a22000986.pdf#page=113', locator: '第 95 頁第 III 條摘要' },
     ],
   },
 };

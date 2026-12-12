@@ -42,8 +42,8 @@ export const earlyMaps = {
           { placeId: 'malacca', action: 'passing', description: '船隊曾在馬六甲停靠。商船常經這裏往來南海和印度洋。', evidence: [{ excerpt: '船隊曾在馬六甲停靠。商船常經這裏往來南海和印度洋。', note: '遠航記錄列有馬六甲，並顯示船隊利用既有印度洋港口網絡。', sourceIds: ['columbia'] }] },
           { placeId: 'calicut', action: 'arrival', description: '船隊抵達古里。這座印度西南岸的商港，是早期遠航的主要目的地之一。', evidence: [{ excerpt: '船隊抵達古里。這座印度西南岸的商港，是早期遠航的主要目的地之一。', note: '古里見於早期遠航記載。', sourceIds: ['columbia'] }] },
         ],
-        description: '這條線串起船隊早期到訪的中國沿海、東南亞和印度港口。每次遠航停靠的港口不盡相同。',
-        evidence: [{ excerpt: '這條線串起船隊早期到訪的中國沿海、東南亞和印度港口。每次遠航停靠的港口不盡相同。', note: '航次表分列各次停靠港。圖線將不同早期航次串起來供比較。', sourceIds: ['columbia', 'macao'], caveat: '串連線不是某一次船隊的逐段航海紀錄。' }],
+        description: '圖中串起早期多次遠航的港口，每次停靠地點不同。鄭和有否親自帶領第二次遠航，資料的說法有別。',
+        evidence: [{ excerpt: '圖中串起早期多次遠航的港口，每次停靠地點不同。鄭和有否親自帶領第二次遠航，資料的說法有別。', note: '航次表分列各次停靠港。圖線將不同早期航次串起來供比較。', sourceIds: ['columbia', 'macao', 'met-ming'], caveat: '圖線綜合多次行程。博物館概括七次由鄭和指揮，大學航次表則指第二次由他籌辦，沒有親自帶隊。' }],
       },
       {
         name: '第五次航行的東非航段',
@@ -62,6 +62,7 @@ export const earlyMaps = {
     ],
     sources: [
       { id: 'columbia', kind: 'research', label: '哥倫比亞大學｜七次明朝遠航及停靠港', url: 'https://afe.easia.columbia.edu/special/china_1000ce_mingvoyages.htm' },
+      { id: 'met-ming', kind: 'reference', label: '大都會藝術博物館｜鄭和與七次遠航', url: 'https://www.metmuseum.org/art/collection/search/51649', locator: '藏品說明中 1405–1433 年段落' },
       { id: 'macao', kind: 'research', label: '澳門文化局《文化雜誌》｜鄭和船隊啟航地', url: 'https://www.icm.gov.mo/rc/viewer/pdfViewerParts/10058/3260#page=3' },
     ],
   },
@@ -85,7 +86,7 @@ export const earlyMaps = {
       },
     ],
     sources: [
-      { id: 'unesco', kind: 'reference', label: '聯合國教科文組織｜廷巴克圖市場與北方鹽礦', url: 'https://whc.unesco.org/en/list/119/' },
+      { id: 'unesco', kind: 'reference', label: '聯合國教科文組織｜廷巴克圖市場與北方鹽礦', url: 'https://whc.unesco.org/en/list/119' },
       { id: 'met', kind: 'research', label: '大都會藝術博物館｜加奧與桑海帝國', url: 'https://www.metmuseum.org/exhibitions/sahel-art-empire-sahara/inside-the-exhibition' },
     ],
   },
@@ -94,7 +95,7 @@ export const earlyMaps = {
       { id: 'palos', name: '帕洛斯', lon: -6.90, lat: 37.23, description: '帕洛斯在西班牙南部的河口一帶。1492 年，哥倫布的船隊從這裏出發。', evidence: [{ excerpt: '帕洛斯在西班牙南部的河口一帶。1492 年，哥倫布的船隊從這裏出發。', note: '拉斯卡薩斯節錄的日誌記載船隊於 1492 年 8 月由西班牙帕洛斯出發。', sourceIds: ['loc-palos'] }] },
       { id: 'gomera', name: '拉戈梅拉島', lon: -17.10, lat: 28.09, description: '拉戈梅拉島屬於加那利群島。船隊在橫渡大西洋前曾在這裏停靠。', evidence: [{ excerpt: '拉戈梅拉島屬於加那利群島。船隊在橫渡大西洋前曾在這裏停靠。', note: '日誌節錄記載船隊由拉戈梅拉島開始跨洋航程。', sourceIds: ['loc-gomera'] }] },
       { id: 'guanahani', name: '瓜納哈尼（約略位置）', lon: -74.47, lat: 24.08, description: '這是船隊在加勒比海最先登陸的島嶼。島址至今仍有爭議。地圖採用其中一個常見說法，標在巴哈馬的聖薩爾瓦多島。', evidence: [{ excerpt: '這是船隊在加勒比海最先登陸的島嶼。島址至今仍有爭議。地圖採用其中一個常見說法，標在巴哈馬的聖薩爾瓦多島。', note: '考古研究確認瓜納哈尼位於巴哈馬群島，現址有多個競爭假說。聖薩爾瓦多島是常見辨認。', sourceIds: ['florida'], caveat: '地圖點僅代表其中一種定位，不能當作確定登陸位置。' }] },
-      { id: 'hispaniola', name: '伊斯帕尼奧拉島北岸', lon: -72.11, lat: 19.78, description: '船隊後來到訪這個島。島的北岸一帶曾建有拉納維達據點。', evidence: [{ excerpt: '船隊後來到訪這個島。島的北岸一帶曾建有拉納維達據點。', note: '拉斯卡薩斯節錄的航海記錄及考古研究記述船隊到訪伊斯帕尼奧拉及建立納維達據點。', sourceIds: ['loc-journal', 'florida'], caveat: '標記為島嶼北岸概略位置。' }] },
+      { id: 'hispaniola', name: '伊斯帕尼奧拉島北岸', lon: -72.11, lat: 19.78, description: '船隊後來到訪這個島。島的北岸一帶曾建有拉納維達據點。', evidence: [{ excerpt: '船隊後來到訪這個島。島的北岸一帶曾建有拉納維達據點。', note: '佛羅里達博物館記述船隊沿海地北岸航行，以及 1492 年建立拉納維達據點。', sourceIds: ['florida-navidad'], caveat: '標記為北岸大概位置，不能視為已確認的遺址座標。' }] },
     ],
     routes: [
       {
@@ -111,11 +112,12 @@ export const earlyMaps = {
           { placeId: 'guanahani', action: 'arrival', description: '船隊登上當地原住民稱為瓜納哈尼的島嶼。島嶼的確切位置仍有爭議。', evidence: [{ excerpt: '船隊登上當地原住民稱為瓜納哈尼的島嶼。島嶼的確切位置仍有爭議。', note: '現存日誌節錄和考古研究均記錄瓜納哈尼，對應今天哪座島仍無定論。', sourceIds: ['loc-journal', 'florida'], caveat: '示意點採聖薩爾瓦多島假說。' }] },
         ],
         description: '船隊從帕洛斯出發，經加那利群島抵達加勒比海。地圖按記載的主要停靠點，畫到船隊首次登陸的島嶼。',
-        evidence: [{ excerpt: '船隊從帕洛斯出發，經加那利群島抵達加勒比海。地圖按記載的主要停靠點，畫到船隊首次登陸的島嶼。', note: '現存日誌節錄支持帕洛斯、拉戈梅拉及瓜納哈尼的次序。', sourceIds: ['loc-palos', 'loc-gomera', 'loc-journal'], caveat: '跨洋中間線段和瓜納哈尼島址都是示意，並非可重建的逐日航跡。' }],
+        evidence: [{ excerpt: '船隊從帕洛斯出發，經加那利群島抵達加勒比海。地圖按記載的主要停靠點，畫到船隊首次登陸的島嶼。', note: '現存日誌節錄支持帕洛斯、拉戈梅拉及瓜納哈尼的次序。', sourceIds: ['loc-palos', 'loc-gomera', 'loc-journal', 'florida'], caveat: '跨洋中間線段和瓜納哈尼島址都是示意，並非可重建的逐日航跡。' }],
       },
     ],
     sources: [
-      { id: 'loc-journal', kind: 'primary', label: '美國國會圖書館｜拉斯卡薩斯節錄哥倫布日誌的 1827 年英譯本', url: 'https://www.loc.gov/item/02008207/' },
+      { id: 'loc-journal', kind: 'research', label: '倫敦國王學院｜哥倫布日誌及拉斯卡薩斯的節錄', url: 'https://ems.kcl.ac.uk/print/b001.html', locator: '日誌流傳及編者的角色' },
+      { id: 'florida-navidad', kind: 'research', label: '佛羅里達自然歷史博物館｜海地北岸與拉納維達', url: 'https://www.floridamuseum.ufl.edu/histarch/research/haiti/en-bas-saline/', locator: 'Columbus and La Navidad' },
       { id: 'loc-palos', kind: 'primary', label: '美國國會圖書館｜日誌節錄的帕洛斯啟航條目', url: 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/personalnarrativ00colu/personalnarrativ00colu.pdf#page=17' },
       { id: 'loc-gomera', kind: 'primary', label: '美國國會圖書館｜日誌節錄的拉戈梅拉啟航條目', url: 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/personalnarrativ00colu/personalnarrativ00colu.pdf#page=22' },
       { id: 'florida', kind: 'research', label: '佛羅里達自然歷史博物館｜瓜納哈尼的地點辨認', url: 'https://www.floridamuseum.ufl.edu/caribarch/education/columbus/' },
@@ -123,10 +125,10 @@ export const earlyMaps = {
   },
   'atlantic-slave-trade': {
     places: [
-      { id: 'ouidah', name: '維達沿岸', lon: 2.10, lat: 6.29, description: '維達位於今天的貝寧沿岸。1714 年，奴隸商人在這裏買下被奴役的非洲人，用 Sarah Gally 號強行把他們運往牙買加。', evidence: [{ excerpt: '維達位於今天的貝寧沿岸。1714 年，奴隸商人在這裏買下被奴役的非洲人，用 Sarah Gally 號強行把他們運往牙買加。', note: 'SlaveVoyages 的個別航次紀錄列出船名、維達的購入地及牙買加的抵達地。', sourceIds: ['slavevoyages'] }] },
-      { id: 'jamaica', name: '牙買加金斯敦', lon: -76.80, lat: 17.95, description: '金斯敦是牙買加的港口。1714 年，Sarah Gally 號抵達這裏，被販運的非洲人在此下船。', evidence: [{ excerpt: '金斯敦是牙買加的港口。1714 年，Sarah Gally 號抵達這裏，被販運的非洲人在此下船。', note: 'SlaveVoyages 將牙買加金斯敦列為這次航行的下船港，並記錄抵達年份。', sourceIds: ['slavevoyages'] }] },
+      { id: 'ouidah', name: '維達沿岸', lon: 2.10, lat: 6.29, description: '維達位於今天的貝寧沿岸。奴隸商人在這裏買下被奴役的非洲人。Sarah Gally 號把他們強行運往牙買加，於 1714 年抵達。', evidence: [{ excerpt: '維達位於今天的貝寧沿岸。奴隸商人在這裏買下被奴役的非洲人。Sarah Gally 號把他們強行運往牙買加，於 1714 年抵達。', note: 'SlaveVoyages 的個別航次紀錄列出船名、維達的購入地及牙買加的抵達地。', sourceIds: ['slavevoyages'] }] },
+      { id: 'jamaica', name: '牙買加金斯敦', lon: -76.80, lat: 17.95, description: '1714 年，Sarah Gally 號抵達牙買加的金斯敦。不同記錄所列的抵達人數有出入。', evidence: [{ excerpt: '1714 年，Sarah Gally 號抵達牙買加的金斯敦。不同記錄所列的抵達人數有出入。', note: 'SlaveVoyages 第 20640 號列明金斯敦。牙買加船舶抵達表也列出 1714 年 11 月 15 日的 Sarah Gally 號。', sourceIds: ['slavevoyages', 'jamaica-arrivals'], caveat: 'SlaveVoyages 航次索引列 370 人，抵達表轉錄列 350 人。兩者有出入，不能確定實數。' }] },
       { id: 'luanda', name: '羅安達', lon: 13.23, lat: -8.80, description: '羅安達是今天安哥拉的重要港口。許多非洲人被迫從這裏登船前往巴西。', evidence: [{ excerpt: '羅安達是今天安哥拉的重要港口。許多非洲人被迫從這裏登船前往巴西。', note: '劍橋大學出版社的研究記述羅安達在安哥拉與巴西之間的強迫跨洋販運中的地位。', sourceIds: ['cambridge'] }] },
-      { id: 'rio', name: '里約熱內盧', lon: -43.19, lat: -22.90, description: '里約熱內盧是巴西的重要港口。19 世紀，被販運的非洲人曾被迫在瓦隆古碼頭下船。', evidence: [{ excerpt: '里約熱內盧是巴西的重要港口。19 世紀，被販運的非洲人曾被迫在瓦隆古碼頭下船。', note: '世界遺產介紹確認里約熱內盧的瓦隆古碼頭自 1811 年起用作被奴役非洲人的抵達與下船處。', sourceIds: ['valongo'] }] },
+      { id: 'rio', name: '里約熱內盧', lon: -43.19, lat: -22.90, description: '里約熱內盧是巴西的重要港口。19 世紀，被販運的非洲人曾被迫在瓦隆古碼頭下船。', evidence: [{ excerpt: '里約熱內盧是巴西的重要港口。19 世紀，被販運的非洲人曾被迫在瓦隆古碼頭下船。', note: '世界遺產委員會記錄瓦隆古碼頭於 1811 年開始建造，用來接收被販運的非洲人。', sourceIds: ['valongo'] }] },
     ],
     routes: [
       {
@@ -139,11 +141,11 @@ export const earlyMaps = {
           [-76.87, 17.93], [-76.83, 17.94], 'jamaica',
         ],
         playbackStops: [
-          { placeId: 'ouidah', action: 'departure', description: '1714 年，非洲人在維達沿岸被迫登上 Sarah Gally 號，船隻隨後駛往牙買加。', evidence: [{ excerpt: '1714 年，非洲人在維達沿岸被迫登上 Sarah Gally 號，船隻隨後駛往牙買加。', note: '航次資料列出 Sarah Gally 號在維達購入被奴役者並駛往牙買加。', sourceIds: ['slavevoyages'], caveat: '資料記錄購入與航程，未重建每一人的登船位置和經歷。' }] },
-          { placeId: 'jamaica', action: 'arrival', description: '被販運的非洲人在金斯敦被迫下船。上岸後，他們仍然受奴役。', evidence: [{ excerpt: '被販運的非洲人在金斯敦被迫下船。', note: '航次資料記錄 370 人在金斯敦下船。', sourceIds: ['slavevoyages'] }, { excerpt: '上岸後，他們仍然受奴役。', note: '航次資料把這些人記作被奴役者，抵達並不意味取得自由。', sourceIds: ['slavevoyages'] }] },
+          { placeId: 'ouidah', action: 'departure', description: '航次資料把維達列為販運者買入非洲人的港口。Sarah Gally 號在 1714 年抵達牙買加。', evidence: [{ excerpt: '航次資料把維達列為販運者買入非洲人的港口。Sarah Gally 號在 1714 年抵達牙買加。', note: '航次資料列出 Sarah Gally 號在維達購入被奴役者並駛往牙買加。', sourceIds: ['slavevoyages'], caveat: '資料記錄購入與航程，未重建每一人的登船位置和經歷。' }] },
+          { placeId: 'jamaica', action: 'arrival', description: '被販運的非洲人在金斯敦被迫下船。抵達人數的記錄有出入。上岸後，他們仍然受奴役。', evidence: [{ excerpt: '被販運的非洲人在金斯敦被迫下船。抵達人數的記錄有出入。', note: '資料庫與牙買加抵達表都記錄這艘船到達牙買加，但兩者列出的人數不同。', sourceIds: ['slavevoyages', 'jamaica-arrivals'], caveat: 'SlaveVoyages 航次索引列 370 人，抵達表轉錄列 350 人。兩者有出入，不能確定實數。' }, { excerpt: '上岸後，他們仍然受奴役。', note: '航次資料把這些人記作被奴役者，抵達並不意味取得自由。', sourceIds: ['slavevoyages'] }] },
         ],
-        description: '1714 年，Sarah Gally 號把被奴役的非洲人從維達強行運往金斯敦。地圖根據航行記錄，連起出發港和抵達港。',
-        evidence: [{ excerpt: '1714 年，Sarah Gally 號把被奴役的非洲人從維達強行運往金斯敦。地圖根據航行記錄，連起出發港和抵達港。', note: 'SlaveVoyages 紀錄確認船名、年代、購入和下船港。', sourceIds: ['slavevoyages'], caveat: '中間曲線是地圖示意，不能當作 Sarah Gally 號的精確航跡。' }],
+        description: '1714 年，Sarah Gally 號把被奴役的非洲人從維達強行運往金斯敦。地圖連起販運者買入和迫使被奴役者下船的兩個港口。',
+        evidence: [{ excerpt: '1714 年，Sarah Gally 號把被奴役的非洲人從維達強行運往金斯敦。地圖連起販運者買入和迫使被奴役者下船的兩個港口。', note: 'SlaveVoyages 紀錄確認船名、年代、購入和下船港。', sourceIds: ['slavevoyages'], caveat: '中間曲線是地圖示意，不能當作 Sarah Gally 號的精確航跡。' }],
       },
       {
         name: '安哥拉往巴西',
@@ -158,13 +160,15 @@ export const earlyMaps = {
           { placeId: 'rio', action: 'arrival', description: '19 世紀，被販運到里約熱內盧的非洲人，有些被迫在瓦隆古碼頭下船。', evidence: [{ excerpt: '19 世紀，被販運到里約熱內盧的非洲人，有些被迫在瓦隆古碼頭下船。', note: '世界遺產介紹記錄瓦隆古碼頭於 19 世紀用於被奴役非洲人下船。', sourceIds: ['valongo'], caveat: '此碼頭史料不表示上方每次安哥拉航行都曾使用它。' }] },
         ],
         description: '奴隸商人多次把非洲人從羅安達強行運往里約熱內盧。地圖顯示從安哥拉到巴西的大致方向。每次航行經過的海域和停靠地點可能不同。',
-        evidence: [{ excerpt: '奴隸商人多次把非洲人從羅安達強行運往里約熱內盧。地圖顯示從安哥拉到巴西的大致方向。每次航行經過的海域和停靠地點可能不同。', note: '安哥拉至巴西的強迫販運有長期研究。里約熱內盧的碼頭遺址確認當地的抵達史。', sourceIds: ['cambridge', 'valongo'], caveat: '線條綜合代表跨洋方向，並非一艘船的逐段航海紀錄。' }],
+        evidence: [{ excerpt: '奴隸商人多次把非洲人從羅安達強行運往里約熱內盧。地圖顯示從安哥拉到巴西的大致方向。每次航行經過的海域和停靠地點可能不同。', note: '安哥拉至巴西的強迫販運有長期研究。里約熱內盧的碼頭遺址確認當地的抵達史。', sourceIds: ['cambridge', 'rio-luanda', 'valongo'], caveat: '線條綜合代表跨洋方向，並非一艘船的逐段航海紀錄。' }],
       },
     ],
     sources: [
       { id: 'slavevoyages', kind: 'research', label: 'SlaveVoyages｜Sarah Gally 號由維達至金斯敦的航程記錄', url: 'https://www.slavevoyages.org/voyage/20640' },
+      { id: 'jamaica-arrivals', kind: 'primary', label: '牙買加船舶抵達表轉錄（1702–1756）', url: 'https://www.academia.edu/99629244/Jamaica_slave_ship_arrivals_1702_1756', locator: '1714 年 11 月 15 日 Sarah Gally 一行' },
       { id: 'cambridge', kind: 'research', label: '劍橋大學出版社｜安哥拉與巴西的跨大西洋奴隸貿易', url: 'https://assets.cambridge.org/97805218/63308/excerpt/9780521863308_excerpt.pdf#page=1' },
-      { id: 'valongo', kind: 'reference', label: '聯合國教科文組織｜里約熱內盧瓦隆古碼頭', url: 'https://whc.unesco.org/en/list/1548/' },
+      { id: 'rio-luanda', kind: 'research', label: '《全球奴隸制期刊》｜跨南大西洋的販運', url: 'https://brill.com/view/journals/jgs/2/3/article-p337_6.pdf#page=28', locator: '第 364–365 頁及表六' },
+      { id: 'valongo', kind: 'reference', label: '聯合國教科文組織｜瓦隆古碼頭列入世界遺產的決議', url: 'https://whc.unesco.org/en/decisions/6907/', locator: 'Outstanding Universal Value' },
     ],
   },
   malacca: {
@@ -197,7 +201,7 @@ export const earlyMaps = {
   },
   potosi: {
     places: [
-      { id: 'cerro-rico', name: '波托西銀山', lon: -65.75, lat: -19.62, description: '這座山就在波托西城旁。1545 年，工人開始在這裏開採銀礦。', evidence: [{ excerpt: '這座山就在波托西城旁。1545 年，工人開始在這裏開採銀礦。', note: '世界遺產資料記錄銀山與波托西城的關係，以及 1545 年開始的採礦史。', sourceIds: ['unesco', 'unesco-mine'] }] },
+      { id: 'cerro-rico', name: '波托西銀山', lon: -65.75, lat: -19.62, description: '這座山在波托西城旁。1545 年，西班牙殖民時期的採銀業在這裏興起。', evidence: [{ excerpt: '這座山在波托西城旁。1545 年，西班牙殖民時期的採銀業在這裏興起。', note: '世界遺產資料記錄銀山與波托西城的關係，以及 1545 年開始的採礦史。', sourceIds: ['unesco', 'unesco-mine'] }] },
       { id: 'mint', name: '波托西鑄幣廠', lon: -65.75, lat: -19.59, description: '殖民政府在波托西用白銀鑄造錢幣。圖上標示現存鑄幣廠的位置。', evidence: [{ excerpt: '殖民政府在波托西用白銀鑄造錢幣。圖上標示現存鑄幣廠的位置。', note: '世界遺產介紹把皇家鑄幣廠列入波托西歷史建築，與銀礦經濟相連。', sourceIds: ['unesco'], caveat: '標記是現存建築的位置，並非所有殖民時期鑄幣活動的位置。' }] },
       { id: 'arica', name: '阿里卡港', lon: -70.32, lat: -18.47, description: '阿里卡是今天智利北部的港口，曾轉運白銀和礦場用的水銀。', evidence: [{ excerpt: '阿里卡是今天智利北部的港口，曾轉運白銀和礦場用的水銀。', note: '智利的歷史研究明述殖民時期白銀與水銀都經過阿里卡港。', sourceIds: ['historia'] }] },
     ],
@@ -216,7 +220,7 @@ export const earlyMaps = {
     ],
     sources: [
       { id: 'historia', kind: 'research', label: '智利天主教大學《Historia》｜阿里卡與波托西之間的白銀大道', url: 'https://revistahistoria.uc.cl/index.php/rhis/article/download/7620/7152/13856#page=2' },
-      { id: 'unesco', kind: 'reference', label: '聯合國教科文組織｜波托西銀山與鑄幣廠', url: 'https://whc.unesco.org/en/list/420/' },
+      { id: 'unesco', kind: 'reference', label: '聯合國教科文組織｜波托西銀山與鑄幣廠', url: 'https://whc.unesco.org/en/list/420', locator: 'City of Potosí' },
       { id: 'unesco-mine', kind: 'reference', label: '聯合國教科文組織｜波托西銀山開採', url: 'https://whc.unesco.org/en/activities/747/' },
     ],
   },
@@ -297,7 +301,7 @@ export const earlyMaps = {
         ],
         playbackStops: [
           { placeId: 'banda-neira', action: 'departure', description: '部分班達居民被俘後，被迫登船。圖上用班達奈拉島代表出發地一帶。', evidence: [{ excerpt: '部分班達居民被俘後，被迫登船。圖上用班達奈拉島代表出發地一帶。', note: '博物館研究記述被俘班達人被裝船運離群島，但未指定單一出發碼頭。', sourceIds: ['westfries'], caveat: '班達奈拉標記只代表群島港口，不是有證據的實際登船點。' }] },
-          { placeId: 'batavia', action: 'arrival', description: '部分居民被運到巴達維亞後，被迫住在城外一帶，無法自由返回家園。', evidence: [{ excerpt: '部分居民被運到巴達維亞後，被迫住在城外一帶，無法自由返回家園。', note: '博物館研究記述倖存者在巴達維亞附近被分配土地，但表示希望返回班達。', sourceIds: ['westfries'] }] },
+          { placeId: 'batavia', action: 'arrival', description: '部分被俘居民被迫住在巴達維亞城外。後來有婦女和兒童被送回班達，在種植園受奴役。', evidence: [{ excerpt: '部分被俘居民被迫住在巴達維亞城外。後來有婦女和兒童被送回班達，在種植園受奴役。', note: '研究記錄倖存者在城外被分配土地。其後部分男子被扣留，婦女與兒童被送回班達強迫勞動。', sourceIds: ['westfries'] }] },
         ],
         description: '征服群島後，公司用船把部分被俘居民強行送往巴達維亞。圖上用群島的一座港口代表出發地，船隻實際經過的海域可能不同。',
         evidence: [{ excerpt: '征服群島後，公司用船把部分被俘居民強行送往巴達維亞。圖上用群島的一座港口代表出發地，船隻實際經過的海域可能不同。', note: '博物館研究確認 1621 年征服後近 800 名被俘班達人遭船運至巴達維亞。', sourceIds: ['westfries'], caveat: '史料未在這個來源中交代逐段海路與確切登船港。' }],

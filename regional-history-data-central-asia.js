@@ -21,10 +21,11 @@ export const centralAsianHistories = [
       { id: "ca-unesco-volume-5", label: "聯合國教科文組織｜《中亞文明史》第五卷", url: "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_e08a67ce-fa3a-43fe-b234-58dca0d06a39?_=130205eng.pdf", kind: "research", locator: "第 34–103 頁：布哈拉、希瓦、浩罕與哈薩克汗國" },
       { id: "ca-met-1600", label: "大都會藝術博物館｜中亞與北亞 1400–1600 年", url: "https://www.metmuseum.org/it/toah/ht/08/nc", kind: "research" },
       { id: "ca-unesco-khiva-archives", label: "聯合國教科文組織｜希瓦汗宮檔案名錄", url: "https://www.unesco.org/en/memory-world/archives-chancellery-khiva-khans", kind: "reference" },
-      { id: "ca-loc-khanates-map", label: "美國國會圖書館｜1875 年布哈拉、希瓦、浩罕與俄屬突厥斯坦地圖", url: "https://www.loc.gov/resource/gdcwdl.wdl_07322/", kind: "primary" },
+      { id: "ca-loc-khanates-map", label: "美國國會圖書館｜1875 年布哈拉、希瓦、浩罕與俄屬突厥斯坦地圖", url: "https://www.loc.gov/resource/gdcwdl.wdl_07322/", kind: "reference", locator: "1875 年地圖的館藏記錄，製圖者為美國外交官 Eugene Schuyler。" },
       { id: "ca-unesco-khiva-eval", label: "聯合國教科文組織／ICOMOS｜希瓦歷史城區評估", url: "https://whc.unesco.org/document/153716", kind: "research", locator: "第 37 頁：1873 年後的保護國地位" },
       { id: "ca-met-1800", label: "大都會藝術博物館｜中亞與北亞 1800–1900 年", url: "https://www.metmuseum.org/fr/toah/ht/10/nc.html", kind: "research" },
-      { id: "ca-unesco-volume-6", label: "聯合國教科文組織｜《中亞文明史》第六卷", url: "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_1585c732-773d-462a-8c7d-c8cf36ebdca7?_=141275eng.pdf", kind: "research", locator: "第 33–50、88–90 頁：俄國擴張、殖民經濟與 1898 年安集延起事" },
+      { id: "ca-unesco-volume-6", label: "聯合國教科文組織｜《中亞文明史》第六卷", url: "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_1585c732-773d-462a-8c7d-c8cf36ebdca7?_=141275eng.pdf&from=1&to=993#page=91", kind: "research", locator: "第 33–50 頁俄國擴張、第 88–90 頁殖民經濟與 1898 年安集延起事。可搜尋 Tashkent、Guljemal、Andijan uprising。" },
+      { id: "ca-afrasiab", label: "《伊朗百科全書》｜阿弗拉西阿卜古城遺址", url: "https://www.iranicaonline.org/articles/afrasiab-turanian-king/afrasiab-the-ruined-site/", kind: "research" },
     ],
     tracks: [
       {
@@ -33,9 +34,9 @@ export const centralAsianHistories = [
         milestones: [
           {
             id: "central-asia-sarazm",
-            date: "約前 3500–2000 年",
+            date: "約公元前第 4 至第 3 千紀",
             title: "薩拉茲姆：山地放牧與河谷耕作相接",
-            summary: "薩拉茲姆的農民與山區牧民長期往來，物品更遠達伊朗高原和印度河流域。",
+            summary: "遺物顯示，薩拉茲姆的農民與山區牧民長期往來，居民也與伊朗高原和印度河流域有聯繫。",
             detail: "薩拉茲姆位於今天的塔吉克。出土的房屋和工藝材料，讓人看見河谷居民怎樣耕作和製作器物。聚落發展到後期，金屬加工尤其重要。\n\n各地出土的物品可以互相比較，讓人推測居民與遠方有交易。至於物品沿哪條路運送，證據還不完整。",
             caveat: "「原始城市」是考古描述，不代表已證實存在一個統一國家；金屬加工在聚落後期尤其重要。",
             sources: ["ca-unesco-sarazm"],
@@ -53,8 +54,8 @@ export const centralAsianHistories = [
             id: "central-asia-saka",
             date: "約前 1000 年至公元初",
             title: "草原騎乘與薩迦等社群",
-            summary: "草原居民騎馬放牧，彼此結盟，也和綠洲城鎮的居民做生意。",
-            detail: "約從公元前 1000 年起，馬匹在中亞草原日益重要。牧民帶着牲畜在不同牧場之間移動。\n\n外地文獻用「薩迦」或「斯基泰」泛指一些草原社群。墓中器物和交換得來的物品，留下各地居民結盟和遠距離往來的線索。",
+            summary: "草原居民騎馬放牧，也和綠洲城鎮的居民交換物品。",
+            detail: "約從公元前 1000 年起，馬匹在中亞草原日益重要。牧民帶着牲畜在不同牧場之間移動。\n\n外地文獻用「薩迦」或「斯基泰」泛指一些草原社群。墓中器物和交換得來的物品留下遠距離往來的線索，但不足以證明某兩個族群曾結盟。",
             caveat: "薩迦是古代文獻中的廣泛稱呼，不能直接當成單一民族或現代國民身份。",
             sources: ["ca-met-ancient", "ca-unesco-silk-network"],
           },
@@ -125,12 +126,12 @@ export const centralAsianHistories = [
         milestones: [
           {
             id: "central-asia-mongol-conquest",
-            date: "1219 年起至 13 世紀",
+            date: "13 世紀初起",
             title: "蒙古征服與察合台系統治",
-            summary: "蒙古征服重創撒馬爾罕，居民重建家園後，部分商路才逐漸恢復。",
-            detail: "十三世紀初，蒙古軍隊攻入河中。撒馬爾罕的阿弗拉西阿卜舊城遭到摧毀，居民傷亡，生計也受到沉重打擊。\n\n後來，察合台家族統治當地，各地陸續重建。一些路線重新有商旅往來，各城恢復的速度卻不一樣。",
-            caveat: "各城市受戰爭影響和復原速度不同，不能把整個中亞寫成同一種結局。",
-            sources: ["ca-met-mongol", "ca-unesco-samarkand", "ca-unesco-zarafshan"],
+            summary: "蒙古軍在 1220 年攻陷撒馬爾罕。日後城市重新發展，古城原址卻沒有恢復昔日面貌。",
+            detail: "1220 年，成吉思汗的軍隊攻下撒馬爾罕，阿弗拉西阿卜古城遭到破壞。這個舊城區後來成為遺址。\n\n察合台家族後來統治河中地區。這一帶仍有跨地區商路，撒馬爾罕到帖木兒時代又成為重要的城市。",
+            caveat: "古城原址的衰落和整座城市其後的發展要分開看。其他中亞城市的經歷也未必相同。",
+            sources: ["ca-met-mongol", "ca-unesco-samarkand", "ca-unesco-zarafshan", "ca-afrasiab"],
           },
           {
             id: "central-asia-timur",
@@ -168,7 +169,7 @@ export const centralAsianHistories = [
             date: "18 世紀至 19 世紀中葉",
             title: "布哈拉、希瓦、浩罕各自經營",
             summary: "布哈拉、希瓦和浩罕各有統治家族，草原上的哈薩克人也自行選擇盟友。",
-            detail: "河中與花剌子模一帶，布哈拉、希瓦和費爾干納的浩罕各自管理水渠、稅收、市集和外交。希瓦汗宮還保存了官府辦事、發薪和對外交涉的文書。\n\n草原上的哈薩克人同時面對準噶爾、清朝和俄國的壓力。各部視乎自身處境，決定與誰談判、結盟或對抗。",
+            detail: "布哈拉、希瓦和費爾干納的浩罕各有自己的朝廷。希瓦汗國留下的官府檔案，記錄了地方行政，以及和布哈拉、浩罕、俄國等地的外交往來。\n\n草原上的哈薩克人同時面對準噶爾、清朝和俄國的壓力。各部視乎自身處境，決定與誰談判、結盟或對抗。",
             caveat: "汗宮檔案偏向統治者與官吏視角，仍須與民間、考古及其他地區材料對讀。",
             sources: ["ca-unesco-volume-5", "ca-unesco-khiva-archives", "ca-met-1800"],
           },
@@ -178,7 +179,7 @@ export const centralAsianHistories = [
             title: "俄國擴張與分階段征服",
             summary: "俄國逐步控制中亞，有些地方被直接併吞，有些保留了權力受限的統治者。",
             detail: "十八世紀，部分哈薩克統治者為應對準噶爾壓力，尋求俄國保護。俄國當時仍未控制整片草原。十九世紀三四十年代，肯尼斯里還曾領導反抗。\n\n俄軍在 1865 年奪取塔什干，1868 年攻下撒馬爾罕。希瓦在 1873 年成為俄國保護國，與布哈拉一樣保留了權力受限的統治者。浩罕則在 1876 年被俄國直接併吞。\n\n1884 年，帖克部的女性領袖古莉賈瑪爾汗（Guljemal Khan）參與談判後，俄國未經交戰便控制了木鹿。各地的土地、稅收和貿易安排也隨之改變。",
-            caveat: "俄國、英國和地方史料對征服的說法不同；十九世紀歐洲製作的地圖也帶有製圖者的政治視角。",
+            caveat: "美國外交官舒勒在 1875 年出版的地圖，是從當時的外來觀察者角度繪製。俄國的軍事佔領、建立保護國和直接併吞是不同階段，不能只依地圖顏色判斷。",
             sources: ["ca-met-1800", "ca-unesco-volume-6", "ca-unesco-khiva-eval", "ca-loc-khanates-map"],
           },
           {

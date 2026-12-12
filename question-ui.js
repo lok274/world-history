@@ -1,4 +1,4 @@
-import { makeSourceList } from "./evidence-ui.js?v=reading-1";
+import { makeSourceList } from "./evidence-ui.js?v=review-1";
 
 export function renderQuestion(id, question, sources, headingTag = "h3") {
   if (!question) return null;

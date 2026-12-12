@@ -4,7 +4,7 @@ export const figuresAfricaEuropeOceania = [
     name: "阿斯基亞・穆罕默德",
     years: "在位約 1493–1528 年",
     region: "africa",
-    summary: "阿斯基亞・穆罕默德登上王位後，資助伊斯蘭學者，讓貿易重鎮廷巴克圖也成為求學之地。",
+    summary: "阿斯基亞・穆罕默德登上王位後，資助伊斯蘭學者，吸引更多人到貿易重鎮廷巴克圖求學。",
     sections: [
       {
         heading: "處境",
@@ -16,7 +16,7 @@ export const figuresAfricaEuropeOceania = [
       },
       {
         heading: "行動",
-        text: "1493 年後，阿斯基亞擴大了桑海帝國的勢力，也出錢支持伊斯蘭學者。愈來愈多人在廷巴克圖學習和研究宗教，這座商業城市的學術地位也隨之提高。\n\n阿斯基亞曾到穆斯林的聖地麥加朝聖，也就是到聖地禮拜。在西非的加奧，今天仍能看到以他命名的泥土建築群。\n\n聯合國教科文組織把阿斯基亞墓的建造年份定為 1495 年。這座墓保留了西非薩赫勒地區用泥土建造大型建築的傳統。",
+        text: "1493 年後，阿斯基亞擴大了桑海帝國的勢力，也出錢支持伊斯蘭學者。廷巴克圖吸引了撒哈拉和北非的學者，成為研究伊斯蘭教的重要城市。\n\n阿斯基亞曾到穆斯林的聖地麥加朝聖，也就是到聖地禮拜。在西非的加奧，今天仍能看到以他命名的泥土建築群。\n\n聯合國教科文組織把阿斯基亞墓的建造年份定為 1495 年。這座墓保留了西非薩赫勒地區用泥土建造大型建築的傳統。",
         evidence: [
           { excerpt: "1493 年後，阿斯基亞擴大了桑海帝國的勢力，也出錢支持伊斯蘭學者。", note: "博物館年表記載 1493 至 1528 年間的擴張，展覽也介紹阿斯基亞與伊斯蘭學者的關係。", sourceIds: ["met-chronology", "met-sahel"] },
           { excerpt: "聯合國教科文組織把阿斯基亞墓的建造年份定為 1495 年。", note: "世界遺產資料列明阿斯基亞墓的位置和建造年份。", sourceIds: ["unesco-tomb"], caveat: "墓葬資料與口傳的朝聖細節屬不同類型證據。" },
@@ -41,9 +41,9 @@ export const figuresAfricaEuropeOceania = [
     relatedEvents: [{ id: "songhai", relation: "direct" }],
     relatedMilestones: [{ id: "africa-songhai", relation: "direct" }],
     sources: [
-      { id: "met-chronology", label: "大都會藝術博物館｜西非 1400–1600 年年表", url: "https://artistproject.metmuseum.org/toah/ht/08/afu.html", kind: "research", locator: "宋海 1465–1591；阿斯基亞 1493–1528" },
+      { id: "met-chronology", label: "大都會藝術博物館｜西非 1400–1600 年年表", url: "https://artistproject.metmuseum.org/toah/ht/08/afu.html", kind: "research", locator: "桑海 1465–1591，阿斯基亞 1493–1528" },
       { id: "met-sahel", label: "大都會藝術博物館｜薩赫勒藝術與帝國", url: "https://www.metmuseum.org/ko/exhibitions/sahel-art-empire-sahara/inside-the-exhibition", kind: "research", locator: "Songhay Empire 段落" },
-      { id: "unesco-tomb", label: "聯合國教科文組織｜阿斯基亞墓", url: "https://whc.unesco.org/en/list/1139/", kind: "research", locator: "Brief synthesis" },
+      { id: "unesco-tomb", label: "聯合國教科文組織｜阿斯基亞墓", url: "https://whc.unesco.org/en/list/1139", kind: "research", locator: "Tomb of Askia 條目開首" },
     ],
   },
   {
@@ -63,9 +63,9 @@ export const figuresAfricaEuropeOceania = [
       },
       {
         heading: "行動",
-        text: "1895 至 1896 年間，泰圖隨軍北上，參與戰時政務和軍中工作。在一幅描繪阿杜瓦戰役的畫裏，畫家把她畫在軍隊之中。這能讓我們看出後人怎樣記住她，至於她有沒有親自上陣，單看畫作很難確定。\n\n1896 年 3 月 1 日，埃塞俄比亞軍隊在阿杜瓦擊敗意大利軍隊。參與這場勝仗的，還有來自各地的將領、士兵，以及負責運送糧食和其他物資的人。",
+        text: "1895 至 1896 年間，泰圖隨軍北上，參與戰時政務和軍中工作。史密森尼收藏的阿杜瓦戰役畫作裏，泰圖出現在左下方。這能讓我們看出後人怎樣記住她，她曾經領軍，但是否親自持械作戰，仍然缺乏證據。\n\n1896 年 3 月 1 日，埃塞俄比亞軍隊在阿杜瓦擊敗意大利軍隊。參與這場勝仗的，還有來自各地的將領、士兵，以及負責運送糧食和其他物資的人。",
         evidence: [
-          { excerpt: "在一幅描繪阿杜瓦戰役的畫裏，畫家把她畫在軍隊之中。", note: "史密森尼收藏了戰役畫作。德國之聲訪問的歷史顧問指出，目前沒有證據證明泰圖親自作戰。", sourceIds: ["smithsonian-painting", "open-adwa", "dw-taytu"], caveat: "圖像是對戰役的呈現，不能直接等同戰場逐秒記錄。" },
+          { excerpt: "史密森尼收藏的阿杜瓦戰役畫作裏，泰圖出現在左下方。", note: "史密森尼的藏品說明標出泰圖的位置。德國之聲訪問的歷史顧問指出，目前沒有證據證明泰圖親自作戰。", sourceIds: ["smithsonian-painting", "open-adwa", "dw-taytu"], caveat: "圖像是對戰役的呈現，不能直接等同戰場逐秒記錄。" },
           { excerpt: "1896 年 3 月 1 日，埃塞俄比亞軍隊在阿杜瓦擊敗意大利軍隊。", note: "開放大學列出戰役日期和結果，並介紹埃塞俄比亞各地如何合力抵抗。", sourceIds: ["open-adwa"] },
         ],
       },
@@ -80,8 +80,8 @@ export const figuresAfricaEuropeOceania = [
       },
     ],
     question: {
-      prompt: "畫家把泰圖畫在阿杜瓦的軍隊中，單看這幅畫能確定甚麼？",
-      options: ["泰圖在戰場上親自作戰", "畫家認為泰圖在戰役中佔有一席之地", "泰圖獨自指揮各地的軍隊"],
+      prompt: "史密森尼收藏的阿杜瓦戰役畫作，能直接告訴我們甚麼？",
+      options: ["泰圖在戰場上親自作戰", "畫家在戰役場景的左下方畫了泰圖", "泰圖獨自指揮各地的軍隊"],
       answerIndex: 1,
       explanation: "畫家把泰圖放進戰役的場景，讓人看見後人怎樣記住她。她當天做過哪些事，還要查閱其他記錄。",
       sourceIds: ["smithsonian-painting", "open-adwa", "dw-taytu"],
@@ -90,7 +90,7 @@ export const figuresAfricaEuropeOceania = [
     relatedMilestones: [{ id: "africa-adwa", relation: "direct" }],
     sources: [
       { id: "open-adwa", label: "英國開放大學｜阿杜瓦戰役與反殖民抵抗", url: "https://www.open.edu/openlearn/mod/oucontent/view.php?id=142149&section=2", kind: "research", locator: "Resisting colonisation 段落" },
-      { id: "smithsonian-painting", label: "史密森尼學會｜阿杜瓦戰役畫作館藏", url: "https://www.si.edu/object/nmnhanthropology_8378154", kind: "primary", locator: "館藏圖像" },
+      { id: "smithsonian-painting", label: "史密森尼學會｜阿杜瓦戰役畫作館藏", url: "https://www.si.edu/object/nmnhanthropology_8378154", kind: "research", locator: "館藏圖像" },
       { id: "dw-taytu", label: "德國之聲｜泰圖皇后與史料", url: "https://amp.dw.com/en/taytu-betul-ethiopias-strategic-empress-african-roots/a-57010781", kind: "reference", locator: "How do we know so much about Taytu Betul? 段落" },
     ],
   },
@@ -103,26 +103,26 @@ export const figuresAfricaEuropeOceania = [
     sections: [
       {
         heading: "處境",
-        text: "十五世紀末，歐洲的王室和商人都在尋找通往亞洲的海路。哥倫布想向西航行。他先向葡萄牙尋求資助，沒有成功，後來得到西班牙的卡斯蒂利亞王室支持。\n\n哥倫布估錯了海洋的大小，也認錯了目的地。他的船隊抵達美洲的加勒比海島嶼時，原住民早已在這一帶生活和航行了許多代。從島民的角度來看，這是外來船隊抵達家園的故事。",
+        text: "十五世紀末，歐洲的王室和商人都在尋找通往亞洲的海路。哥倫布想向西航行。他先向葡萄牙尋求資助，沒有成功，後來得到伊莎貝拉和斐迪南兩位君主支持。\n\n他以為自己可以向西航行到達亞洲。他的船隊抵達美洲的加勒比海島嶼時，原住民早已在這一帶生活和航行了許多代。從島民的角度來看，這是外來船隊抵達家園的故事。",
         evidence: [
-          { excerpt: "他先向葡萄牙尋求資助，沒有成功，後來得到西班牙的卡斯蒂利亞王室支持。", note: "美國國會圖書館的展覽介紹哥倫布先在葡萄牙、後在西班牙尋求資助的經過。", sourceIds: ["loc-columbus"] },
-          { excerpt: "原住民早已在這一帶生活和航行了許多代。", note: "國會圖書館的原住民展覽介紹了 1492 年前已在加勒比海生活的社群。", sourceIds: ["loc-americas"], caveat: "哥倫布航行是歐洲與美洲長期接觸的轉折，不是美洲歷史的起點。" },
+          { excerpt: "他先向葡萄牙尋求資助，沒有成功，後來得到伊莎貝拉和斐迪南兩位君主支持。", note: "美國國會圖書館的展覽介紹哥倫布先在葡萄牙、後在西班牙尋求資助的經過。", sourceIds: ["loc-columbus"] },
+          { excerpt: "原住民早已在這一帶生活和航行了許多代。", note: "國會圖書館的原住民展覽介紹了 1492 年前已在加勒比海生活的社群。", sourceIds: ["loc-americas", "loc-caribbean"], caveat: "哥倫布航行是歐洲與美洲長期接觸的轉折，不是美洲歷史的起點。" },
         ],
       },
       {
         heading: "行動",
-        text: "1492 年，哥倫布率領船隊從西班牙出發，橫渡大西洋，抵達加勒比海。他在航海日誌裏寫了些甚麼？\n\n日誌原稿和交給王室的副本都已失傳。今天讀到的版本，主要是拉斯卡薩斯多年後根據一份副本，選出部分段落抄錄，再把其他內容寫成摘要。\n\n從留下來的文字可以看到，哥倫布記下了沿途的海岸和居民，仍以為自己到了亞洲一帶。他原先對亞洲的想像，也影響了他怎樣解釋眼前的事物。",
+        text: "1492 年，哥倫布率領船隊從西班牙出發，橫渡大西洋，抵達加勒比海。他在航海日誌裏寫了些甚麼？\n\n哥倫布回國後，伊莎貝拉女王留下日誌原稿，讓人抄了一份交還給他。這兩本後來都失傳了。今天讀到的版本主要來自拉斯卡薩斯。他多年後讀到一份抄本，節錄部分段落，把其餘內容寫成摘要。\n\n從留下來的文字可以看到，哥倫布記下了沿途的海岸和居民，仍以為自己到了亞洲一帶。他原先對亞洲的想像，也影響了他怎樣解釋眼前的事物。",
         evidence: [
-          { excerpt: "今天讀到的版本，主要是拉斯卡薩斯多年後根據一份副本，選出部分段落抄錄，再把其他內容寫成摘要。", note: "倫敦國王學院說明原稿和副本如何失傳。美國國會圖書館也把現存日誌列為拉斯卡薩斯的節錄。", sourceIds: ["kcl-journal", "loc-journal"], caveat: "不能把整份現存日誌都當成哥倫布親筆逐字原稿。" },
+          { excerpt: "今天讀到的版本主要來自拉斯卡薩斯。他多年後讀到一份抄本，節錄部分段落，把其餘內容寫成摘要。", note: "倫敦國王學院梳理原稿和抄本的去向。邁阿密大學刊載的選段附有節錄方法說明。", sourceIds: ["kcl-journal", "loc-journal"], caveat: "拉斯卡薩斯使用的是抄本，未能確定是否當年交還哥倫布的那一本。" },
           { excerpt: "哥倫布記下了沿途的海岸和居民，仍以為自己到了亞洲一帶。", note: "倫敦國王學院的導讀指出，哥倫布對目的地的預期影響了他對所見事物的描述。", sourceIds: ["kcl-journal"] },
         ],
       },
       {
         heading: "影響與史料限制",
-        text: "哥倫布的航行報告在歐洲廣泛流傳。此後，愈來愈多船隻往返大西洋兩岸，貿易和殖民活動隨之擴大。\n\n島民面對的改變卻很沉重。加勒比海的原住民遭人奪去土地，被迫勞動，還面對暴力和疾病。\n\n哥倫布的日誌節錄和後來的歐洲圖畫，多從歐洲人的角度講述相遇的經過。要了解不同島嶼的居民怎樣經歷這些變化，還要讀美洲原住民的歷史研究。",
+        text: "哥倫布的航行報告在歐洲廣泛流傳。此後，愈來愈多船隻往返大西洋兩岸，貿易和殖民活動隨之擴大。\n\n島民面對的改變卻很沉重。西班牙殖民者強迫加勒比海的原住民在礦場和種植園勞動。島民也受到暴力和疾病侵害。\n\n哥倫布的日誌節錄和後來的歐洲圖畫，多從歐洲人的角度講述相遇的經過。要了解不同島嶼的居民怎樣經歷這些變化，還要讀美洲原住民的歷史研究。",
         evidence: [
           { excerpt: "哥倫布的航行報告在歐洲廣泛流傳。", note: "美國國會圖書館記載航行報告出版後，哥倫布在歐洲成名，王室也繼續資助他。", sourceIds: ["loc-columbus"] },
-          { excerpt: "加勒比海的原住民遭人奪去土地，被迫勞動，還面對暴力和疾病。", note: "國會圖書館的 1492 年展覽介紹了後來的征服，以及原住民的經歷。", sourceIds: ["loc-americas"], caveat: "原住民社群各有不同經歷，不能由一份歐洲人記錄概括。" },
+          { excerpt: "西班牙殖民者強迫加勒比海的原住民在礦場和種植園勞動。島民也受到暴力和疾病侵害。", note: "史密森尼的泰諾人展覽手冊介紹殖民地的強迫勞動、暴力和疾病。", sourceIds: ["loc-americas", "si-taino"], caveat: "原住民社群各有不同經歷，不能由一份歐洲人記錄概括。" },
         ],
       },
     ],
@@ -130,7 +130,7 @@ export const figuresAfricaEuropeOceania = [
       prompt: "今天讀到的哥倫布首次航行日誌，主要是怎樣流傳下來的？",
       options: ["哥倫布的親筆原稿一直保存至今", "拉斯卡薩斯根據副本抄錄部分內容，另寫摘要", "加勒比海居民把哥倫布的口述逐字記下"],
       answerIndex: 1,
-      explanation: "原稿和交給王室的副本都已失傳。讀現存版本時，要分清楚哪些段落是拉斯卡薩斯抄下來的，哪些是他作的摘要。",
+      explanation: "王室留下的原稿和交還哥倫布的抄本都已失傳。讀現存版本時，要分清楚哪些段落是拉斯卡薩斯抄下來的，哪些是他作的摘要。",
       sourceIds: ["kcl-journal", "loc-journal"],
     },
     relatedEvents: [{ id: "caribbean-1492", relation: "direct" }],
@@ -139,10 +139,13 @@ export const figuresAfricaEuropeOceania = [
       { id: "europe-atlantic-expansion", relation: "direct" },
     ],
     sources: [
+      { id: "loc-caribbean", label: "美國國會圖書館｜1492 年以前的加勒比海", url: "https://wwws.loc.gov/exhibits/1492/america.html", kind: "research", locator: "The Caribbean—Island Society" },
+      { id: "si-taino", label: "史密森尼｜泰諾人的歷史與文化", url: "https://b.asp.si.edu/nk360/pdf/Taino-Gallery-Guide-English.pdf#page=2", kind: "research", locator: "Slavery 一節" },
+      { id: "yale-columbus", label: "耶魯大學｜哥倫布首航報告", url: "https://pre1600ms.beinecke.library.yale.edu/docs/MS740.pdf#page=1", kind: "reference", locator: "MS 740 書目記錄，生卒年和拉丁文版" },
       { id: "loc-columbus", label: "美國國會圖書館｜哥倫布：人物與傳說", url: "https://wwws.loc.gov/exhibits/1492/columbus.html", kind: "research", locator: "Christopher Columbus: Man and Myth" },
       { id: "loc-americas", label: "美國國會圖書館｜1492 年的美洲與歐洲接觸", url: "https://wwws.loc.gov/exhibits/1492/", kind: "research", locator: "展覽概覽與美洲原住民章節" },
       { id: "kcl-journal", label: "倫敦國王學院｜首航日誌校勘導讀", url: "https://ems.kcl.ac.uk/print/b001.html", kind: "research", locator: "Las Casas's working methods；Verbatim transcription and summary" },
-      { id: "loc-journal", label: "美國國會圖書館｜拉斯卡薩斯節本館藏", url: "https://www.loc.gov/item/02008207/", kind: "reference", locator: "館藏書目說明；19 世紀譯本" },
+      { id: "loc-journal", label: "美國邁阿密大學｜哥倫布首航日誌選段", url: "https://sites.miamioh.edu/empire/files/2022/08/1492-Journal-of-Columbuss-first-voyage-to-the-Americas.pdf#page=1", kind: "reference", locator: "第一頁導言，日誌序言與拉斯卡薩斯摘要" },
     ],
   },
   {
@@ -154,9 +157,9 @@ export const figuresAfricaEuropeOceania = [
     sections: [
       {
         heading: "處境",
-        text: "十九世紀，從歐洲到亞洲的船通常要繞過非洲南端。埃及的地中海岸和紅海之間有一條狹窄的陸地，叫蘇伊士地峽。要是把它挖通，船就能少走一大段路。\n\n早在法國外交官雷賽布推動工程之前，法國和埃及的工程人員就曾研究這條路線。當時英國和奧斯曼帝國尚未支持這項工程，雷賽布卻跟埃及總督有私交。\n\n1854 年，雷賽布獲得總督特別許可，可以成立公司開鑿運河，並經營九十九年。",
+        text: "十九世紀，從歐洲到亞洲的船通常要繞過非洲南端。埃及的地中海岸和紅海之間有一條狹窄的陸地，叫蘇伊士地峽。要是把它挖通，船就能少走一大段路。\n\n早在法國外交官雷賽布推動工程之前，隨法軍到埃及的測量人員就曾研究這條路線。當時英國和奧斯曼帝國尚未支持這項工程，雷賽布卻跟埃及總督有私交。\n\n1854 年，雷賽布獲得總督特別許可，可以成立公司開鑿運河，並經營九十九年。",
         evidence: [
-          { excerpt: "早在法國外交官雷賽布推動工程之前，法國和埃及的工程人員就曾研究這條路線。", note: "法國國家圖書館和法國國家科學研究中心都介紹了早期構想和測量工作。", sourceIds: ["bnf-suez", "cnrs-suez"] },
+          { excerpt: "早在法國外交官雷賽布推動工程之前，隨法軍到埃及的測量人員就曾研究這條路線。", note: "法國國家圖書館和法國國家科學研究中心都介紹了早期構想和測量工作。", sourceIds: ["bnf-suez", "cnrs-suez"] },
           { excerpt: "1854 年，雷賽布獲得總督特別許可，可以成立公司開鑿運河，並經營九十九年。", note: "法國國家科學研究中心訪問的運河史學者列出許可年份和九十九年的經營期。", sourceIds: ["cnrs-suez"] },
         ],
       },
@@ -187,6 +190,7 @@ export const figuresAfricaEuropeOceania = [
     relatedEvents: [{ id: "suez", relation: "direct" }],
     relatedMilestones: [{ id: "africa-suez", relation: "direct" }],
     sources: [
+      { id: "academie-lesseps", label: "法蘭西學術院｜雷賽布傳記", url: "https://www.academie-francaise.fr/les-immortels/ferdinand-de-lesseps", kind: "reference", locator: "生卒日期、外交工作和蘇伊士運河" },
       { id: "cnrs-suez", label: "法國國家科學研究中心｜蘇伊士運河歷史訪談", url: "https://news.cnrs.fr/articles/the-turbulent-history-of-the-suez-canal", kind: "research", locator: "1854 年特許、施工勞動與死亡數字、1875 年賣股" },
       { id: "bnf-suez", label: "法國國家圖書館｜蘇伊士運河專題", url: "https://heritage.bnf.fr/bibliothequesorient/canal-suez", kind: "research", locator: "工程前史、1869 年開幕、埃及財政與主權" },
     ],
@@ -208,9 +212,9 @@ export const figuresAfricaEuropeOceania = [
       },
       {
         heading: "行動",
-        text: "圖帕伊亞跟年輕的泰亞塔一起登上「奮進號」。他為船員領航，介紹沿途的島嶼、語言和習俗。他口述了七十四座島嶼的名字，把它們記在海圖上。\n\n這張圖讓人看出圖帕伊亞熟悉多少地方。船實際走哪條路，卻要另看航行記錄。圖帕伊亞建議向西走，庫克後來仍聽從英國海軍的命令，轉向南方。\n\n到了紐西蘭，圖帕伊亞能跟當地毛利人交談。他在雙方關係緊張時幫忙傳話，雖然有些衝突還是無法避免。",
+        text: "圖帕伊亞跟年輕的泰亞塔一起登上「奮進號」。他為船員領航，介紹沿途的島嶼、語言和習俗。據《紐西蘭人物傳記》記載，繪製海圖時，圖帕伊亞口述了七十四座島嶼的名字。\n\n這張圖讓人看出圖帕伊亞熟悉多少地方。船實際走哪條路，卻要另看航行記錄。圖帕伊亞建議向西走，庫克後來仍聽從英國海軍的命令，轉向南方。\n\n到了紐西蘭，圖帕伊亞能跟當地毛利人交談。他在雙方關係緊張時幫忙傳話，雖然有些衝突還是無法避免。",
         evidence: [
-          { excerpt: "他口述了七十四座島嶼的名字，把它們記在海圖上。", note: "《紐西蘭人物傳記》記載圖帕伊亞口述了海圖上七十四座島嶼的名字。", sourceIds: ["teara-tupaia"] },
+          { excerpt: "據《紐西蘭人物傳記》記載，繪製海圖時，圖帕伊亞口述了七十四座島嶼的名字。", note: "《紐西蘭人物傳記》記載圖帕伊亞口述了海圖上七十四座島嶼的名字。", sourceIds: ["teara-tupaia", "teara-chart"] },
           { excerpt: "圖帕伊亞建議向西走，庫克後來仍聽從英國海軍的命令，轉向南方。", note: "傳記記下兩人對航向的不同看法。澳洲國家海事博物館列出英國海軍給庫克的南行命令。", sourceIds: ["teara-tupaia", "anmm-tupaia"] },
         ],
       },
@@ -224,7 +228,7 @@ export const figuresAfricaEuropeOceania = [
       },
     ],
     question: {
-      prompt: "知道圖帕伊亞畫了哪些島，能否推斷「奮進號」一定走他建議的路線？",
+      prompt: "知道圖帕伊亞的海圖記下哪些島，能否推斷「奮進號」一定走他建議的路線？",
       options: ["不能，他建議向西，庫克後來奉命向南", "能，船隻一定依次到過圖上七十四座島", "能，船上所有航向都由圖帕伊亞決定"],
       answerIndex: 0,
       explanation: "海圖記下圖帕伊亞熟悉的島嶼。要知道船實際怎樣走，還要看航行記錄和海軍的命令，庫克後來按命令向南航行。",
@@ -233,6 +237,7 @@ export const figuresAfricaEuropeOceania = [
     relatedEvents: [{ id: "tupaia", relation: "direct" }],
     relatedMilestones: [{ id: "oceania-tupaia", relation: "direct" }],
     sources: [
+      { id: "teara-chart", label: "紐西蘭人物傳記｜圖帕伊亞海圖", url: "https://teara.govt.nz/en/map/46867/tupaias-chart", kind: "research", locator: "1769 年海圖，英國圖書館 ADD MS 21593c" },
       { id: "teara-tupaia", label: "紐西蘭人物傳記｜圖帕伊亞", url: "https://teara.govt.nz/en/biographies/6t2/tupaia", kind: "research", locator: "The Endeavour in the Pacific；Tupaia in New Zealand；Final days" },
       { id: "anmm-tupaia", label: "澳洲國家海事博物館｜庫克與圖帕伊亞航程", url: "https://www.sea.museum/en/learn/resource/navigators/james-cook-and-tupaia/where-did-they-go", kind: "research", locator: "Life in Tahiti；The two islands of Aotearoa" },
     ],
@@ -254,17 +259,17 @@ export const figuresAfricaEuropeOceania = [
       },
       {
         heading: "行動",
-        text: "簽約後，赫凱看到英國政府愈來愈多地干預毛利人的事務，當地經濟也沒有如期改善。他命人砍下科羅拉雷卡的旗杆，向英國政府抗議。\n\n為何選中旗杆？這根旗杆原本掛着代表毛利部落聯合的旗幟，後來改掛英國國旗。對赫凱來說，掛哪一面旗，牽涉到誰有權作決定。\n\n旗杆一次次重新豎起，又一次次倒下。1845 年，最後一次砍旗杆引發戰爭。赫凱和特魯基・卡維蒂等人一起迎戰英軍，其他毛利領袖的立場則各有不同。",
+        text: "簽約後，赫凱看到英國政府愈來愈多地干預毛利人的事務，當地經濟也沒有如期改善。他命人砍下科羅拉雷卡的旗杆，向英國政府抗議。\n\n為何選中旗杆？赫凱贈出旗杆，原意是讓人掛起毛利部落聯合旗，後來掛的卻是英國國旗。對赫凱來說，掛哪一面旗，牽涉到誰有權作決定。\n\n旗杆一次次重新豎起，又一次次倒下。1845 年，最後一次砍旗杆引發戰爭。赫凱和特魯基・卡維蒂等人一起迎戰英軍，其他毛利領袖的立場則各有不同。",
         evidence: [
           { excerpt: "他命人砍下科羅拉雷卡的旗杆，向英國政府抗議。", note: "文化與遺產部的赫凱傳記說明，他藉着砍旗杆向英國政府抗議。", sourceIds: ["nzh-heke"] },
-          { excerpt: "這根旗杆原本掛着代表毛利部落聯合的旗幟，後來改掛英國國旗。", note: "簽署者資料記載，赫凱贈出的旗杆原本掛着部落聯合旗，後來換成英國國旗。", sourceIds: ["nzh-heke-declaration"] },
+          { excerpt: "赫凱贈出旗杆，原意是讓人掛起毛利部落聯合旗，後來掛的卻是英國國旗。", note: "簽署者資料記載，赫凱贈出旗杆是為了懸掛部落聯合旗，看到英國國旗時深感失望。", sourceIds: ["nzh-heke-declaration"] },
         ],
       },
       {
         heading: "影響與史料限制",
         text: "1849 年，赫凱寫信給維多利亞女王，要求恢復毛利人的旗幟，以及毛利人對土地的管治權。他在翌年去世。\n\n簽了條約，是否就把最高統治權，也就是「主權」，交給了英國王室？2014 年，負責調查條約爭議的懷唐伊審裁處發表報告。\n\n報告指出，1840 年二月在北部簽約的酋長同意分享部分權力，並沒有同意交出主權。這有助解釋赫凱為何簽約後仍然抗議。至於其他地區的毛利人怎樣理解條約，要另外考察。",
         evidence: [
-          { excerpt: "1849 年，赫凱寫信給維多利亞女王，要求恢復毛利人的旗幟，以及毛利人對土地的管治權。", note: "簽署者資料引用赫凱 1849 年的書信，提及恢復旗幟和土地管治權的要求。", sourceIds: ["nzh-heke-declaration"], caveat: "網站提供書信摘錄；完整書信仍須回到檔案版本核讀。" },
+          { excerpt: "1849 年，赫凱寫信給維多利亞女王，要求恢復毛利人的旗幟，以及毛利人對土地的管治權。", note: "簽署者資料引用赫凱 1849 年的書信，提及恢復旗幟和土地管治權的要求。", sourceIds: ["nzh-heke-declaration"], caveat: "網站提供書信摘錄，要了解全文可參閱頁下注明的檔案。" },
           { excerpt: "1840 年二月在北部簽約的酋長同意分享部分權力，並沒有同意交出主權。", note: "懷唐伊審裁處第一階段報告討論的是 1840 年二月在北部簽約的人如何理解條約。", sourceIds: ["waitangi-tribunal"], caveat: "結論不等於裁定英國今天如何取得主權，也不涵蓋每一位毛利人。" },
         ],
       },

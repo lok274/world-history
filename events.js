@@ -10,7 +10,7 @@ export const events = [
     leadQuestion: '鄭和出海前，印度洋上已有商船往來嗎？',
     summary: '明朝船隊沿着商人常用的航線，抵達印度洋沿岸多個港口。',
     background: '早在鄭和出海前，印度洋沿岸的商人已經靠海路往來做生意。',
-    what: '明朝在近三十年間組織了七次遠航。鄭和多次親自率領船隊。船隊經東南亞前往印度，後來更遠航至阿拉伯半島和東非海岸。\n\n隨船出發的有使節、翻譯和水手。船隊帶着絲綢、瓷器等物品，到各地與統治者會面，互贈禮物。',
+    what: '明廷先後派船遠航七次，鄭和多次率隊。至於第二次遠航，資料對他是否親自率隊的說法有別。船隊經東南亞前往印度，後來更遠航至阿拉伯半島和東非海岸。\n\n隨船出發的有使節、翻譯和水手。船隊帶着絲綢、瓷器等物品，到各地與統治者會面，互贈禮物。',
     why: '明朝借遠航向沿途各地展示實力。船隊曾在馬六甲停靠。約一百年後，葡萄牙為了控制海上貿易，派兵攻佔馬六甲。',
     related: ['malacca', 'tupaia'],
     evidence: {
@@ -22,7 +22,7 @@ export const events = [
         { excerpt: '早在鄭和出海前，印度洋沿岸的商人已經靠海路往來做生意。', note: '遠航以前，亞洲與印度洋各地商人已建立貿易網絡。', sourceIds: ['columbia-ming'] },
       ],
       what: [
-        { excerpt: '明朝在近三十年間組織了七次遠航。鄭和多次親自率領船隊。', note: '來源逐次列出七趟遠航。第二次由鄭和籌辦，但並非由他親自率隊。', sourceIds: ['columbia-ming'], caveat: '「七次下西洋」不等於鄭和本人每次都在船上。' },
+        { excerpt: '明廷先後派船遠航七次，鄭和多次率隊。至於第二次遠航，資料對他是否親自率隊的說法有別。', note: '大都會藝術博物館概括為鄭和指揮七次遠航。哥倫比亞大學逐次列出行程，指第二次由鄭和籌辦，沒有親自帶隊。', sourceIds: ['columbia-ming', 'met-ming'], caveat: '統籌遠航和親自隨船是兩件事。博物館的概述沒有逐次交代誰在船上。' },
         { excerpt: '船隊經東南亞前往印度', note: '來源記錄早期遠航經東南亞往印度西南海岸。', sourceIds: ['columbia-ming'] },
         { excerpt: '後來更遠航至阿拉伯半島和東非海岸。', note: '第五次及後續遠航涉及亞丁與東非港口。', sourceIds: ['columbia-ming'] },
         { excerpt: '隨船出發的有使節、翻譯和水手。船隊帶着絲綢、瓷器等物品', note: '船隊載有外交人員與絲綢、瓷器等禮物。', sourceIds: ['columbia-ming'] },
@@ -38,11 +38,12 @@ export const events = [
       prompt: '鄭和的船隊怎樣前往印度洋各地？',
       options: ['沿着商人常走的海路，在沿途港口停靠', '取代當地商人，獨佔海路', '避開商港，只走新開闢的海路'],
       answerIndex: 0,
-      explanation: '中國、印度等地的商人早已靠海路往來。明朝船隊也使用這些航線和港口。',
-      sourceIds: ['columbia-ming'],
+      explanation: '中國、印度等地的商人早已靠海路往來。船隊也使用這些航線和港口。至於鄭和有否親自帶領第二次遠航，資料的說法有別。',
+      sourceIds: ['columbia-ming', 'met-ming'],
     },
     sources: [
       { id: 'columbia-ming', kind: 'research', label: '哥倫比亞大學｜明朝遠航', url: 'https://afe.easia.columbia.edu/special/china_1000ce_mingvoyages.htm', locator: 'Introduction、Preparing the Fleet、The Seven Voyages' },
+      { id: 'met-ming', kind: 'reference', label: '大都會藝術博物館｜鄭和與七次遠航', url: 'https://www.metmuseum.org/art/collection/search/51649', locator: '藏品說明中 1405–1433 年段落' },
       { id: 'malaysia-melaka', kind: 'reference', label: '馬來西亞國家博物館｜1511 年葡萄牙船隊', url: 'https://www.muziumnegara.gov.my/index.php/ms/model-kapal-portugis-flor-de-la-mar' },
       { id: 'anderson-indian-ocean', kind: 'research', label: '《世界史連線》期刊｜印度洋貿易與馬六甲', url: 'https://journals.gmu.edu/whc/article/download/4543/2504?inline=1', locator: 'Port Cities：Melaka 段落' },
     ],
@@ -105,8 +106,8 @@ export const events = [
     theme: '航海與交通',
     leadQuestion: '哥倫布抵達前，誰已在加勒比海的島嶼之間航行？',
     summary: '哥倫布的船隊抵達加勒比海，與世代在群島生活的原住民相遇。',
-    background: '包括泰諾人在內，許多原住民社群早已在加勒比海的島嶼定居。他們也駕船往來各島。',
-    what: '哥倫布得到西班牙王室支持，率領船隊橫渡大西洋。船隊登上瓜納哈尼島，遇到當地的原住民。西班牙其後陸續在這一帶建立殖民據點。',
+    background: '加勒比海的原住民早已駕船往來各島。大安的列斯群島有許多社群，當中包括泰諾人。',
+    what: '哥倫布得到西班牙王室支持，率領船隊橫渡大西洋。船隊抵達巴哈馬群島，遇到盧卡亞人。當地人稱那座島為瓜納哈尼，今天是哪座島仍有爭議。\n\n西班牙其後陸續在這一帶建立殖民據點。',
     why: '跨洋航行日漸頻繁。美洲的玉米等作物傳到其他大洲，馬匹和天花也傳入美洲。歷史學家把這些流動稱為「哥倫布大交換」。\n\n疫病、殖民暴力和強迫勞動令原住民社群蒙受沉重損失。',
     related: ['atlantic-slave-trade', 'potosi'],
     evidence: {
@@ -115,11 +116,11 @@ export const events = [
         { excerpt: '哥倫布的船隊抵達加勒比海，與世代在群島生活的原住民相遇。', note: '博物館記錄加勒比原住民早於哥倫布到來前已在島嶼間航行。', sourceIds: ['smithsonian-caribbean'] },
       ],
       background: [
-        { excerpt: '包括泰諾人在內，許多原住民社群早已在加勒比海的島嶼定居。他們也駕船往來各島。', note: '博物館記錄大安的列斯群島已有多樣原住民社群與海上往來。', sourceIds: ['smithsonian-caribbean'] },
+        { excerpt: '加勒比海的原住民早已駕船往來各島。大安的列斯群島有許多社群，當中包括泰諾人。', note: '博物館記錄大安的列斯群島已有多樣原住民社群與海上往來。', sourceIds: ['smithsonian-caribbean'] },
       ],
       what: [
-        { excerpt: '哥倫布得到西班牙王室支持，率領船隊橫渡大西洋。', note: '美國國會圖書館記錄西班牙君主支持哥倫布 1492 年的航行。', sourceIds: ['loc-columbus'] },
-        { excerpt: '船隊登上瓜納哈尼島，遇到當地的原住民。', note: '史密森尼博物館記錄西班牙船隊於 1492 年抵達已有原住民社群的瓜納哈尼。', sourceIds: ['smithsonian-caribbean'] },
+        { excerpt: '哥倫布得到西班牙王室支持，率領船隊橫渡大西洋。', note: '1492 年遠航日誌序言提到西班牙國王和女王派遣他出海。', sourceIds: ['loc-columbus'] },
+        { excerpt: '船隊抵達巴哈馬群島，遇到盧卡亞人。當地人稱那座島為瓜納哈尼，今天是哪座島仍有爭議。', note: '史密森尼博物館記錄船隊抵達瓜納哈尼。佛羅里達博物館介紹盧卡亞人對島嶼的稱呼與島址的不同說法。', sourceIds: ['smithsonian-caribbean', 'florida-landing'], caveat: '巴哈馬群島有多座島嶼曾被提出，單憑現存日誌節錄無法確定是哪座島。' },
         { excerpt: '西班牙其後陸續在這一帶建立殖民據點。', note: '歷史教科書記述西班牙其後在美洲建立殖民地。', sourceIds: ['openstax-exchange'] },
       ],
       why: [
@@ -137,7 +138,8 @@ export const events = [
     sources: [
       { id: 'smithsonian-caribbean', kind: 'research', label: '史密森尼美洲原住民博物館｜中美洲與加勒比海', url: 'https://americanindian.si.edu/exhibitions/infinityofnations/mesoamerica-caribbean.html', locator: 'Mesoamerica / Caribbean 開首兩段' },
       { id: 'openstax-exchange', kind: 'research', label: 'OpenStax｜殖民、勞動與哥倫布大交換', url: 'https://openstax.org/books/us-history/pages/2-4-new-worlds-in-the-americas-labor-commerce-and-the-columbian-exchange', locator: 'Labor Systems、The Columbian Exchange' },
-      { id: 'loc-columbus', kind: 'reference', label: '美國國會圖書館｜1492 年哥倫布航行', url: 'https://www.loc.gov/item/today-in-history/august-03' },
+      { id: 'loc-columbus', kind: 'primary', label: '福特漢姆大學｜1492 年哥倫布第一次遠航日誌節錄', url: 'https://sourcebooks.web.fordham.edu/source/columbus1.asp', locator: '序言的西班牙君主及帕洛斯段' },
+      { id: 'florida-landing', kind: 'research', label: '佛羅里達自然歷史博物館｜瓜納哈尼與盧卡亞人', url: 'https://www.floridamuseum.ufl.edu/caribarch/education/columbus/', locator: '首次登陸地的不同辨認' },
     ],
   },
   {
@@ -151,7 +153,7 @@ export const events = [
     leadQuestion: '有多少人被迫登船？當中多少人活着抵達？',
     summary: '研究估計，超過一千萬名非洲人被迫登船橫渡大西洋。',
     background: '殖民地和商人靠出售糖、煙草、棉花等商品賺取收入。這些商品的生產很大程度依靠被奴役者的勞動。',
-    what: '奴隸商人把遭俘虜或被買賣的非洲人押上船。研究者根據航行記錄估算，約 1,250 萬人被迫登船，約 1,070 萬人活着抵達目的地。\n\n許多人被送到巴西或加勒比海，被迫在種植園等地方工作。',
+    what: '奴隸商人把遭俘虜或被買賣的非洲人押上船。SlaveVoyages 估計，約 1,250 萬人被迫登船，約 1,070 萬人活着抵達目的地。\n\n許多人被送到巴西或加勒比海，被迫在種植園等地方工作。',
     why: '被奴役者以反抗和起義等方式爭取自由。海地革命就始於加勒比海一個殖民地的起義。當地人最終建立了獨立的海地。',
     related: ['haitian-revolution', 'caribbean-1492'],
     evidence: {
@@ -164,7 +166,7 @@ export const events = [
       ],
       what: [
         { excerpt: '奴隸商人把遭俘虜或被買賣的非洲人押上船。', note: '資料庫由港口、航行及買賣記錄重建跨洋強迫運送。', sourceIds: ['neh-slave-database'] },
-        { excerpt: '研究者根據航行記錄估算，約 1,250 萬人被迫登船，約 1,070 萬人活着抵達目的地。', note: '美國國家人文基金會介紹的研究估算，約 1,250 萬人登船，約 1,070 萬人生還。', sourceIds: ['neh-slave-database'], caveat: '兩個數字都經統計推算並經四捨五入。' },
+        { excerpt: 'SlaveVoyages 估計，約 1,250 萬人被迫登船，約 1,070 萬人活着抵達目的地。', note: '資料庫的估算總表和方法說明分別列出離開非洲與活着下船的人數。', sourceIds: ['slavevoyages-estimates', 'slavevoyages-method', 'neh-slave-database'], caveat: '兩個數字都經推算和四捨五入。此處以資料庫全期估算為準。美國國家人文基金會的介紹另以 1526–1866 年說明生還人數。' },
         { excerpt: '許多人被送到巴西或加勒比海，被迫在種植園等地方工作。', note: '資料庫列出巴西及加勒比海抵達區，基金會亦記錄種植園勞動。', sourceIds: ['slavevoyages-estimates', 'neh-slave-database'] },
       ],
       why: [
@@ -177,10 +179,11 @@ export const events = [
       options: ['按完整的乘船名冊逐人點算', '根據多次航行的記錄推算', '只統計活着抵達目的地的人數'],
       answerIndex: 1,
       explanation: 'SlaveVoyages 的研究者整理了大量航行記錄。由於記錄並不完整，他們還要估算缺失的部分。',
-      sourceIds: ['slavevoyages-estimates', 'neh-slave-database'],
+      sourceIds: ['slavevoyages-estimates', 'slavevoyages-method', 'neh-slave-database'],
     },
     sources: [
       { id: 'slavevoyages-estimates', kind: 'research', label: 'SlaveVoyages｜跨大西洋奴隸貿易估算', url: 'https://legacy.slavevoyages.org/assessment/estimates', locator: 'Time Frame、Totals' },
+      { id: 'slavevoyages-method', kind: 'research', label: 'SlaveVoyages｜航次記錄的統計方法', url: 'https://legacy-aws.slavevoyages.org/blog/methodology-trans-atlantic', locator: 'Estimates 的登船與下船人數' },
       { id: 'neh-slave-database', kind: 'research', label: '美國國家人文基金會｜跨大西洋奴隸貿易資料庫', url: 'https://www.neh.gov/project/transatlantic-slave-trade-database' },
       { id: 'museum-haiti', kind: 'research', label: '美國革命博物館｜海地革命與被奴役者的抵抗', url: 'https://www.amrevmuseum.org/declaration-s-journey-big-idea-2-age-of-revolutions', locator: 'The Haitian Revolution' },
     ],
@@ -235,32 +238,32 @@ export const events = [
     start: 1545,
     end: 1545,
     date: '1545 年',
-    title: '波托西銀礦開始開採',
+    title: '西班牙殖民時期的波托西銀礦',
     regions: ['美洲', '歐洲', '東亞'],
     theme: '遷徙與勞動',
     leadQuestion: '誰在安第斯山區開採白銀？',
-    summary: '安第斯山區出產的白銀，後來流入歐洲和亞洲市場。',
+    summary: '波托西白銀影響歐洲經濟，部分也流入亞洲市場。',
     background: '波托西位於今天玻利維亞的安第斯山區。',
-    what: '1545 年，工人開始在波托西附近的山上開採銀礦。早期的原住民工人用本地技術煉銀。\n\n到了 1570 年代，西班牙殖民政府規定部分安第斯社群要輪流派人到礦場工作。礦場也有按日領工資的工人。',
-    why: '西班牙殖民政府向銀礦徵稅。波托西的白銀沿着多條商路流通。部分美洲白銀經墨西哥和馬尼拉流入亞洲。\n\n安第斯山區的礦工，跟遠方用白銀買賣絲綢和瓷器的商人，就這樣有了聯繫。',
+    what: '1545 年，西班牙殖民統治下的波托西開始開採銀礦。早期的原住民工人用本地技術煉銀。\n\n到了 1570 年代，西班牙殖民政府規定部分安第斯社群要輪流派人到礦場工作。礦場也有按日領工資的工人。同一人有時會兼具兩種身分。',
+    why: '西班牙殖民政府向銀礦徵稅。波托西的白銀沿着多條商路流通。部分波托西白銀流入印度。經馬尼拉運往亞洲的白銀則有來自墨西哥的。\n\n安第斯山區的礦工，跟遠方用白銀買賣絲綢和瓷器的商人，就這樣有了聯繫。',
     related: ['manila-galleons', 'atlantic-slave-trade'],
     evidence: {
-      date: [{ excerpt: '1545 年', note: '礦業史研究把波托西銀礦開採的起點定在 1545 年。', sourceIds: ['cambridge-potosi'] }],
+      date: [{ excerpt: '1545 年', note: '研究以 1545 年為西班牙殖民時期開採波托西銀礦的起點。', sourceIds: ['cambridge-potosi'] }],
       summary: [
-        { excerpt: '安第斯山區出產的白銀，後來流入歐洲和亞洲市場。', note: '波托西銀礦為西班牙王室帶來稅收。美洲白銀循多條商路流向亞洲。', sourceIds: ['cambridge-potosi', 'cambridge-india', 'met-manila'], caveat: '不同礦場的白銀難以逐批追蹤。不能把全部波托西白銀視作經馬尼拉輸出。' },
+        { excerpt: '波托西白銀影響歐洲經濟，部分也流入亞洲市場。', note: '聯合國教科文組織介紹銀礦對歐洲經濟的影響。白銀貿易研究提到部分波托西白銀流入印度。', sourceIds: ['unesco-potosi', 'cambridge-india'], caveat: '不同礦場的白銀難以逐批追蹤。不能把全部波托西白銀視作經馬尼拉輸出。' },
       ],
       background: [
         { excerpt: '波托西位於今天玻利維亞的安第斯山區。', note: '研究介紹波托西銀礦的位置和開採歷史。', sourceIds: ['cambridge-potosi'] },
       ],
       what: [
-        { excerpt: '1545 年，工人開始在波托西附近的山上開採銀礦。', note: '研究記錄波托西礦脈自 1545 年開始被開採。', sourceIds: ['cambridge-potosi'] },
+        { excerpt: '1545 年，西班牙殖民統治下的波托西開始開採銀礦。', note: '研究記錄波托西礦脈自 1545 年開始被開採。', sourceIds: ['cambridge-potosi'] },
         { excerpt: '早期的原住民工人用本地技術煉銀。', note: '早期採礦及傳統風爐冶煉主要由原住民工人掌握。', sourceIds: ['cambridge-potosi'] },
         { excerpt: '到了 1570 年代，西班牙殖民政府規定部分安第斯社群要輪流派人到礦場工作。', note: '托萊多總督於 1573 至 1575 年推行輪派勞役制度。', sourceIds: ['cambridge-potosi'] },
-        { excerpt: '礦場也有按日領工資的工人。', note: '研究把按日領薪的 minga 工人列為礦場另一勞動形式。', sourceIds: ['cambridge-potosi'], caveat: '領薪不等於完全自由。不同時期的勞役身分常互相重疊。' },
+        { excerpt: '礦場也有按日領工資的工人。同一人有時會兼具兩種身分。', note: '研究把按日領薪的 minga 工人列為礦場另一勞動形式。', sourceIds: ['cambridge-potosi'], caveat: '領薪不等於完全自由。不同時期的勞役身分常互相重疊。' },
       ],
       why: [
         { excerpt: '西班牙殖民政府向銀礦徵稅。波托西的白銀沿着多條商路流通。', note: '殖民政府從銀礦徵稅。研究記錄波托西和其他美洲銀礦與遠程貿易相連。', sourceIds: ['cambridge-potosi', 'cambridge-india'] },
-        { excerpt: '部分美洲白銀經墨西哥和馬尼拉流入亞洲。', note: '馬尼拉帆船把美洲白銀從墨西哥運往菲律賓，接上亞洲市場。', sourceIds: ['met-manila', 'cambridge-india'], caveat: '來源討論的是美洲白銀整體流通，無法逐批確認波托西銀的路徑。' },
+        { excerpt: '部分波托西白銀流入印度。經馬尼拉運往亞洲的白銀則有來自墨西哥的。', note: '研究提到波托西與墨西哥白銀都曾流入印度，描述馬尼拉帆船時特別提到墨西哥白銀。', sourceIds: ['met-manila', 'cambridge-india'], caveat: '無法從貿易總量逐批確認波托西銀的路徑。' },
         { excerpt: '安第斯山區的礦工，跟遠方用白銀買賣絲綢和瓷器的商人，就這樣有了聯繫。', note: '這是把白銀來源、礦工勞動及跨太平洋商品交換連起來的歷史解釋。', sourceIds: ['cambridge-potosi', 'met-manila'] },
       ],
     },
@@ -273,6 +276,7 @@ export const events = [
     },
     sources: [
       { id: 'cambridge-potosi', kind: 'research', label: '劍橋大學出版社｜波托西礦場的勞動制度', url: 'https://www.cambridge.org/core/journals/international-review-of-social-history/article/dynamics-of-continuity-and-change-shifts-in-labour-relations-in-the-potosi-mines-16801812/D71140DC3C8D3AB2D160B89264812FA0', locator: 'Silver Production and the Main Shifts in Labour Relationships' },
+      { id: 'unesco-potosi', kind: 'reference', label: '聯合國教科文組織｜波托西銀山與歐洲經濟', url: 'https://whc.unesco.org/en/activities/747/', locator: 'City of Potosí 段落' },
       { id: 'cambridge-india', kind: 'research', label: '劍橋大學出版社｜印度與世界的白銀商路', url: 'https://www.cambridge.org/core/books/india-and-the-world/introduction/BD700D2547742E009262E1D8E9B09B8C', locator: 'Introduction：美洲白銀及馬尼拉帆船段落' },
       { id: 'met-manila', kind: 'research', label: '大都會藝術博物館｜馬尼拉帆船貿易與美洲白銀', url: 'https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815' },
     ],
@@ -367,7 +371,7 @@ export const events = [
     sources: [
       { id: 'maritime-banda', kind: 'research', label: '荷蘭國家海事博物館｜班達群島的歷史', url: 'https://www.hetscheepvaartmuseum.com/whats-on/exhibitions/i-love-banda/history-banda-islands' },
       { id: 'archive-banda', kind: 'reference', label: '荷蘭國家檔案館｜班達群島的奴役與剝削', url: 'https://www.nationaalarchief.nl/beleven/onderwijs/bronnenbox/slavernij-en-uitbuiting-op-banda-1757' },
-      { id: 'archive-banda-genocide', kind: 'primary', label: '荷蘭國家檔案館｜1621 年班達征服文件', url: 'https://www.nationaalarchief.nl/beleven/onderwijs/bronnenbox/hoe-ging-het-verder-op-banda', locator: 'Genocide、Moord op de orang kaya、Vermoord, verjaagd en tot slaaf gemaakt' },
+      { id: 'archive-banda-genocide', kind: 'research', label: '荷蘭國家檔案館｜1621 年班達征服專題', url: 'https://www.nationaalarchief.nl/beleven/onderwijs/bronnenbox/hoe-ging-het-verder-op-banda', locator: 'Genocide、Moord op de orang kaya、Vermoord, verjaagd en tot slaaf gemaakt' },
     ],
   },
   {
@@ -382,7 +386,7 @@ export const events = [
     summary: '原本經營貿易的英國東印度公司，取得了向南亞三個地區徵稅的權力。',
     background: '1764 年，英國東印度公司在布克薩爾擊敗了莫臥兒皇帝和地方統治者組成的聯軍。戰後，公司與皇帝談判。',
     what: '1765 年，莫臥兒皇帝沙阿阿拉姆二世授予公司一項稱為 Diwani 的徵稅權。\n\n徵稅範圍包括孟加拉、比哈爾和當時稱為奧里薩的地區。起初由本地代理人代收稅款。',
-    why: '公司以往靠商品買賣賺錢，現在還能定期向農村收稅。\n\n這筆收入可以支付軍費和行政開支，讓公司逐步擴大在南亞的統治。取得徵稅權，是公司成為殖民統治者的重要一步。',
+    why: '公司以往靠商品買賣賺錢，現在還能定期向農村收稅。\n\n公司用稅款購買出口貨物，也藉此逐步擴大在南亞的統治。取得徵稅權，是公司成為殖民統治者的重要一步。',
     related: ['banda', 'first-opium-war'],
     evidence: {
       date: [{ excerpt: '1765 年', note: '孟加拉國亞洲學會記錄皇帝於 1765 年 8 月授予東印度公司 Diwani 權。', sourceIds: ['banglapedia-colonial'] }],
@@ -398,7 +402,7 @@ export const events = [
       ],
       why: [
         { excerpt: '公司以往靠商品買賣賺錢，現在還能定期向農村收稅。', note: '東印度公司從貿易特權逐步轉向取得地方財政收入。', sourceIds: ['banglapedia-colonial'] },
-        { excerpt: '這筆收入可以支付軍費和行政開支，讓公司逐步擴大在南亞的統治。', note: '百科全書指出稅收資源支持公司擴大權力，但行政控制是逐步建立。', sourceIds: ['banglapedia-colonial'], caveat: '1765 年取得稅收權不等於即時全面掌握司法和地方行政。' },
+        { excerpt: '公司用稅款購買出口貨物，也藉此逐步擴大在南亞的統治。', note: '印度教科書記載孟加拉的稅款用來購買出口貨物。百科全書說明公司如何逐步取得統治權。', sourceIds: ['banglapedia-colonial', 'ncert-diwani'], caveat: '1765 年取得稅收權不等於即時全面掌握司法和地方行政。' },
         { excerpt: '取得徵稅權，是公司成為殖民統治者的重要一步。', note: '研究以 Diwani 為公司由商業組織轉為殖民統治者的重要階段。', sourceIds: ['banglapedia-colonial'] },
       ],
     },
@@ -412,6 +416,7 @@ export const events = [
     sources: [
       { id: 'museum-diwani-painting', kind: 'reference', label: '印度文化部博物館館藏｜1765 年徵稅權授予的後世畫作', url: 'https://museumsofindia.gov.in/repository/record/vmh_kol-R253-C1004-2268' },
       { id: 'banglapedia-colonial', kind: 'research', label: '孟加拉國亞洲學會百科全書｜殖民時期', url: 'https://en.banglapedia.org/index.php?title=Colonial_Period', locator: 'Road to sovereignty' },
+      { id: 'ncert-diwani', kind: 'reference', label: '印度國家教育研究及培訓委員會｜東印度公司與稅收', url: 'https://ncert.nic.in/textbook/pdf/hess203.pdf#page=1', locator: 'The Company Becomes the Diwan、Revenue for the Company' },
     ],
   },
   {
@@ -423,15 +428,15 @@ export const events = [
     regions: ['大洋洲', '歐洲'],
     theme: '航海與交通',
     leadQuestion: '圖帕伊亞除了為船員導航，還幫了甚麼忙？',
-    summary: '波利尼西亞航海家圖帕伊亞為英國船隊導航，也幫助船員與毛利人溝通。',
+    summary: '波利尼西亞航海家圖帕伊亞為奮進號導航，也幫助船員與毛利人溝通。',
     background: '太平洋島民長年往來各島，熟悉海上的路線。圖帕伊亞來自賴阿特阿島，後來住在大溪地。',
-    what: '1769 年，圖帕伊亞登上庫克指揮的奮進號。他帶領船隊前往其他島嶼，向船員介紹自己熟悉的島嶼和航線。抵達新西蘭後，他協助船員與毛利人交談。',
-    why: '當船員與毛利人關係緊張時，圖帕伊亞擔任翻譯，協助雙方化解分歧。他還與船員一起繪製海圖，把太平洋島民熟悉的島嶼和海路記錄下來。',
+    what: '1769 年，圖帕伊亞登上庫克指揮的奮進號。他引領奮進號前往其他島嶼，向船員介紹自己熟悉的島嶼和航線。抵達新西蘭後，他協助船員與毛利人交談。',
+    why: '當船員與毛利人關係緊張時，圖帕伊亞擔任翻譯，協助雙方化解分歧。他還口述了 74 個島名，參與繪製太平洋海圖。',
     related: ['waitangi', 'zheng-he'],
     evidence: {
-      date: [{ excerpt: '1769 年', note: 'Te Ara 傳記依奮進號船員名冊記錄圖帕伊亞於 1769 年登船。', sourceIds: ['teara-tupaia'] }],
+      date: [{ excerpt: '1769 年', note: 'Te Ara 記錄圖帕伊亞於 1769 年 7 月隨奮進號離開大溪地。', sourceIds: ['teara-tupaia'] }],
       summary: [
-        { excerpt: '波利尼西亞航海家圖帕伊亞為英國船隊導航', note: '圖帕伊亞是波利尼西亞航海家，曾帶領船隊前往懷希尼和賴阿特阿。', sourceIds: ['teara-tupaia'] },
+        { excerpt: '波利尼西亞航海家圖帕伊亞為奮進號導航', note: '圖帕伊亞是波利尼西亞航海家，曾引領奮進號前往胡阿希內和賴阿特阿。', sourceIds: ['teara-tupaia'] },
         { excerpt: '也幫助船員與毛利人溝通。', note: '傳記記錄他在新西蘭與毛利社群交談並調解接觸。', sourceIds: ['teara-tupaia'] },
       ],
       background: [
@@ -440,13 +445,13 @@ export const events = [
       ],
       what: [
         { excerpt: '1769 年，圖帕伊亞登上庫克指揮的奮進號。', note: '傳記記載他的賴阿特阿出身、大溪地經歷及 1769 年登上奮進號。', sourceIds: ['teara-tupaia'] },
-        { excerpt: '他帶領船隊前往其他島嶼', note: '傳記具體列出他引導船隊前往懷希尼和賴阿特阿。', sourceIds: ['teara-tupaia'], caveat: '他沒有決定奮進號此後所有航程。庫克曾拒絕他的航向建議。' },
+        { excerpt: '他引領奮進號前往其他島嶼', note: '傳記具體列出他引領奮進號前往胡阿希內和賴阿特阿。', sourceIds: ['teara-tupaia'], caveat: '他沒有決定奮進號此後所有航程。庫克曾拒絕他的航向建議。' },
         { excerpt: '向船員介紹自己熟悉的島嶼和航線。', note: '他講述島嶼知識，並與船員合作繪製太平洋海圖。', sourceIds: ['teara-tupaia'] },
         { excerpt: '抵達新西蘭後，他協助船員與毛利人交談。', note: '傳記記載圖帕伊亞以毛利人能理解的語言溝通，協助調解。', sourceIds: ['teara-tupaia'] },
       ],
       why: [
         { excerpt: '當船員與毛利人關係緊張時，圖帕伊亞擔任翻譯，協助雙方化解分歧。', note: '傳記記載他在毛利社群與歐洲船員之間擔當翻譯和調解者。', sourceIds: ['teara-tupaia'] },
-        { excerpt: '他還與船員一起繪製海圖，把太平洋島民熟悉的島嶼和海路記錄下來。', note: '傳記記載圖帕伊亞繪製包含多個島名的太平洋海圖。', sourceIds: ['teara-tupaia'] },
+        { excerpt: '他還口述了 74 個島名，參與繪製太平洋海圖。', note: '傳記記錄他口述 74 個島名，並繪製太平洋海圖。', sourceIds: ['teara-tupaia'] },
       ],
     },
     question: {
@@ -472,7 +477,7 @@ export const events = [
     leadQuestion: '爭取自由的起義者怎樣建立獨立的海地？',
     summary: '被奴役者在法國殖民地起義，海地最終宣告獨立。',
     background: '聖多明戈是法國在加勒比海的殖民地。當地靠被奴役者生產大量糖和咖啡，其中許多人是從非洲被販運來的。',
-    what: '1791 年，聖多明戈的被奴役者起義。戰爭持續了十多年。\n\n法國一度宣佈廢除奴隸制，後來又派兵，企圖恢復殖民統治。海地革命軍擊敗法國遠征軍。1804 年，海地宣告獨立。',
+    what: '1791 年，聖多明戈的被奴役者起義。戰爭持續了十多年。\n\n1794 年，法國國民公會宣布廢除奴隸制。拿破崙後來又派兵，企圖恢復殖民統治。海地革命軍擊敗法國遠征軍。1804 年 1 月 1 日，德薩林宣告海地獨立。',
     why: '起義者為了爭取自由，最終推翻殖民統治，建立了獨立國家。這場革命鼓舞了美洲其他殖民地的獨立運動，也鼓勵英國和法國的反奴隸制團體加強行動。',
     related: ['atlantic-slave-trade', 'adwa'],
     evidence: {
@@ -486,9 +491,9 @@ export const events = [
       what: [
         { excerpt: '1791 年，聖多明戈的被奴役者起義。', note: '博物館明載起義始於 1791 年的法屬聖多明戈。', sourceIds: ['museum-haiti'] },
         { excerpt: '戰爭持續了十多年。', note: '國會圖書館將革命與獨立之間記為約十三年。', sourceIds: ['loc-haiti'] },
-        { excerpt: '法國一度宣佈廢除奴隸制', note: '1794 年法國國民公會廢奴，當地起義者曾推動這項轉變。', sourceIds: ['museum-haiti'] },
-        { excerpt: '後來又派兵，企圖恢復殖民統治。', note: '拿破崙政權派遠征軍，意圖重新控制聖多明戈。', sourceIds: ['museum-haiti', 'loc-haiti'] },
-        { excerpt: '海地革命軍擊敗法國遠征軍。1804 年，海地宣告獨立。', note: '國會圖書館記錄法國戰敗與 1804 年獨立。博物館描述革命軍的領導。', sourceIds: ['loc-haiti', 'museum-haiti'] },
+        { excerpt: '1794 年，法國國民公會宣布廢除奴隸制。', note: '1794 年法國國民公會廢奴，當地起義者曾推動這項轉變。', sourceIds: ['museum-haiti'] },
+        { excerpt: '拿破崙後來又派兵，企圖恢復殖民統治。', note: '拿破崙政權派遠征軍，意圖重新控制聖多明戈。', sourceIds: ['museum-haiti', 'loc-haiti'] },
+        { excerpt: '海地革命軍擊敗法國遠征軍。1804 年 1 月 1 日，德薩林宣告海地獨立。', note: '國會圖書館和博物館記錄法國戰敗及海地獨立。杜克大學列出宣告獨立的日期及德薩林的角色。', sourceIds: ['loc-haiti', 'museum-haiti', 'duke-declaration'] },
       ],
       why: [
         { excerpt: '起義者為了爭取自由，最終推翻殖民統治，建立了獨立國家。', note: '博物館記錄起義者爭取自由及海地獨立。', sourceIds: ['museum-haiti', 'loc-haiti'] },
@@ -505,6 +510,7 @@ export const events = [
     },
     sources: [
       { id: 'loc-haiti', kind: 'reference', label: '美國國會圖書館｜海地歷史與館藏', url: 'https://guides.loc.gov/francophone-caribbean-collections-library-of-congress/haiti', locator: 'Haïti：歷史概述與年表' },
+      { id: 'duke-declaration', kind: 'research', label: '杜克大學｜海地革命與獨立宣言', url: 'https://sites.duke.edu/blackintranslation/the-haitian-revolution-and-its-declaration/', locator: '1804 年 1 月 1 日條目' },
       { id: 'museum-haiti', kind: 'research', label: '美國革命博物館｜革命年代', url: 'https://www.amrevmuseum.org/declaration-s-journey-big-idea-2-age-of-revolutions', locator: 'The Haitian Revolution' },
     ],
   },
@@ -519,13 +525,13 @@ export const events = [
     leadQuestion: '一場圍繞鴉片貿易的戰爭，怎樣改變香港島？',
     summary: '清政府查禁鴉片後，英國出兵，迫使清朝簽訂《南京條約》。',
     background: '英國商人把印度出產的鴉片走私到中國。清政府查禁鴉片，觸及英國商人的利益，雙方的貿易衝突升級。',
-    what: '1839 年，清政府派林則徐到廣州查禁鴉片，銷毀收繳的存貨。英國隨後出兵，清朝戰敗。\n\n1842 年，清朝簽訂《南京條約》，開放五個通商口岸，並割讓香港島。',
-    why: '外商以往主要在廣州交易。《南京條約》讓他們可以在更多港口做生意。香港島也成為英國的殖民地。',
+    what: '1839 年，林則徐奉命到廣州查禁鴉片，在虎門銷毀收繳的存貨。雙方同年已交戰。部分資料以 1840 年英國遠征軍抵達為戰爭開端。清朝戰敗。\n\n1842 年，清朝簽訂《南京條約》，開放五個通商口岸，並割讓香港島。',
+    why: '外商以往主要在廣州交易。《南京條約》讓他們可以在更多港口做生意。英國在 1841 年已佔領香港島，翌年條約正式確認割讓。',
     related: ['bengal-diwani', 'waitangi'],
     evidence: {
-      date: [{ excerpt: '1839–1842 年', note: '英國國家陸軍博物館以 1839 至 1842 年標示第一次鴉片戰爭。', sourceIds: ['nam-opium'], caveat: '部分資料以 1840 年英軍遠征作開端；1839 年已有交戰。' }],
+      date: [{ excerpt: '1839–1842 年', note: '英國國家陸軍博物館以 1839 至 1842 年標示第一次鴉片戰爭。', sourceIds: ['nam-opium', 'hk-yearbook'], caveat: '部分資料以 1840 年英軍遠征作開端；1839 年已有交戰。' }],
       summary: [
-        { excerpt: '清政府查禁鴉片後', note: '1839 年清政府在廣州收繳並銷毀鴉片。', sourceIds: ['nam-opium', 'hk-yearbook'] },
+        { excerpt: '清政府查禁鴉片後', note: '1839 年清政府在廣州收繳鴉片，再到虎門銷毀。', sourceIds: ['nam-opium', 'hk-yearbook', 'humen'] },
         { excerpt: '英國出兵，迫使清朝簽訂《南京條約》。', note: '英軍出兵，清朝戰敗後簽訂《南京條約》。', sourceIds: ['nam-opium', 'hk-yearbook'] },
       ],
       background: [
@@ -533,13 +539,13 @@ export const events = [
         { excerpt: '清政府查禁鴉片，觸及英國商人的利益，雙方的貿易衝突升級。', note: '博物館將印度鴉片走私、商業利益和清政府禁煙列為衝突背景。', sourceIds: ['nam-opium'] },
       ],
       what: [
-        { excerpt: '1839 年，清政府派林則徐到廣州查禁鴉片，銷毀收繳的存貨。', note: '香港年報記錄林則徐受命禁煙。博物館記錄廣州的鴉片收繳和銷毀。', sourceIds: ['hk-yearbook', 'nam-opium'] },
-        { excerpt: '英國隨後出兵，清朝戰敗。', note: '博物館記錄英軍海上和陸上行動以及清朝戰敗。', sourceIds: ['nam-opium'] },
+        { excerpt: '1839 年，林則徐奉命到廣州查禁鴉片，在虎門銷毀收繳的存貨。', note: '《香港年報》記錄林則徐受命禁煙，鴉片戰爭博物館記載在虎門銷煙。', sourceIds: ['nam-opium', 'hk-yearbook', 'humen'] },
+        { excerpt: '雙方同年已交戰。部分資料以 1840 年英國遠征軍抵達為戰爭開端。清朝戰敗。', note: '英國國家陸軍博物館記錄 1839 年 11 月交戰。《香港年報》以 1840 年 6 月遠征軍抵達為開端。', sourceIds: ['nam-opium', 'hk-yearbook'], caveat: '兩種起算年份取決於以早期交戰還是大規模遠征作為戰爭開端。' },
         { excerpt: '1842 年，清朝簽訂《南京條約》，開放五個通商口岸，並割讓香港島。', note: '香港年報記錄條約於 1842 年簽署，五個口岸開放及香港島割讓。', sourceIds: ['hk-yearbook'] },
       ],
       why: [
         { excerpt: '外商以往主要在廣州交易。《南京條約》讓他們可以在更多港口做生意。', note: '條約新增通商口岸，改變原先外商主要在廣州交易的制度。', sourceIds: ['hk-yearbook', 'nam-opium'] },
-        { excerpt: '香港島也成為英國的殖民地。', note: '香港年報記錄 1841 年英方佔領香港島，以及 1842 年條約確認割讓。', sourceIds: ['hk-yearbook'] },
+        { excerpt: '英國在 1841 年已佔領香港島，翌年條約正式確認割讓。', note: '香港年報記錄 1841 年英方佔領香港島，以及 1842 年條約確認割讓。', sourceIds: ['hk-yearbook'] },
       ],
     },
     question: {
@@ -551,6 +557,7 @@ export const events = [
     },
     sources: [
       { id: 'nam-opium', kind: 'research', label: '英國國家陸軍博物館｜第一次鴉片戰爭', url: 'https://www.nam.ac.uk/explore/first-china-war-1839-1842' },
+      { id: 'humen', kind: 'reference', label: '鴉片戰爭博物館｜虎門銷煙', url: 'https://artsandculture.google.com/story/the-burning-of-opium-at-humen-opium-war-museum/wgVBx6zughcA8A?hl=en-GB', locator: '1839 年銷煙段落' },
       { id: 'hk-yearbook', kind: 'reference', label: '香港年報｜鴉片戰爭與香港', url: 'https://www.yearbook.gov.hk/2005/en/21_03.htm' },
     ],
   },
@@ -565,8 +572,8 @@ export const events = [
     leadQuestion: '同一份條約，為何會有兩種不同的理解？',
     summary: '毛利領袖和英國王室代表簽署條約。英文版和毛利文版對權力的說法有差別。',
     background: '條約有英文和毛利文兩種版本。第一條的關鍵是英方取得甚麼權力。',
-    what: '1840 年 2 月，多位毛利領袖和英國王室代表在新西蘭的懷唐伊簽署條約。其他地區的領袖其後陸續簽署。\n\n英文版寫的是毛利領袖讓出「主權」。毛利文版寫的是英方取得「管治權」，也承諾保障毛利人管理土地等財產的權力。',
-    why: '「主權」和「管治權」的意思有差別。兩種版本對毛利領袖保留多少權力，也有不同說法。\n\n這些差異影響了雙方對權利和責任的理解。要了解新西蘭殖民時期的土地和管治爭議，這份條約是重要線索。',
+    what: '1840 年 2 月，多位毛利領袖和英國王室代表在新西蘭的懷唐伊簽署條約。其他地區的領袖其後陸續簽署。\n\n英文版寫的是毛利領袖讓出「主權」。毛利文版寫的是英方取得「管治權」，同時保障毛利人對土地、住所和珍視之物的自主權。',
+    why: '「管治權」和「主權」的含義有別。兩種版本對毛利領袖保留的權力也有不同說法。\n\n懷唐伊審裁處調查後認為，1840 年 2 月在北部簽署的毛利領袖同意分享權力，沒有讓出主權。要了解新西蘭殖民時期的土地和管治爭議，這份條約是重要線索。',
     related: ['tupaia', 'first-opium-war'],
     evidence: {
       date: [{ excerpt: '1840 年', note: '懷唐伊審裁處記錄條約最初於 1840 年 2 月 6 日簽署。', sourceIds: ['tribunal-about-treaty'] }],
@@ -583,12 +590,12 @@ export const events = [
         { excerpt: '其他地區的領袖其後陸續簽署。', note: '條約副本之後送往新西蘭多地，取得其他領袖簽署。', sourceIds: ['tribunal-about-treaty'] },
         { excerpt: '英文版寫的是毛利領袖讓出「主權」。', note: '英文第一條使用 sovereignty 一詞。', sourceIds: ['tribunal-treaty-text', 'tepapa-treaty'] },
         { excerpt: '毛利文版寫的是英方取得「管治權」', note: '毛利文第一條使用 kāwanatanga，博物館譯作 governorship。', sourceIds: ['tribunal-treaty-text', 'tepapa-treaty'], caveat: '這是對關鍵詞的簡要譯法。不同簽署者如何理解該權力仍有爭議。' },
-        { excerpt: '也承諾保障毛利人管理土地等財產的權力。', note: '毛利文第二條保障 tino rangatiratanga，涉及土地及財產。', sourceIds: ['tribunal-treaty-text', 'tepapa-treaty'] },
+        { excerpt: '同時保障毛利人對土地、住所和珍視之物的自主權。', note: '毛利文第二條保障 tino rangatiratanga，涉及土地及財產。', sourceIds: ['tribunal-treaty-text', 'tepapa-treaty'] },
       ],
       why: [
-        { excerpt: '「主權」和「管治權」的意思有差別。', note: '國家博物館解釋英文 sovereignty 與毛利文 kāwanatanga 的措辭差別。', sourceIds: ['tepapa-treaty', 'tribunal-treaty-text'] },
-        { excerpt: '兩種版本對毛利領袖保留多少權力，也有不同說法。', note: '英文第二條保障財產佔有，毛利文第二條保障 tino rangatiratanga。', sourceIds: ['tepapa-treaty', 'tribunal-treaty-text'] },
-        { excerpt: '這些差異影響了雙方對權利和責任的理解。', note: '博物館指出條約翻譯和關鍵詞的差別後來引起爭論。', sourceIds: ['tepapa-treaty'], caveat: '個別簽署者的理解並非完全一致，不能只憑文本替所有人作結論。' },
+        { excerpt: '「管治權」和「主權」的含義有別。', note: '國家博物館解釋英文 sovereignty 與毛利文 kāwanatanga 的措辭差別。', sourceIds: ['tepapa-treaty', 'tribunal-treaty-text'] },
+        { excerpt: '兩種版本對毛利領袖保留的權力也有不同說法。', note: '英文第二條保障財產佔有，毛利文第二條保障 tino rangatiratanga。', sourceIds: ['tepapa-treaty', 'tribunal-treaty-text'] },
+        { excerpt: '懷唐伊審裁處調查後認為，1840 年 2 月在北部簽署的毛利領袖同意分享權力，沒有讓出主權。', note: '審裁處的北部調查第一階段，研究當年 2 月簽署者如何理解條約。報告區分分享權力與讓出主權。', sourceIds: ['tribunal-north'], caveat: '這項結論限於審裁處調查的北部首批簽署情境，不能推及所有地區、簽署者或其後的法律問題。' },
         { excerpt: '要了解新西蘭殖民時期的土地和管治爭議，這份條約是重要線索。', note: '博物館以土地權利、英方管治和後續條約爭論說明其歷史重要性。', sourceIds: ['tepapa-treaty'] },
       ],
     },
@@ -596,13 +603,14 @@ export const events = [
       prompt: '條約第一條怎樣描述英方取得的權力？',
       options: ['兩種版本都寫「主權」', '英文版寫「主權」，毛利文版寫「管治權」', '兩種版本都寫明英方不能管治當地'],
       answerIndex: 1,
-      explanation: '英文用 sovereignty（主權），毛利文用 kāwanatanga（管治權）。不同簽署者當時怎樣理解這些字眼，至今仍有爭議。',
-      sourceIds: ['tepapa-treaty', 'tribunal-treaty-text'],
+      explanation: '英文用 sovereignty（主權），毛利文用 kāwanatanga（管治權）。審裁處認為，1840 年 2 月北部簽署的領袖沒有讓出主權。',
+      sourceIds: ['tepapa-treaty', 'tribunal-treaty-text', 'tribunal-north'],
     },
     sources: [
       { id: 'tepapa-treaty', kind: 'research', label: '新西蘭國家博物館 Te Papa｜條約內容', url: 'https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/treaty-waitangi/treaty-close/content-treaty-waitangi' },
       { id: 'tribunal-treaty-text', kind: 'primary', label: '懷唐伊審裁處｜毛利文與英文文本', url: 'https://waitangitribunal.govt.nz/en/about/the-treaty/maori-and-english-versions', locator: '英文及毛利文第一、二條' },
       { id: 'tribunal-about-treaty', kind: 'reference', label: '懷唐伊審裁處｜條約簽署過程', url: 'https://waitangitribunal.govt.nz/en/about/the-treaty/about-the-treaty', locator: 'The initial signing、Signings throughout the country' },
+      { id: 'tribunal-north', kind: 'research', label: '懷唐伊審裁處｜北部條約調查第一階段結論', url: 'https://waitangitribunal.govt.nz/en/news/report-on-stage-1-of-the-te-paparahi-o-te-raki-inquiry-released', locator: '1840 年 2 月簽署的意義' },
     ],
   },
   {
@@ -662,7 +670,7 @@ export const events = [
     leadQuestion: '非洲的殖民地邊界，是在柏林會議上劃定的嗎？',
     summary: '列強議定非洲部分地區的貿易和殖民規則。非洲各地的政權沒有代表出席。',
     background: '多個強國都在非洲擴張勢力。為了協調彼此的行動，各國代表商議要遵守的規則。',
-    what: '多國代表在柏林討論非洲的貿易、河道通行和領土歸屬。非洲各地的政權沒有代表出席。\n\n會議訂明船隻如何在剛果河和尼日爾河等水域通行。各國在非洲沿岸取得新領地時，也要通知其他簽約國。',
+    what: '多國代表在柏林討論非洲的貿易、河道通行和領土歸屬。非洲各地的政權沒有代表出席。\n\n會議訂明船隻如何在剛果河和尼日爾河等水域通行。簽約國在非洲沿岸新佔領土地或建立保護國時，要通知其他簽約國。',
     why: '會議沒有劃定具體邊界。此後多年，列強之間的談判、武力征服和本地抵抗，才逐步塑造了各地的殖民邊界。\n\n非洲的統治者和社群也有參與。有些統治者與列強談判，影響了邊界的位置。',
     related: ['adwa', 'suez'],
     evidence: {
@@ -678,7 +686,7 @@ export const events = [
         { excerpt: '多國代表在柏林討論非洲的貿易、河道通行和領土歸屬。', note: '檔案館列出 14 個與會國及會議議題。', sourceIds: ['german-berlin-act'] },
         { excerpt: '非洲各地的政權沒有代表出席。', note: '檔案館指出沒有非洲代表參與或獲得諮詢。', sourceIds: ['german-berlin-act'] },
         { excerpt: '會議訂明船隻如何在剛果河和尼日爾河等水域通行。', note: '總議定書包括剛果河和尼日爾河的航行條款。', sourceIds: ['german-berlin-act'] },
-        { excerpt: '各國在非洲沿岸取得新領地時，也要通知其他簽約國。', note: '總議定書第 34、35 條規定沿岸領地聲索的通知與實際控制要求。', sourceIds: ['german-berlin-act'] },
+        { excerpt: '簽約國在非洲沿岸新佔領土地或建立保護國時，要通知其他簽約國。', note: '總議定書第 34、35 條規定沿岸領地聲索的通知與實際控制要求。', sourceIds: ['german-berlin-act', 'berlin-text'] },
       ],
       why: [
         { excerpt: '會議沒有劃定具體邊界。此後多年，列強之間的談判、武力征服和本地抵抗，才逐步塑造了各地的殖民邊界。', note: '檔案館強調會議沒有劃定具體邊界。學術研究追溯其後多年形成的邊界及地方互動。', sourceIds: ['german-berlin-act', 'cambridge-african-borders'], caveat: '各條邊界的形成過程不同，不能歸因於單一次會議。' },
@@ -693,7 +701,8 @@ export const events = [
       sourceIds: ['german-berlin-act', 'cambridge-african-borders'],
     },
     sources: [
-      { id: 'german-berlin-act', kind: 'primary', label: '德國外交部政治檔案館｜柏林會議總議定書與介紹', url: 'https://archiv.diplo.de/arc-en/the-political-archive/general-act-2684414', locator: '會議概述、總議定書第 34、35 條' },
+      { id: 'german-berlin-act', kind: 'reference', label: '德國外交部政治檔案館｜柏林會議總議定書與介紹', url: 'https://archiv.diplo.de/arc-en/the-political-archive/general-act-2684414', locator: '會議概述、總議定書第 34、35 條' },
+      { id: 'berlin-text', kind: 'primary', label: '聖地牙哥州立大學藏錄｜柏林會議總議定書英譯', url: 'https://loveman.sdsu.edu/docs/1885GeneralActBerlinConference.pdf#page=13', locator: '第 34、35 條' },
       { id: 'cambridge-african-borders', kind: 'research', label: '劍橋大學出版社｜非洲殖民邊界如何形成', url: 'https://www.cambridge.org/core/journals/american-political-science-review/article/endogenous-colonial-borders-precolonial-states-and-geography-in-the-partition-of-africa/132D6CBDE92946D14CCC64E59A94D3D2', locator: 'Abstract、Conclusion' },
     ],
   },
