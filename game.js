@@ -1,7 +1,7 @@
 import "./reading.js?v=review-1";
 import { figures } from "./figures.js?v=review-1";
-import { regionalHistories } from "./regional-history-data.js?v=links-1";
-import { makeSourceList } from "./evidence-ui.js?v=links-1";
+import { regionalHistories } from "./regional-history-data.js?v=deep-1";
+import { makeSourceList } from "./evidence-ui.js?v=deep-1";
 import { personCards, timeCards } from "./game-cards.js?v=play-1";
 import {
   advance, canSubmit, caseById, chronological, eventById, isCorrect, moveCard,

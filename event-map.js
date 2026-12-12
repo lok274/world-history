@@ -1,6 +1,6 @@
 import { land } from "./assets/world-land.js";
 import { drawGlobe, projectGlobe } from "./globe-renderer.js";
-import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=links-1";
+import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=deep-1";
 import { earlyMaps } from "./map-data-early.js?v=review-1";
 import { lateMaps } from "./map-data-late.js?v=review-1";
 import { buildRoutePlayback, firstCrossedStop, getAdjacentStops, playbackElapsed, playbackStart } from "./route-playback.js?v=evidence-1";

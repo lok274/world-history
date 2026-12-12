@@ -12,7 +12,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Serif+HK:wght@600;700;900&display=swap">
     <link rel="stylesheet" href="./styles.css?v=play-1">
     <link rel="stylesheet" href="./connections.css?v=links-1">
-    <script type="module" src="./app.js?v=links-1"></script>
+    <link rel="stylesheet" href="./depth.css?v=deep-1">
+    <script type="module" src="./app.js?v=deep-1"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#timeline">跳至時間線</a>
@@ -54,6 +55,24 @@
           </div>
         </div>
       </section>
+
+      <details class="wrap" id="reading-index" hidden>
+        <summary>深入閱讀目錄 <span class="depth-total"></span></summary>
+        <search aria-label="搜尋深入閱讀">
+          <label>關鍵字
+            <input type="search" placeholder="銀礦、工資、婦好" autocomplete="off">
+          </label>
+          <label>分類
+            <select><option value="">全部分類</option></select>
+          </label>
+        </search>
+        <p role="status" tabindex="-1"></p>
+        <ol></ol>
+        <div class="deep-actions">
+          <button type="button">上一頁</button>
+          <button type="button">下一頁</button>
+        </div>
+      </details>
 
       <section class="wrap timeline-section" id="timeline" aria-labelledby="timeline-title">
         <div class="section-intro">
@@ -120,7 +139,7 @@
           <div class="section-intro">
             <div>
               <h2 id="regional-history-title">深入地區歷史</h2>
-              <p>選一個地區，再點脈絡圖上的主題或史事，閱讀詳情和史料。</p>
+              <p>選一個地區，再點脈絡圖上的主題或史事。每段都有一篇「深入閱讀」，從具體例子了解當時的人怎樣生活和作決定。</p>
               <p>地區名稱方便查找。古代社會的疆域和身分會隨時間改變。</p>
             </div>
           </div>

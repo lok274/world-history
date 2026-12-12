@@ -1,4 +1,4 @@
-import { sourceReviews } from "./source-reviews.js?v=links-1";
+import { sourceReviews } from "./source-reviews.js?v=deep-1";
 
 const reviews = new Map(sourceReviews.map(entry => [entry.url, entry]));
 const sourceKinds = {

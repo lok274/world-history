@@ -1,7 +1,7 @@
 import { eastAndSoutheastAsianHistories } from "./regional-history-data-east-se.js?v=review-1";
 import { southAndWestAsianHistories } from "./regional-history-data-south-west.js?v=review-1";
 import { centralAsianHistories } from "./regional-history-data-central-asia.js?v=review-1";
-import { africaEuropeOceaniaHistories } from "./regional-history-data-africa-europe-oceania.js?v=review-1";
+import { africaEuropeOceaniaHistories } from "./regional-history-data-africa-europe-oceania.js?v=deep-1";
 
 export const regionalHistories = [
   {

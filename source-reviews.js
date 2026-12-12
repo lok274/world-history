@@ -1,6 +1,7 @@
 // One entry per cited URL, including superseded links for the review log.
 export const reviewDate = "2026-12-12";
 export const sourceReviews = [
+  {"url":"https://sourcebooks.fordham.edu/seth/statute-labourers.asp","status":"checked","note":"核對八月收割工資上限、每年兩次宣誓，以及部分郡居民跨郡收割的例外。條文不能證明各地實付工資。"},
   {"url":"https://www.scielo.cl/scielo.php?pid=S0717-71942022000100043&script=sci_arttext","status":"checked","note":"核對 1580 至 1604 年間波托西白銀的跨洋流通及秘魯商人運回中國商品的記錄。各航次的白銀來源比例無法逐一確認。"},
   {"url":"https://afe.easia.columbia.edu/neh/course7/activity1.html","status":"checked","note":"核對明朝貨幣使用轉變、白銀需求及日本和美洲銀礦的供應背景。"},
   {"url":"https://afe.easia.columbia.edu/qing/economy.html","status":"checked","note":"核對清代市場和稅收用銀，以及十八世紀二十年代華南已使用墨西哥銀元的記載。"},

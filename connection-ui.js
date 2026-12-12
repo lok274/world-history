@@ -1,5 +1,5 @@
-import { linksFor, nodes, otherId, sourcesFor } from "./connections-model.js?v=links-1";
-import { makeSourceList } from "./evidence-ui.js?v=links-1";
+import { linksFor, nodes, otherId, sourcesFor } from "./connections-model.js?v=deep-1";
+import { makeSourceList } from "./evidence-ui.js?v=deep-1";
 
 export function element(tag, className, text) {
   const el = document.createElement(tag);

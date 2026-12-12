@@ -1,6 +1,7 @@
 import "./reading.js?v=review-1";
-import { connections, guides, nodes, linksFor, otherId, readSelection } from "./connections-model.js?v=links-1";
-import { element, explanation, relationLabel } from "./connection-ui.js?v=links-1";
+import { connections, guides, nodes, linksFor, otherId, readSelection } from "./connections-model.js?v=deep-1";
+import { element, explanation, relationLabel } from "./connection-ui.js?v=deep-1";
+import { readings } from "./depth-data.js?v=deep-1";
 
 const get = id => document.getElementById(id);
 const atlas = get("atlas");
@@ -156,7 +157,14 @@ function render(move = false, read = false) {
     heading.append(link(guideHash(guide, next ? step + 1 : 1),
       next ? "導讀下一段 →" : "重讀導讀"));
   }
-  article.replaceChildren(heading, explanation(edge), explore, back);
+  const more = element("nav", "deep-related");
+  more.setAttribute("aria-label", "兩篇深入閱讀");
+  more.append(element("h3", "", "深入閱讀"));
+  for (const id of [root, target]) {
+    const item = readings.get(id);
+    more.append(link(item.href, item.question));
+  }
+  article.replaceChildren(heading, explanation(edge), explore, back, more);
   document.title = edge.title + "｜歷史關係圖";
   atlas.hidden = false;
   drawLines();

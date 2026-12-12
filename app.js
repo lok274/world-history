@@ -1,12 +1,15 @@
 import { appendParagraphs, readingLinks } from "./reading.js?v=review-1";
 import { events } from "./events.js?v=links-1";
-import { makeEventMap } from "./event-map.js?v=links-1";
-import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=links-1";
-import { renderQuestion } from "./question-ui.js?v=links-1";
+import { makeEventMap } from "./event-map.js?v=deep-1";
+import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=deep-1";
+import { renderQuestion } from "./question-ui.js?v=deep-1";
 import { figuresByEvent } from "./figures.js?v=review-1";
-import "./regional-history.js?v=links-1";
-import "./people-ui.js?v=links-1";
-import { appendConnections } from "./connection-ui.js?v=links-1";
+import "./regional-history.js?v=deep-1";
+import "./people-ui.js?v=deep-1";
+import { appendConnections } from "./connection-ui.js?v=deep-1";
+import { readingPanel, openReading } from "./depth-ui.js?v=deep-1";
+import { readings } from "./depth-data.js?v=deep-1";
+import "./depth-index.js?v=deep-1";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");
@@ -62,6 +65,7 @@ function renderEvent(event) {
     const evidence = makeEvidenceDisclosure(event.evidence?.[field], event.sources, "查看這段依據");
     if (evidence) section.append(evidence);
   }
+  row.querySelector(".explanation").append(readingPanel(event.id));
   appendConnections(row.querySelector(".explanation"), event.id, "h3");
   const question = renderQuestion(event.id, event.question, event.sources);
   if (question) row.querySelector(".event-links").before(question);
@@ -112,7 +116,8 @@ function normalize(text) {
 const searchable = new Map(events.map(event => [
   event.id,
   normalize([event.title, event.summary, event.leadQuestion, event.background, event.what, event.why,
-    event.theme, event.date, ...event.regions].join(" ")),
+    event.theme, event.date, ...event.regions, readings.get(event.id).question,
+    ...readings.get(event.id).paragraphs].join(" ")),
 ]));
 
 function updateResults() {
@@ -132,7 +137,16 @@ function updateResults() {
 }
 
 function openEventFromHash() {
-  const row = rows.get(location.hash.slice(1));
+  const id = location.hash.slice(1);
+  if (id.startsWith("read-")) {
+    if (rows.get(id.slice(5))?.hidden) {
+      form.reset();
+      updateResults();
+    }
+    openReading();
+    return;
+  }
+  const row = rows.get(id);
   if (!row) return;
   if (row.hidden) {
     form.reset();
@@ -165,5 +179,13 @@ document.querySelector("#empty-reset").addEventListener("click", () => {
   keyword.focus();
 });
 window.addEventListener("hashchange", openEventFromHash);
+// A repeated directory selection won't dispatch hashchange after a reader
+// manually closes the target or changes the timeline filters.
+document.querySelector("#reading-index").addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (link?.href !== location.href || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openEventFromHash();
+});
 updateResults();
 openEventFromHash();

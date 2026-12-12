@@ -1,6 +1,6 @@
 import { events } from "./events.js?v=links-1";
 import { figures } from "./figures.js?v=review-1";
-import { regionalHistories } from "./regional-history-data.js?v=links-1";
+import { regionalHistories } from "./regional-history-data.js?v=deep-1";
 import { eventConnections } from "./connections-events.js?v=links-1";
 import { regionConnections } from "./connections-regions.js?v=links-1";
 import { personConnections } from "./connections-people.js?v=links-1";

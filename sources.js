@@ -1,12 +1,13 @@
 import "./reading.js?v=review-1";
-import { sourceReviews } from "./source-reviews.js?v=links-1";
+import { sourceReviews } from "./source-reviews.js?v=deep-1";
 import { events } from "./events.js?v=links-1";
 import { figures } from "./figures.js?v=review-1";
-import { regionalHistories } from "./regional-history-data.js?v=links-1";
+import { regionalHistories } from "./regional-history-data.js?v=deep-1";
 import { earlyMaps } from "./map-data-early.js?v=review-1";
 import { lateMaps } from "./map-data-late.js?v=review-1";
 import { landSource, paintingSource } from "./site-sources.js?v=review-1";
-import { connections, sourcesFor, relationHref } from "./connections-model.js?v=links-1";
+import { connections, sourcesFor, relationHref } from "./connections-model.js?v=deep-1";
+import { readings } from "./depth-data.js?v=deep-1";
 
 const statuses = { checked: "已核對", partial: "部分核對", replaced: "已替換" };
 const entries = new Map(sourceReviews.map(review => [review.url, { ...review, usage: new Map() }]));
@@ -31,6 +32,9 @@ for (const region of regionalHistories) {
         "./region.html?region=" + region.id + "#" + item.id);
     }
   }
+}
+for (const reading of readings.values()) {
+  register(reading.sources, "深入閱讀 · " + reading.question, reading.href);
 }
 for (const edge of connections) {
   register(sourcesFor(edge), "歷史關係 · " + edge.title, relationHref(edge));

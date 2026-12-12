@@ -1,5 +1,6 @@
-import { regionalHistories } from "./regional-history-data.js?v=links-1";
-import { renderRegion, openMilestoneFromHash } from "./regional-history.js?v=links-1";
+import { regionalHistories } from "./regional-history-data.js?v=deep-1";
+import { renderRegion, openMilestoneFromHash } from "./regional-history.js?v=deep-1";
+import { openReading } from "./depth-ui.js?v=deep-1";
 
 const root = document.querySelector("#regional-history-content");
 const regionId = new URLSearchParams(location.search).get("region");
@@ -11,6 +12,7 @@ if (region) {
   document.title = `${region.title}｜世界歷史`;
   document.querySelector('meta[name="description"]').content = region.introduction;
   function showHashTarget() {
+    if (location.hash.startsWith("#read-")) return openReading();
     const target = document.getElementById(location.hash.slice(1));
     if (!target || !article.contains(target)) return;
     if (target.classList.contains("regional-milestone")) {

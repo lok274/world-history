@@ -1,9 +1,10 @@
 import { appendParagraphs, readingLinks } from "./reading.js?v=review-1";
-import { regionalHistories } from "./regional-history-data.js?v=links-1";
-import { makeSourceList } from "./evidence-ui.js?v=links-1";
+import { regionalHistories } from "./regional-history-data.js?v=deep-1";
+import { makeSourceList } from "./evidence-ui.js?v=deep-1";
 import { figuresByMilestone } from "./figures.js?v=review-1";
 import { renderRegionDiagram } from "./region-diagram.js?v=review-1";
-import { appendConnections } from "./connection-ui.js?v=links-1";
+import { appendConnections } from "./connection-ui.js?v=deep-1";
+import { readingPanel } from "./depth-ui.js?v=deep-1";
 
 export function renderRegion(region, titleLevel = 1) {
     const article = document.createElement("article");
@@ -81,6 +82,7 @@ export function renderRegion(region, titleLevel = 1) {
           caveat.append(label, milestone.caveat);
           body.append(caveat);
         }
+        body.append(readingPanel(milestone.id));
         appendConnections(body, milestone.id, "h" + (titleLevel + 2));
         const invalidSource = milestone.sources.some(id => !sourceIds.has(id));
         if (invalidSource) {
