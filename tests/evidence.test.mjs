@@ -38,7 +38,8 @@ test("every event has traceable evidence and a source-based question", () => {
   for (const event of events) {
     assert.ok(maps[event.id], `${event.id}: map is missing`);
     const sources = checkSources(event.sources, event.id);
-    for (const field of ["date", "summary", "what", "why"]) {
+    assert.ok(event.leadQuestion?.trim(), event.id + ": missing lead question");
+    for (const field of ["date", "summary", "background", "what", "why"]) {
       checkEvidence(event.evidence?.[field], event[field], sources, `${event.id}.${field}`);
     }
     const question = event.question;

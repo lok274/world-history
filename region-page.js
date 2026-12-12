@@ -1,5 +1,5 @@
-import { regionalHistories } from "./regional-history-data.js?v=region-diagrams-1";
-import { renderRegion, openMilestoneFromHash } from "./regional-history.js?v=region-diagrams-1";
+import { regionalHistories } from "./regional-history-data.js?v=reading-1";
+import { renderRegion, openMilestoneFromHash } from "./regional-history.js?v=reading-1";
 
 const root = document.querySelector("#regional-history-content");
 const regionId = new URLSearchParams(location.search).get("region");
@@ -13,8 +13,12 @@ if (region) {
   function showHashTarget() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target || !article.contains(target)) return;
-    if (target.classList.contains("regional-milestone")) openMilestoneFromHash();
-    else target.scrollIntoView({ block: "start" });
+    if (target.classList.contains("regional-milestone")) {
+      openMilestoneFromHash();
+      return;
+    }
+    if (target.classList.contains("region-diagram")) target.open = true;
+    target.scrollIntoView({ block: "start" });
   }
   window.addEventListener("hashchange", showHashTarget);
   showHashTarget();

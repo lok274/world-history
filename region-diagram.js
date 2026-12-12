@@ -19,24 +19,24 @@ function span(className, value) {
 }
 
 export function renderRegionDiagram(region) {
-  const figure = document.createElement("figure");
+  const figure = document.createElement("details");
+  figure.open = true;
   figure.className = "region-diagram";
   figure.id = "history-" + region.id + "-diagram";
 
-  const caption = document.createElement("figcaption");
+  const caption = document.createElement("summary");
   caption.className = "region-diagram-caption";
   const title = document.createElement("h2");
   title.className = "region-diagram-title";
   title.textContent = region.title + "脈絡圖";
   const note = document.createElement("p");
   note.className = "region-diagram-note";
-  note.textContent = "點主題或史事查看詳情；手機可左右掃。編號與連線只表示閱讀分組，並非因果或年代先後。";
-  caption.append(title, note);
+  note.textContent = "點主題或史事就可跳到內文。編號和連線只用來分組，沒有先後或因果之意。";
+  caption.append(title);
 
   const nav = document.createElement("nav");
   nav.className = "region-diagram-nav";
   nav.setAttribute("aria-label", region.title + "圖解入口");
-  nav.tabIndex = 0;
   const hub = document.createElement("p");
   hub.className = "region-diagram-root";
   hub.textContent = region.title;
@@ -90,6 +90,6 @@ export function renderRegionDiagram(region) {
       target.scrollIntoView({ block: "start" });
     }
   });
-  figure.append(caption, nav);
+  figure.append(caption, note, nav);
   return figure;
 }

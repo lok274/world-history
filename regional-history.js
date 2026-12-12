@@ -1,7 +1,8 @@
-import { regionalHistories } from "./regional-history-data.js?v=region-diagrams-1";
-import { makeSourceList } from "./evidence-ui.js?v=regions-1";
-import { figuresByMilestone } from "./figures.js?v=regions-seven-1";
-import { renderRegionDiagram } from "./region-diagram.js?v=region-diagrams-1";
+import { appendParagraphs, readingLinks } from "./reading.js?v=reading-1";
+import { regionalHistories } from "./regional-history-data.js?v=reading-1";
+import { makeSourceList } from "./evidence-ui.js?v=reading-1";
+import { figuresByMilestone } from "./figures.js?v=reading-1";
+import { renderRegionDiagram } from "./region-diagram.js?v=reading-1";
 
 export function renderRegion(region, titleLevel = 1) {
     const article = document.createElement("article");
@@ -70,13 +71,13 @@ export function renderRegion(region, titleLevel = 1) {
 
         const body = document.createElement("div");
         body.className = "regional-milestone-content";
-        const detail = document.createElement("p");
-        detail.textContent = milestone.detail;
-        body.append(detail);
+        appendParagraphs(body, milestone.detail);
         if (milestone.caveat) {
           const caveat = document.createElement("p");
           caveat.className = "regional-caveat";
-          caveat.textContent = "史料與用詞提示：" + milestone.caveat;
+          const label = document.createElement("strong");
+          label.textContent = "史料與用詞提示";
+          caveat.append(label, milestone.caveat);
           body.append(caveat);
         }
         const invalidSource = milestone.sources.some(id => !sourceIds.has(id));
@@ -106,6 +107,7 @@ export function renderRegion(region, titleLevel = 1) {
           }
           body.append(heading, list);
         }
+        body.append(readingLinks("#" + article.id + "-diagram"));
         details.append(summary, body);
         item.append(details);
         list.append(item);
@@ -115,7 +117,7 @@ export function renderRegion(region, titleLevel = 1) {
       trackRoot.append(section);
     }
 
-    article.append(heading, renderRegionDiagram(region), trackRoot);
+    article.append(heading, renderRegionDiagram(region), trackRoot, readingLinks("./index.html#regional-history"));
     return article;
 }
 

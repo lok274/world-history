@@ -27,6 +27,9 @@ test("nineteen figure stories cover eight regions with traceable evidence and wo
     }
     for (const section of figure.sections) {
       assert.ok(section.text?.trim(), figure.id + ": empty story section");
+      const paragraphs = section.text.split(/\n\s*\n/);
+      assert.ok(paragraphs.length >= 2 && paragraphs.length <= 3 && paragraphs.every(p => p.trim()),
+        figure.id + ": each story section needs two or three paragraphs");
       assert.ok(section.evidence?.length, figure.id + ": section lacks evidence");
       for (const claim of section.evidence) {
         assert.ok(section.text.includes(claim.excerpt), figure.id + ": excerpt absent from story text");

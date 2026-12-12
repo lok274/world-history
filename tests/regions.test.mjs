@@ -29,6 +29,8 @@ test("regional histories cover ten distinct areas with traceable milestones", ()
         count += 1;
         assert.ok(milestone.date?.trim() && milestone.title?.trim() && milestone.summary?.trim() && milestone.detail?.trim(),
           region.id + ": incomplete milestone");
+        const paragraphs = milestone.detail.split(/\n\s*\n/);
+        assert.ok(paragraphs.length >= 2 && paragraphs.every(part => part.trim()), milestone.id + ": missing paragraphs");
         assert.ok(milestone.sources?.length, region.id + ": milestone lacks sources");
         for (const id of milestone.sources) assert.ok(sourceIds.has(id), region.id + ": unknown source " + id);
         assert.match(milestone.id, /^[a-z0-9-]+$/, region.id + ": milestone needs an ID");
@@ -40,4 +42,5 @@ test("regional histories cover ten distinct areas with traceable milestones", ()
   }
   assert.deepEqual(new Set(regionalHistories.map(region => region.id)), expected);
   assert.equal(regionalHistories.length, expected.size);
+  assert.equal(milestoneIds.size, 144);
 });

@@ -1,4 +1,4 @@
-import { makeSourceList } from "./evidence-ui.js?v=evidence-1";
+import { makeSourceList } from "./evidence-ui.js?v=reading-1";
 
 export function renderQuestion(id, question, sources, headingTag = "h3") {
   if (!question) return null;
@@ -7,7 +7,7 @@ export function renderQuestion(id, question, sources, headingTag = "h3") {
   form.className = "evidence-question";
   const heading = document.createElement(headingTag);
   heading.id = "question-" + id;
-  heading.textContent = "試判斷";
+  heading.textContent = "讀完試一試";
   form.setAttribute("aria-labelledby", heading.id);
   const choices = document.createElement("fieldset");
   const prompt = document.createElement("legend");
@@ -44,7 +44,10 @@ export function renderQuestion(id, question, sources, headingTag = "h3") {
       return;
     }
     const correct = Number(chosen.value) === question.answerIndex;
-    feedback.textContent = (correct ? "答啱。" : "再諗諗。") + question.explanation;
+    const result = document.createElement("strong");
+    result.textContent = correct ? "答啱了！" : "再諗諗，可以再試。";
+    feedback.dataset.correct = String(correct);
+    feedback.replaceChildren(result, question.explanation);
     references.replaceChildren(makeSourceList(question.sourceIds, sources));
   });
   return form;

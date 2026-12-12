@@ -1,8 +1,8 @@
 import { land } from "./assets/world-land.js";
 import { drawGlobe, projectGlobe } from "./globe-renderer.js";
-import { makeEvidenceDisclosure } from "./evidence-ui.js?v=evidence-1";
-import { earlyMaps } from "./map-data-early.js?v=evidence-1";
-import { lateMaps } from "./map-data-late.js?v=evidence-1";
+import { makeEvidenceDisclosure } from "./evidence-ui.js?v=reading-1";
+import { earlyMaps } from "./map-data-early.js?v=reading-1";
+import { lateMaps } from "./map-data-late.js?v=reading-1";
 import { buildRoutePlayback, firstCrossedStop, getAdjacentStops, playbackElapsed, playbackStart } from "./route-playback.js?v=evidence-1";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
@@ -532,9 +532,12 @@ export function makeEventMap(id, disclosure) {
     context.globalAlpha = 1;
 
     const visiblePins = [];
+    const pinRadius = parseFloat(getComputedStyle(pins[0].marker).width) / 2;
+    const spacing = pinRadius + 1;
     for (const { place, marker, label } of pins) {
       const position = project(place.lon, place.lat);
-      marker.hidden = !position.visible || position.x < 14 || position.x > width - 14 || position.y < 14 || position.y > height - 14;
+      marker.hidden = !position.visible || position.x < pinRadius || position.x > width - pinRadius
+        || position.y < pinRadius || position.y > height - pinRadius;
       label.hidden = true;
       if (!marker.hidden) {
         marker.style.left = `${position.x}px`;
@@ -555,17 +558,18 @@ export function makeEventMap(id, disclosure) {
     const shownPins = [];
     for (const pin of orderedPins) {
       const overlapsPin = shownPins.some(other =>
-        Math.hypot(pin.position.x - other.position.x, pin.position.y - other.position.y) < 30);
+        Math.hypot(pin.position.x - other.position.x, pin.position.y - other.position.y) < spacing * 2);
       pin.marker.hidden = overlapsPin;
       if (!overlapsPin) shownPins.push(pin);
     }
     const occupied = shownPins.map(({ position }) => ({
-      left: position.x - 15, right: position.x + 15,
-      top: position.y - 15, bottom: position.y + 15,
+      left: position.x - spacing, right: position.x + spacing,
+      top: position.y - spacing, bottom: position.y + spacing,
     }));
     if (travellerFrame && !traveller.hidden) {
       const position = project(travellerFrame.lon, travellerFrame.lat);
-      occupied.push({ left: position.x - 18, right: position.x + 18, top: position.y - 18, bottom: position.y + 18 });
+      const size = traveller.offsetWidth / 2;
+      occupied.push({ left: position.x - size, right: position.x + size, top: position.y - size, bottom: position.y + size });
     }
 
     for (const pin of shownPins) {
@@ -574,20 +578,20 @@ export function makeEventMap(id, disclosure) {
       label.classList.toggle("is-active", pin === activePin);
       const labelWidth = label.offsetWidth;
       const labelHeight = label.offsetHeight;
-      const left = position.x - labelWidth - 19;
-      const right = position.x + 19;
-      const centered = position.x - labelWidth / 2;
-      const middle = position.y - labelHeight / 2;
+      const offset = Math.max(spacing, travellerFrame ? traveller.offsetWidth / 2 : 0) + 5;
+      const left = position.x - labelWidth - offset;
+      const right = position.x + offset;
+      const centered = range(position.x - labelWidth / 2, 4, width - labelWidth - 4);
+      const middle = range(position.y - labelHeight / 2, 4, height - labelHeight - 4);
       const horizontal = position.x > width / 2
         ? [[left, middle], [right, middle]]
         : [[right, middle], [left, middle]];
-      const candidates = [...horizontal, [centered, position.y - labelHeight - 19], [centered, position.y + 19]]
+      const candidates = [...horizontal, [centered, position.y - labelHeight - offset], [centered, position.y + offset]]
         .map(([x, y]) => ({ left: x, right: x + labelWidth, top: y, bottom: y + labelHeight }))
         .filter(box => box.left >= 4 && box.right <= width - 4 && box.top >= 4 && box.bottom <= height - 4);
       const placement = candidates.find(box => occupied.every(other =>
         box.right + 4 <= other.left || other.right + 4 <= box.left
-        || box.bottom + 4 <= other.top || other.bottom + 4 <= box.top))
-        ?? (pin === activePin ? candidates[0] : null);
+        || box.bottom + 4 <= other.top || other.bottom + 4 <= box.top));
       label.hidden = !placement;
       if (placement) {
         label.style.left = `${placement.left}px`;
@@ -647,7 +651,11 @@ export function makeEventMap(id, disclosure) {
   });
 
   if (context) {
-    new ResizeObserver(scheduleDraw).observe(stage);
+    const observer = new ResizeObserver(scheduleDraw);
+    observer.observe(stage);
+    // A text-size change can alter label bounds without resizing the canvas.
+    observer.observe(panel.querySelector(".map-heading h3"));
+    document.fonts?.ready.then(scheduleDraw);
   } else {
     stage.hidden = true;
     panel.querySelector(".map-actions").hidden = true;

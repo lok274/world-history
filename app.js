@@ -1,10 +1,11 @@
-import { events } from "./events.js?v=evidence-1";
-import { makeEventMap } from "./event-map.js?v=evidence-1";
-import { makeEvidenceDisclosure } from "./evidence-ui.js?v=evidence-1";
-import { renderQuestion } from "./question-ui.js?v=people-1";
-import { figuresByEvent } from "./figures.js?v=regions-seven-1";
-import "./regional-history.js?v=region-diagrams-1";
-import "./people-ui.js?v=region-diagrams-1";
+import { appendParagraphs, readingLinks } from "./reading.js?v=reading-1";
+import { events } from "./events.js?v=reading-1";
+import { makeEventMap } from "./event-map.js?v=reading-1";
+import { makeEvidenceDisclosure } from "./evidence-ui.js?v=reading-1";
+import { renderQuestion } from "./question-ui.js?v=reading-1";
+import { figuresByEvent } from "./figures.js?v=reading-1";
+import "./regional-history.js?v=reading-1";
+import "./people-ui.js?v=reading-1";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");
@@ -31,7 +32,7 @@ function appendLink(list, label, url) {
 function renderEvent(event) {
   const row = template.content.firstElementChild.cloneNode(true);
   row.id = event.id;
-  for (const field of ["date", "theme", "title", "summary", "what", "why"]) {
+  for (const field of ["date", "theme", "title", "summary"]) {
     row.querySelector(`.event-${field}`).textContent = event[field];
   }
   row.querySelector(".event-theme").dataset.theme = event.theme;
@@ -44,17 +45,23 @@ function renderEvent(event) {
   }
   const details = row.querySelector("details");
   const mapSlot = row.querySelector(".event-map-slot");
+  row.querySelector(".event-question").textContent = event.leadQuestion;
+  row.querySelector(".map-jump").addEventListener("click", () => {
+    mapSlot.focus({ preventScroll: true });
+    mapSlot.scrollIntoView({ block: "start" });
+  });
   const overview = makeEvidenceDisclosure(
     [...(event.evidence?.date ?? []), ...(event.evidence?.summary ?? [])], event.sources, "查看事件概要依據",
   );
   if (overview) {
     overview.classList.add("evidence-overview");
-    mapSlot.before(overview);
+    row.querySelector(".event-intro").after(overview);
   }
-  for (const field of ["what", "why"]) {
-    const label = field === "what" ? "查看「發生了甚麼」依據" : "查看「為何重要」依據";
-    const evidence = makeEvidenceDisclosure(event.evidence?.[field], event.sources, label);
-    if (evidence) row.querySelector(`.event-${field}`).after(evidence);
+  for (const field of ["background", "what", "why"]) {
+    const section = row.querySelector(`.event-${field}`);
+    appendParagraphs(section, event[field]);
+    const evidence = makeEvidenceDisclosure(event.evidence?.[field], event.sources, "查看這段依據");
+    if (evidence) section.append(evidence);
   }
   const question = renderQuestion(event.id, event.question, event.sources);
   if (question) row.querySelector(".event-links").before(question);
@@ -76,6 +83,7 @@ function renderEvent(event) {
     if (map) mapSlot.append(map);
   });
   const status = row.querySelector(".copy-status");
+  status.after(readingLinks("#timeline"));
   details.querySelector("summary").addEventListener("click", () => {
     const hash = `#${event.id}`;
     if (!details.open) {
@@ -103,7 +111,8 @@ function normalize(text) {
 
 const searchable = new Map(events.map(event => [
   event.id,
-  normalize([event.title, event.summary, event.what, event.why, event.theme, event.date, ...event.regions].join(" ")),
+  normalize([event.title, event.summary, event.leadQuestion, event.background, event.what, event.why,
+    event.theme, event.date, ...event.regions].join(" ")),
 ]));
 
 function updateResults() {

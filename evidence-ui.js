@@ -20,7 +20,12 @@ export function makeSourceList(sourceIds, sources) {
       link.rel = "noopener noreferrer";
       link.textContent = `${source.label}（另開分頁）`;
       item.append(`${sourceKinds[source.kind] ?? "資料來源"} · `, link);
-      if (source.locator) item.append(` · ${source.locator}`);
+      if (source.locator) {
+        const locator = document.createElement("span");
+        locator.className = "source-locator";
+        locator.textContent = source.locator;
+        item.append(locator);
+      }
     }
     list.append(item);
   }
@@ -34,7 +39,7 @@ export function makeEvidenceDisclosure(claims, sources, label = "查看依據") 
   const disclosure = document.createElement("details");
   disclosure.className = "evidence-disclosure";
   const heading = document.createElement("summary");
-  heading.textContent = `${label}（${claims.length} 項）${claims.some(claim => claim.caveat) ? " · 含不確定說明" : ""}`;
+  heading.textContent = `${label}（${claims.length} 項）${claims.some(claim => claim.caveat) ? " · 有待考證" : ""}`;
   const list = document.createElement("ul");
   list.className = "evidence-claims";
 
@@ -50,7 +55,9 @@ export function makeEvidenceDisclosure(claims, sources, label = "查看依據") 
     if (claim.caveat) {
       const caveat = document.createElement("p");
       caveat.className = "evidence-caveat";
-      caveat.textContent = `仍有不確定之處：${claim.caveat}`;
+      const label = document.createElement("strong");
+      label.textContent = "仍難確定的地方";
+      caveat.append(label, claim.caveat);
       detail.append(caveat);
     }
     detail.append(makeSourceList(claim.sourceIds, sources));

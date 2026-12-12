@@ -3,14 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="text-scale" content="scale">
     <meta name="theme-color" content="#152722">
     <meta name="description" content="沿時間線探索全球交流史，閱讀十個地區由早期文明至近代的歷史，並認識八個地區的歷史人物與史料。">
     <title>世界歷史｜全球交流、地區歷史與人物故事</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Serif+HK:wght@600;700;900&display=swap">
-    <link rel="stylesheet" href="./styles.css?v=region-diagrams-1">
-    <script type="module" src="./app.js?v=region-diagrams-1"></script>
+    <link rel="stylesheet" href="./styles.css?v=reading-1">
+    <script type="module" src="./app.js?v=reading-1"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#timeline">跳至時間線</a>
@@ -38,7 +39,7 @@
           <div class="hero-copy">
             <p class="hero-years">1400 <span></span> 1900</p>
             <h1 id="hero-title">全球交流史</h1>
-            <p class="hero-description">白銀、香料、人與船。沿時間線看不同地區如何相遇，以及交流如何改變當地人的生活。</p>
+            <p class="hero-description">一枚銀幣、一袋香料，如何改變遠方的生活？沿着時間線，看看商人、船員和當地人如何相遇。</p>
             <a class="primary-link" href="#timeline">開始探索</a>
           </div>
         </div>
@@ -48,7 +49,7 @@
         <div class="section-intro">
           <div>
             <h2 id="timeline-title">沿年代探索</h2>
-            <p>按年代或地區篩選，再點開事件。有路線的地圖可按「播放」，查看沿途地點和簡介。</p>
+            <p>按年代或地區篩選，再點開事件。想跟着船隊走？在有航線的地圖上按「播放」。</p>
           </div>
         </div>
         <search hidden id="filters">
@@ -56,7 +57,7 @@
             <div class="field keyword-field">
               <label for="keyword">關鍵字</label>
               <div class="search-input">
-                <input id="keyword" type="search" placeholder="例如：白銀、香料、馬尼拉" autocomplete="off">
+                <input id="keyword" type="search" placeholder="白銀、香料、馬尼拉" autocomplete="off">
               </div>
             </div>
             <div class="field">
@@ -109,7 +110,8 @@
           <div class="section-intro">
             <div>
               <h2 id="regional-history-title">深入地區歷史</h2>
-              <p>交流史時間線保留在上方。揀選地區後會開啟獨立篇章；每頁有可點選的歷史脈絡圖，再展開段落查看說明和來源。地區名稱只作索引，古代社會的疆域和身分未必符合今日分界。</p>
+              <p>選一個地區，再點脈絡圖上的主題或史事，閱讀詳情和史料。</p>
+              <p>地區名稱方便查找。古代社會的疆域和身分會隨時間改變。</p>
             </div>
           </div>
           <div id="regional-history-content"></div>
@@ -121,7 +123,7 @@
         <div class="section-intro">
           <div>
             <h2 id="people-title">歷史人物故事</h2>
-            <p>從八個地區認識 19 位人物。每篇按處境、行動與影響展開，附史料依據和一道判讀題；來源不足之處會直接說明。</p>
+            <p>認識八個地區的 19 位人物，看看他們面對甚麼難題、做了甚麼，以及留下哪些影響。讀完可以試答一道史料題。</p>
           </div>
         </div>
         <div id="people-content"></div>
@@ -132,7 +134,8 @@
       <div class="wrap footer-inner">
         <div>
           <h2>關於選編</h2>
-          <p>全球交流史時間線選錄 1400 至 1900 年間的事件與長期變化；十個地區歷史篇章從早期社群延伸至近代。人物故事依可查證的史料編寫，分開記錄行動和後世詮釋；部分年代與說法仍有爭議，會在內文標明。</p>
+          <p>時間線選錄 1400 至 1900 年間的全球交流事件。十篇地區歷史則從早期社群談到近代。</p>
+          <p>人物故事會區分史料記載的行動和後人的解讀。遇到有爭議的年代或說法，內文會說明有哪些地方仍難以確定。</p>
         </div>
         <a href="#top">返回頁首</a>
       </div>
@@ -154,17 +157,22 @@
             <span class="event-toggle" aria-hidden="true"></span>
           </summary>
           <div class="event-content">
-            <div class="event-map-slot"></div>
+            <div class="event-intro">
+              <p class="event-question"></p>
+              <button type="button" class="secondary-button map-jump">查看地圖</button>
+            </div>
             <div class="explanation">
-              <section>
-                <h3>發生了甚麼</h3>
-                <p class="event-what"></p>
+              <section class="event-background">
+                <h3>歷史背景</h3>
               </section>
-              <section>
+              <section class="event-what">
+                <h3>發生了甚麼</h3>
+              </section>
+              <section class="event-why">
                 <h3>為何重要</h3>
-                <p class="event-why"></p>
               </section>
             </div>
+            <div class="event-map-slot" tabindex="-1"></div>
             <div class="event-links">
               <section>
                 <h3>相關事件</h3>
@@ -184,7 +192,7 @@
     <template id="map-template">
       <section class="event-map" aria-label="事件地圖">
         <div class="map-heading">
-          <h3>3D 事件地球</h3>
+          <h3>3D 事件地圖</h3>
           <div class="map-actions" role="group" aria-label="地球視野">
             <button type="button" class="map-zoom-out" aria-label="縮小地球">−</button>
             <button type="button" class="map-zoom-in" aria-label="放大地球">+</button>

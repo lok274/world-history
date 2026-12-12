@@ -1,8 +1,9 @@
-import { events } from "./events.js?v=evidence-1";
-import { regionalHistories } from "./regional-history-data.js?v=region-diagrams-1";
-import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=evidence-1";
-import { renderQuestion } from "./question-ui.js?v=people-1";
-import { figures } from "./figures.js?v=regions-seven-1";
+import { appendParagraphs, readingLinks } from "./reading.js?v=reading-1";
+import { events } from "./events.js?v=reading-1";
+import { regionalHistories } from "./regional-history-data.js?v=reading-1";
+import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=reading-1";
+import { renderQuestion } from "./question-ui.js?v=reading-1";
+import { figures } from "./figures.js?v=reading-1";
 
 const regions = [
   ["east-asia", "東亞"],
@@ -60,9 +61,8 @@ function renderFigure(figure) {
     part.className = "person-story-part";
     const title = document.createElement("h4");
     title.textContent = section.heading;
-    const paragraph = document.createElement("p");
-    paragraph.textContent = section.text;
-    part.append(title, paragraph);
+    part.append(title);
+    appendParagraphs(part, section.text);
     const evidence = makeEvidenceDisclosure(section.evidence, figure.sources, "查看這段依據");
     if (evidence) part.append(evidence);
     body.append(part);
@@ -91,7 +91,7 @@ function renderFigure(figure) {
   const sourcesTitle = document.createElement("h4");
   sourcesTitle.textContent = "資料來源";
   sources.append(sourcesTitle, makeSourceList(figure.sources.map(source => source.id), figure.sources));
-  body.append(sources);
+  body.append(sources, readingLinks("#people"));
   details.append(summary, body);
   return details;
 }
