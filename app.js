@@ -1,4 +1,5 @@
 import { events } from "./events.js";
+import { makeEventMap } from "./event-map.js";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");
@@ -37,6 +38,12 @@ function renderEvent(event) {
     appendLink(row.querySelector(".source-list"), source.label, source.url);
   }
   const details = row.querySelector("details");
+  const mapSlot = row.querySelector(".event-map-slot");
+  details.addEventListener("toggle", () => {
+    if (!details.open || mapSlot.hasChildNodes()) return;
+    const map = makeEventMap(event.id);
+    if (map) mapSlot.append(map);
+  });
   const status = row.querySelector(".copy-status");
   details.querySelector("summary").addEventListener("click", () => {
     const hash = `#${event.id}`;
@@ -93,7 +100,7 @@ function openEventFromHash() {
   }
   row.querySelector("details").open = true;
   row.querySelector("summary").focus({ preventScroll: true });
-  row.scrollIntoView({ block: "start" });
+  row.scrollIntoView({ block: "start", behavior: "instant" });
 }
 
 for (const event of [...events].sort((left, right) => left.start - right.start)) {

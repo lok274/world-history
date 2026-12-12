@@ -301,6 +301,95 @@ button { cursor: pointer; }
 .empty-state { padding: 1.75rem; border: 1px dashed #9daf9e; border-radius: .4rem; text-align: center; }
 .empty-state p { margin-block: .25rem 1rem; color: var(--muted); }
 
+.event-map {
+  margin-bottom: 1rem;
+  padding: clamp(.65rem, 2.5vw, 1rem);
+  border: 1px solid #cbd2c3;
+  border-radius: .4rem;
+  background: #f1f3ea;
+}
+.map-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; margin-bottom: .65rem; }
+.map-heading h3 { margin: 0; font: 800 1.15rem / 1.4 var(--serif); }
+.map-actions, .map-places, .map-routes { display: flex; flex-wrap: wrap; gap: .35rem; }
+.map-actions button, .map-option {
+  min-height: 2.75rem;
+  padding: .3rem .65rem;
+  border: 1px solid #a7b8aa;
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.map-actions button { min-width: 2.75rem; }
+.map-actions .map-zoom-out, .map-actions .map-zoom-in { font-size: 1.25rem; line-height: 1; }
+.map-actions button:disabled { opacity: .5; cursor: default; }
+.map-actions button:enabled:hover, .map-option:hover { background: #e3eadf; border-color: #667e6e; }
+.map-stage {
+  position: relative;
+  isolation: isolate;
+  height: clamp(15rem, 40vw, 25rem);
+  overflow: hidden;
+  border: 1px solid #a7bdaf;
+  border-radius: .35rem;
+  background: #dce9e4;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.map-stage.is-panning { cursor: grabbing; }
+.map-stage canvas, .map-markers { position: absolute; inset: 0; pointer-events: none; }
+.map-stage canvas { width: 100%; height: 100%; }
+.map-pin {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fffdf8;
+  border-radius: 50%;
+  background: #254a3e;
+  color: #fffdf8;
+  box-shadow: 0 1px 4px #213e3266;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: auto;
+}
+.map-pin:hover, .map-pin[aria-pressed="true"], .map-pin:focus-visible { z-index: 2; background: #98432c; }
+.map-places .map-option[aria-pressed="true"], .map-routes .map-option[aria-pressed="true"] {
+  border-color: #3a6655;
+  background: #dce9df;
+  color: #132d22;
+}
+.map-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem 1rem; margin-top: .8rem; }
+.map-options:has(.map-route-options:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.map-options h4 { margin: 0 0 .3rem; font-size: .875rem; }
+.map-route { display: inline-flex; align-items: center; gap: .45rem; text-align: start; }
+.map-route::before { flex: 0 0 1.2rem; border-top: 2px dashed var(--route-color); content: ""; }
+.event-content .map-description {
+  min-height: 3.2rem;
+  margin-top: .75rem;
+  padding: .65rem .8rem;
+  border-inline-start: 3px solid #719282;
+  background: #e5ebe1;
+  color: var(--ink);
+}
+.map-footer { margin-top: .6rem; font-size: .875rem; }
+.map-sources summary {
+  display: list-item;
+  min-height: 0;
+  padding: .4rem 0;
+  list-style: revert;
+  color: var(--ink);
+  font-weight: 600;
+}
+.map-sources summary::-webkit-details-marker { display: revert; }
+.map-sources summary:hover { background: transparent; text-decoration: underline; }
+
 footer { border-top: 1px solid var(--line); background: #eeede4; }
 .footer-inner { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding-block: 2rem 2.5rem; }
 .footer-inner h2 { margin-bottom: .4rem; font: 900 1.35rem / 1.35 var(--serif); }
@@ -331,6 +420,8 @@ footer { border-top: 1px solid var(--line); background: #eeede4; }
   .event-date { padding: .15rem 0 .45rem; font-size: 1rem; }
   .event-card summary { padding: .85rem; gap: .65rem; }
   .event-content { padding-inline: .85rem; }
+  .event-map { margin-inline: -.35rem; padding-inline: .55rem; }
+  .map-options:has(.map-route-options:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
   .explanation, .event-links { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .footer-inner { flex-direction: column; }
 }
