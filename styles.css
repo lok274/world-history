@@ -350,7 +350,18 @@ button { cursor: pointer; }
   background: #e6ede3;
 }
 .map-playback h4 { margin: 0 0 .35rem; font-size: .875rem; }
-.map-playback-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .65rem .8rem; }
+.map-playback-controls { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: .65rem .8rem; }
+.map-speed { display: grid; gap: .2rem; font-size: .875rem; font-weight: 700; }
+.map-speed select {
+  min-height: 2.75rem;
+  padding: .3rem .6rem;
+  border: 1px solid #a7b8aa;
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+}
 .map-progress { position: relative; min-width: 0; font-size: .875rem; font-weight: 700; }
 .map-progress-label { display: grid; }
 .map-progress-value { position: absolute; inset: 0 0 auto auto; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -497,6 +508,9 @@ footer { border-top: 1px solid var(--line); background: #eeede4; }
   .event-card summary { padding: .85rem; gap: .65rem; }
   .event-content { padding-inline: .85rem; }
   .event-map { margin-inline: -.35rem; padding-inline: .55rem; }
+  .map-playback-controls { grid-template-columns: auto minmax(0, 1fr); }
+  .map-speed { justify-self: start; }
+  .map-progress { grid-column: 1 / -1; }
   .map-voyage-readout { min-height: 4.5rem; }
   .map-options:has(.map-route-options:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
   .explanation, .event-links { grid-template-columns: minmax(0, 1fr); gap: .85rem; }

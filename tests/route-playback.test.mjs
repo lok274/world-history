@@ -2,11 +2,48 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { earlyMaps } from "../map-data-early.js";
 import { lateMaps } from "../map-data-late.js";
-import { buildPlayback, buildRoutePlayback } from "../route-playback.js";
+import { buildPlayback, buildRoutePlayback, playbackElapsed, playbackStart } from "../route-playback.js";
 
 function stop(index, name, action) {
   return { index, place: { name }, action };
 }
+
+test("each playback speed reaches the same destination at its own finish time", () => {
+  const arrival = stop(1, "Arrival", "arrival");
+  const playback = buildPlayback([[0, 0], [10, 0]], [stop(0, "Departure", "departure"), arrival]);
+  const timestamp = 5000;
+
+  for (const rate of [0.5, 1, 2]) {
+    const startedAt = playbackStart(timestamp, 0, rate);
+    const finish = timestamp + playback.duration / rate;
+    assert.equal(playbackElapsed(timestamp - 1, startedAt, rate), 0);
+    assert.equal(playback.frameAt(playbackElapsed(finish - 1, startedAt, rate)).finished, false);
+    assert.equal(playback.frameAt(playbackElapsed(finish, startedAt, rate)).stop, arrival);
+  }
+});
+
+test("changing speed in either direction preserves elapsed time at the change", () => {
+  const change = 4500;
+  for (const [before, after] of [[0.5, 2], [2, 0.5]]) {
+    const startedAt = playbackStart(4000, 1200, before);
+    const elapsedAtChange = playbackElapsed(change, startedAt, before);
+    const adjustedStart = playbackStart(change, elapsedAtChange, after);
+    assert.equal(playbackElapsed(change, adjustedStart, after), elapsedAtChange);
+    assert.equal(playbackElapsed(change + 200, adjustedStart, after), elapsedAtChange + 200 * after);
+  }
+});
+
+test("resume continues from an exact stop at the selected speed", () => {
+  const passing = stop(1, "Passing", "passing");
+  const playback = buildPlayback([[0, 0], [5, 0], [10, 0]], [
+    stop(0, "Departure", "departure"), passing, stop(2, "Arrival", "arrival"),
+  ], { motionMs: 1000, stopMs: 250 });
+  const now = 24000;
+  const startedAt = playbackStart(now, playback.stops[1].time, 2);
+  assert.equal(playback.frameAt(playbackElapsed(now, startedAt, 2)).stop, passing);
+  assert.equal(playback.frameAt(playbackElapsed(now + 124, startedAt, 2)).stop, passing);
+  assert.equal(playback.frameAt(playbackElapsed(now + 125, startedAt, 2)).stop, null);
+});
 
 test("keeps the ship on the unwrapped route over the date line", () => {
   const playback = buildPlayback([[170, 10], [190, 10]], [

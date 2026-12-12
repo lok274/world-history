@@ -1,12 +1,13 @@
 import { land } from "./assets/world-land.js";
 import { earlyMaps } from "./map-data-early.js?v=all-routes";
 import { lateMaps } from "./map-data-late.js?v=all-routes";
-import { buildRoutePlayback } from "./route-playback.js?v=route-seek";
+import { buildRoutePlayback, playbackElapsed, playbackStart } from "./route-playback.js?v=route-speed";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
 const routeColors = { sea: "#17736c", land: "#a04b31", mixed: "#68538d" };
 const stopActions = { passing: "途經", supplies: "補給", arrival: "抵達" };
 const range = (value, min, max) => Math.max(min, Math.min(max, value));
+let preferredPlaybackRate = 1;
 
 function longitudeNear(lon, reference) {
   return lon + 360 * Math.round((reference - lon) / 360);
@@ -68,6 +69,7 @@ export function makeEventMap(id, disclosure) {
   const routeGroup = panel.querySelector(".map-route-options");
   const playbackPanel = panel.querySelector(".map-playback");
   const playButton = panel.querySelector(".map-play");
+  const rateSelect = panel.querySelector(".map-playback-rate");
   const progress = panel.querySelector(".map-progress-input");
   const progressValue = panel.querySelector(".map-progress-value");
   const stopList = panel.querySelector(".map-stop-list");
@@ -106,6 +108,7 @@ export function makeEventMap(id, disclosure) {
   let lastCue = null;
   let elapsed = 0;
   let startedAt = null;
+  let playbackRate = preferredPlaybackRate;
   let playbackRequest = 0;
   let stopButtons = [];
   let currentStop = null;
@@ -318,8 +321,18 @@ export function makeEventMap(id, disclosure) {
     playButton.textContent = frame.finished ? "重播" : elapsed === 0 ? "播放" : "繼續播放";
   }
 
+  function setPlaybackRate(rate) {
+    if (startedAt !== null && rate !== playbackRate) {
+      const now = performance.now();
+      const position = playbackElapsed(now, startedAt, playbackRate);
+      startedAt = playbackStart(now, position, rate);
+    }
+    playbackRate = rate;
+    rateSelect.value = String(rate);
+  }
+
   function tickPlayback(timestamp) {
-    elapsed = Math.max(0, timestamp - startedAt);
+    elapsed = playbackElapsed(timestamp, startedAt, playbackRate);
     showPlaybackFrame(playbackRoute.playback.frameAt(elapsed));
     if (playbackFrame.finished) {
       stopPlaybackClock();
@@ -333,6 +346,11 @@ export function makeEventMap(id, disclosure) {
     playbackPanel.prepend(routeGroup);
     playbackPanel.hidden = false;
     resetPlayback();
+    setPlaybackRate(preferredPlaybackRate);
+    rateSelect.addEventListener("change", () => {
+      preferredPlaybackRate = Number(rateSelect.value);
+      setPlaybackRate(preferredPlaybackRate);
+    });
     progress.addEventListener("pointerdown", pausePlayback);
     progress.addEventListener("input", () => seekPlayback(playbackRoute.playback.duration * progress.valueAsNumber / 100));
     playButton.addEventListener("click", () => {
@@ -346,13 +364,14 @@ export function makeEventMap(id, disclosure) {
         scheduleDraw();
       }
       showPlaybackFrame(playbackRoute.playback.frameAt(elapsed));
-      startedAt = performance.now() - elapsed;
+      startedAt = playbackStart(performance.now(), elapsed, playbackRate);
       document.addEventListener("visibilitychange", pauseIfHidden);
       playButton.textContent = "暫停";
       playbackRequest = requestAnimationFrame(tickPlayback);
     });
     disclosure.addEventListener("toggle", () => {
       if (!disclosure.open) pausePlayback();
+      else setPlaybackRate(preferredPlaybackRate);
     });
     disclosure.querySelector("summary").addEventListener("click", () => {
       if (disclosure.open) pausePlayback();

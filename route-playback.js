@@ -1,5 +1,13 @@
 const radiansPerDegree = Math.PI / 180;
 
+export function playbackElapsed(timestamp, startedAt, rate) {
+  return Math.max(0, (timestamp - startedAt) * rate);
+}
+
+export function playbackStart(timestamp, elapsed, rate) {
+  return timestamp - elapsed / rate;
+}
+
 export function buildRoutePlayback(route, places, line) {
   if (!route.playbackStops?.length) return null;
   const stops = route.playbackStops.map(({ placeId, action, description }) => ({
