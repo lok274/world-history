@@ -1,7 +1,7 @@
 import { land } from "./assets/world-land.js";
-import { earlyMaps } from "./map-data-early.js";
-import { lateMaps } from "./map-data-late.js";
-import { buildRoutePlayback } from "./route-playback.js";
+import { earlyMaps } from "./map-data-early.js?v=all-routes";
+import { lateMaps } from "./map-data-late.js?v=all-routes";
+import { buildRoutePlayback } from "./route-playback.js?v=all-routes";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
 const routeColors = { sea: "#17736c", land: "#a04b31", mixed: "#68538d" };
