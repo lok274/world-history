@@ -1,5 +1,5 @@
 import { events } from "./events.js";
-import { makeEventMap } from "./event-map.js?v=route-stop-nav";
+import { makeEventMap } from "./event-map.js?v=globe-3d";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");

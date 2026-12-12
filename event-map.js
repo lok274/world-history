@@ -1,10 +1,11 @@
 import { land } from "./assets/world-land.js";
+import { drawGlobe, projectGlobe } from "./globe-renderer.js";
 import { earlyMaps } from "./map-data-early.js?v=all-routes";
 import { lateMaps } from "./map-data-late.js?v=all-routes";
 import { buildRoutePlayback, firstCrossedStop, getAdjacentStops, playbackElapsed, playbackStart } from "./route-playback.js?v=route-stop-nav";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
-const routeColors = { sea: "#17736c", land: "#a04b31", mixed: "#68538d" };
+const routeColors = { sea: "#ffcf7a", land: "#a04b31", mixed: "#c4a1e7" };
 const stopActions = { passing: "途經", supplies: "補給", arrival: "抵達" };
 const range = (value, min, max) => Math.max(min, Math.min(max, value));
 let preferredPlaybackRate = 1;
@@ -46,8 +47,6 @@ function routeLine(points) {
   });
 }
 
-const landShapes = land.map(rings => ({ rings, bounds: boundsOf(rings[0]) }));
-
 function button(label, className) {
   const element = document.createElement("button");
   element.type = "button";
@@ -82,6 +81,7 @@ export function makeEventMap(id, disclosure) {
   const traveller = panel.querySelector(".map-route-marker");
   const zoomIn = panel.querySelector(".map-zoom-in");
   const zoomOut = panel.querySelector(".map-zoom-out");
+  const fullView = panel.querySelector(".map-full-view");
   const resetView = panel.querySelector(".map-reset");
   const description = panel.querySelector(".map-description");
   const sources = panel.querySelector(".map-sources ul");
@@ -94,16 +94,17 @@ export function makeEventMap(id, disclosure) {
     });
     const line = routeLine(points);
     const playback = buildRoutePlayback(route, places, line);
-    return { ...route, points, line, bounds: boundsOf(line), playback };
+    return { ...route, points, line, playback };
   });
   const coordinates = [...data.places.map(({ lon, lat }) => [lon, lat]), ...routes.flatMap(route => route.points)];
   const extent = eventBounds(coordinates);
   const home = { lon: (extent.west + extent.east) / 2, lat: (extent.south + extent.north) / 2 };
   const view = { ...home, zoom: 1 };
-  const longitudeScale = Math.max(0.45, Math.cos(home.lat * Math.PI / 180));
+  const angularSpan = Math.max(extent.east - extent.west, extent.north - extent.south, 1);
+  const minimumZoom = Math.sin(Math.min(85, angularSpan / 2) * Math.PI / 180);
   let width = 0;
   let height = 0;
-  let scale = 1;
+  let radius = 1;
   let requestedFrame = 0;
   let selected = null;
   let pointer = null;
@@ -153,8 +154,8 @@ export function makeEventMap(id, disclosure) {
   });
   routeGroup.hidden = !routes.length;
   panel.querySelector(".map-note").textContent = routes.length
-    ? "地點以現今座標定位，虛線為依史料編繪的路線示意。" + (playbackRoute ? "播放時間經過壓縮。" : "")
-    : "此事件以相關地點呈現。地點以現今座標定位。";
+    ? "拖曳地球轉動。地點以現今座標定位，虛線為依史料編繪的路線示意。" + (playbackRoute ? "播放時間經過壓縮。" : "")
+    : "拖曳地球轉動。此事件以相關地點呈現，地點以現今座標定位。";
 
   for (const source of [...data.sources, {
     label: "陸地底圖 · Natural Earth（公有領域）",
@@ -169,7 +170,7 @@ export function makeEventMap(id, disclosure) {
   }
 
   function project(lon, lat) {
-    return [width / 2 + (lon - view.lon) * longitudeScale * scale, height / 2 - (lat - view.lat) * scale];
+    return projectGlobe(lon, lat, view, width, height, radius);
   }
 
   function scheduleDraw() {
@@ -178,10 +179,10 @@ export function makeEventMap(id, disclosure) {
 
   function revealPosition(lon, lat) {
     if (!width || !height) return;
-    const [x, y] = project(longitudeNear(lon, view.lon), lat);
-    if (x < 18 || x > width - 18 || y < 18 || y > height - 18) {
-      view.lon = longitudeNear(lon, home.lon);
-      view.lat = lat;
+    const position = project(lon, lat);
+    if (!position.visible || position.x < width * 0.18 || position.x > width * 0.82 || position.y < height * 0.18 || position.y > height * 0.82) {
+      view.lon = longitudeNear(lon, view.lon);
+      view.lat = range(lat, -80, 80);
       scheduleDraw();
     }
   }
@@ -227,9 +228,9 @@ export function makeEventMap(id, disclosure) {
       traveller.hidden = true;
       return;
     }
-    const [x, y] = project(longitudeNear(travellerFrame.lon, view.lon), travellerFrame.lat);
-    traveller.hidden = x < 0 || x > width || y < 0 || y > height;
-    traveller.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+    const position = project(travellerFrame.lon, travellerFrame.lat);
+    traveller.hidden = !position.visible || position.x < 0 || position.x > width || position.y < 0 || position.y > height;
+    traveller.style.transform = `translate(${position.x}px, ${position.y}px) translate(-50%, -50%)`;
     if (traveller.dataset.kind === "sea") {
       traveller.toggleAttribute("data-west", Math.cos(travellerFrame.angle) < 0);
     }
@@ -275,7 +276,7 @@ export function makeEventMap(id, disclosure) {
 
   function showPlaybackFrame(frame, seeking = false) {
     playbackFrame = frame;
-    if (seeking) revealPosition(frame.lon, frame.lat);
+    if (seeking || !reducedMotion.matches || frame.stop) revealPosition(frame.lon, frame.lat);
     if (seeking || !reducedMotion.matches || frame.stop) {
       travellerFrame = frame;
       paintTraveller();
@@ -404,8 +405,6 @@ export function makeEventMap(id, disclosure) {
       }
       if (!playbackFrame || playbackFrame.finished) {
         elapsed = 0;
-        Object.assign(view, home, { zoom: 1 });
-        scheduleDraw();
       }
       const playback = playbackRoute.playback;
       const currentStopEntry = stepMode.checked && elapsed > 0
@@ -436,12 +435,42 @@ export function makeEventMap(id, disclosure) {
     });
   }
 
-  function trace(line, turn) {
-    for (let i = 0; i < line.length; i += 1) {
-      const [lon, lat] = line[i];
-      const [x, y] = project(lon + 360 * turn, lat);
-      if (i === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
+  function horizonPoint(from, to) {
+    let front = project(...from).visible ? from : to;
+    let back = front === from ? to : from;
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const midpoint = [(front[0] + back[0]) / 2, (front[1] + back[1]) / 2];
+      if (project(...midpoint).visible) front = midpoint;
+      else back = midpoint;
+    }
+    return project(...front);
+  }
+
+  function traceRoute(line) {
+    let previous = line[0];
+    let projectedPrevious = project(...previous);
+    if (projectedPrevious.visible) context.moveTo(projectedPrevious.x, projectedPrevious.y);
+    for (let index = 1; index < line.length; index += 1) {
+      const start = line[index - 1];
+      const end = line[index];
+      const steps = Math.max(1, Math.ceil(Math.max(Math.abs(end[0] - start[0]), Math.abs(end[1] - start[1])) / 3));
+      for (let step = 1; step <= steps; step += 1) {
+        const fraction = step / steps;
+        const current = [start[0] + (end[0] - start[0]) * fraction, start[1] + (end[1] - start[1]) * fraction];
+        const projected = project(...current);
+        if (projectedPrevious.visible && projected.visible) {
+          context.lineTo(projected.x, projected.y);
+        } else if (projectedPrevious.visible) {
+          const edge = horizonPoint(previous, current);
+          context.lineTo(edge.x, edge.y);
+        } else if (projected.visible) {
+          const edge = horizonPoint(previous, current);
+          context.moveTo(edge.x, edge.y);
+          context.lineTo(projected.x, projected.y);
+        }
+        previous = current;
+        projectedPrevious = projected;
+      }
     }
   }
 
@@ -462,54 +491,8 @@ export function makeEventMap(id, disclosure) {
     }
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     context.clearRect(0, 0, width, height);
-    const margin = Math.min(36, width * 0.12, height * 0.15);
-    scale = view.zoom * Math.min(
-      (width - 2 * margin) / (Math.max(extent.east - extent.west, 0.85) * longitudeScale),
-      (height - 2 * margin) / Math.max(extent.north - extent.south, 0.85),
-    );
-
-    const west = view.lon - width / (2 * scale * longitudeScale);
-    const east = view.lon + width / (2 * scale * longitudeScale);
-    const south = view.lat - height / (2 * scale);
-    const north = view.lat + height / (2 * scale);
-    const grid = Math.max(east - west, north - south);
-    const step = grid > 105 ? 30 : grid > 35 ? 10 : grid > 12 ? 5 : grid > 4 ? 2 : 0.5;
-
-    context.beginPath();
-    for (let lon = Math.ceil(west / step) * step; lon < east; lon += step) {
-      const [x] = project(lon, 0);
-      context.moveTo(x, 0);
-      context.lineTo(x, height);
-    }
-    for (let lat = Math.ceil(south / step) * step; lat < north; lat += step) {
-      const [, y] = project(0, lat);
-      context.moveTo(0, y);
-      context.lineTo(width, y);
-    }
-    context.lineWidth = 1;
-    context.strokeStyle = "#bdcec7";
-    context.stroke();
-
-    function drawCopies(bounds, paint) {
-      if (bounds.north < south || bounds.south > north) return;
-      const first = Math.ceil((west - bounds.east) / 360);
-      const last = Math.floor((east - bounds.west) / 360);
-      for (let turn = first; turn <= last; turn += 1) paint(turn);
-    }
-
-    context.fillStyle = "#f3ecda";
-    context.strokeStyle = "#a5b4a3";
-    for (const { rings, bounds } of landShapes) {
-      drawCopies(bounds, turn => {
-        context.beginPath();
-        for (const ring of rings) {
-          trace(ring, turn);
-          context.closePath();
-        }
-        context.fill("evenodd");
-        context.stroke();
-      });
-    }
+    radius = view.zoom * Math.min(width, height) * 0.44 / Math.sin(Math.min(85, angularSpan / 2) * Math.PI / 180);
+    drawGlobe(context, view, width, height, radius, land);
     context.lineCap = "round";
     const activeRoute = playbackRoute ?? (selected?.type === "route" ? selected.item : null);
     for (const route of routes) {
@@ -517,42 +500,44 @@ export function makeEventMap(id, disclosure) {
       context.lineWidth = activeRoute === route ? 3.5 : 2.5;
       context.strokeStyle = routeColors[route.kind];
       context.setLineDash(route.kind === "land" ? [2, 5] : [7, 5]);
-      drawCopies(route.bounds, turn => {
-        context.beginPath();
-        trace(route.line, turn);
-        context.stroke();
-      });
+      context.beginPath();
+      traceRoute(route.line);
+      context.stroke();
     }
     context.lineCap = "butt";
     context.setLineDash([]);
     context.globalAlpha = 1;
 
     for (const { place, marker } of pins) {
-      const [x, y] = project(longitudeNear(place.lon, view.lon), place.lat);
-      marker.hidden = x < 14 || x > width - 14 || y < 14 || y > height - 14;
+      const position = project(place.lon, place.lat);
+      marker.hidden = !position.visible || position.x < 14 || position.x > width - 14 || position.y < 14 || position.y > height - 14;
       if (!marker.hidden) {
-        marker.style.left = `${x}px`;
-        marker.style.top = `${y}px`;
+        marker.style.left = `${position.x}px`;
+        marker.style.top = `${position.y}px`;
       }
     }
     zoomIn.disabled = view.zoom >= 4;
-    zoomOut.disabled = view.zoom <= 0.65;
+    zoomOut.disabled = view.zoom <= minimumZoom;
     if (travellerFrame) paintTraveller();
   }
 
   function zoom(factor) {
-    view.zoom = range(view.zoom * factor, 0.65, 4);
+    view.zoom = range(view.zoom * factor, minimumZoom, 4);
     scheduleDraw();
   }
 
   function pan(x, y) {
-    view.lon = range(view.lon - x / (scale * longitudeScale), home.lon - 180, home.lon + 180);
-    view.lat = range(view.lat + y / scale, -85, 85);
+    view.lon -= x / (radius * Math.max(0.25, Math.cos(view.lat * Math.PI / 180))) * 180 / Math.PI;
+    view.lat = range(view.lat + y / radius * 180 / Math.PI, -80, 80);
     scheduleDraw();
   }
 
   zoomIn.addEventListener("click", () => zoom(1.4));
   zoomOut.addEventListener("click", () => zoom(1 / 1.4));
+  fullView.addEventListener("click", () => {
+    view.zoom = minimumZoom;
+    scheduleDraw();
+  });
   resetView.addEventListener("click", () => {
     Object.assign(view, home, { zoom: 1 });
     scheduleDraw();

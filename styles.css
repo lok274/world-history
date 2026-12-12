@@ -332,7 +332,7 @@ button { cursor: pointer; }
   overflow: hidden;
   border: 1px solid #a7bdaf;
   border-radius: .35rem;
-  background: #dce9e4;
+  background: radial-gradient(ellipse at 50% 42%, #244354 0, #112b3b 55%, #0b202e 100%);
   cursor: grab;
   touch-action: pan-y pinch-zoom;
   user-select: none;

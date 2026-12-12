@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Serif+HK:wght@600;700;900&display=swap">
-    <link rel="stylesheet" href="./styles.css?v=route-stop-nav">
-    <script type="module" src="./app.js?v=route-stop-nav"></script>
+    <link rel="stylesheet" href="./styles.css?v=globe-3d">
+    <script type="module" src="./app.js?v=globe-3d"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#timeline">跳至時間線</a>
@@ -158,10 +158,11 @@
     <template id="map-template">
       <section class="event-map" aria-label="事件地圖">
         <div class="map-heading">
-          <h3>事件地圖</h3>
-          <div class="map-actions" role="group" aria-label="地圖比例">
-            <button type="button" class="map-zoom-out" aria-label="縮小地圖">−</button>
-            <button type="button" class="map-zoom-in" aria-label="放大地圖">+</button>
+          <h3>3D 事件地球</h3>
+          <div class="map-actions" role="group" aria-label="地球視野">
+            <button type="button" class="map-zoom-out" aria-label="縮小地球">−</button>
+            <button type="button" class="map-zoom-in" aria-label="放大地球">+</button>
+            <button type="button" class="map-full-view">地球全貌</button>
             <button type="button" class="map-reset">重設視野</button>
           </div>
         </div>
@@ -200,7 +201,7 @@
           </div>
           <div class="map-voyage-readout" role="status" aria-atomic="true"></div>
         </div>
-        <div class="map-stage" tabindex="0" role="group" aria-label="地圖，可拖曳或用方向鍵移動">
+        <div class="map-stage" tabindex="0" role="group" aria-label="3D 地球，可拖曳或用方向鍵轉動">
           <canvas aria-hidden="true"></canvas>
           <div class="map-markers"></div>
           <div class="map-route-marker" aria-hidden="true" hidden><span></span></div>
