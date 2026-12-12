@@ -4,10 +4,10 @@ import { regionalHistories } from "../regional-history-data.js";
 
 const expected = new Set([
   "china", "americas", "east-asia", "southeast-asia", "south-asia",
-  "west-asia", "africa", "europe", "oceania",
+  "west-asia", "central-asia", "africa", "europe", "oceania",
 ]);
 
-test("regional histories cover nine distinct areas with traceable milestones", () => {
+test("regional histories cover ten distinct areas with traceable milestones", () => {
   const milestoneIds = new Set();
 
   for (const region of regionalHistories) {

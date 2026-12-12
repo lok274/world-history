@@ -1,4 +1,4 @@
-import { regionalHistories } from "./regional-history-data.js?v=regions-seven-1";
+import { regionalHistories } from "./regional-history-data.js?v=regions-ten-1";
 import { makeSourceList } from "./evidence-ui.js?v=regions-1";
 import { figuresByMilestone } from "./figures.js?v=regions-seven-1";
 
