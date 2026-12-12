@@ -1,7 +1,7 @@
 import { land } from "./assets/world-land.js";
 import { earlyMaps } from "./map-data-early.js?v=all-routes";
 import { lateMaps } from "./map-data-late.js?v=all-routes";
-import { buildRoutePlayback, firstCrossedStop, playbackElapsed, playbackStart } from "./route-playback.js?v=route-stops";
+import { buildRoutePlayback, firstCrossedStop, getAdjacentStops, playbackElapsed, playbackStart } from "./route-playback.js?v=route-stop-nav";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
 const routeColors = { sea: "#17736c", land: "#a04b31", mixed: "#68538d" };
@@ -72,6 +72,9 @@ export function makeEventMap(id, disclosure) {
   const playButton = panel.querySelector(".map-play");
   const rateSelect = panel.querySelector(".map-playback-rate");
   const stepMode = panel.querySelector(".map-step-mode");
+  const stopNavigation = panel.querySelector(".map-stop-navigation");
+  const previousStopButton = stopNavigation.querySelector(".map-previous-stop");
+  const nextStopButton = stopNavigation.querySelector(".map-next-stop");
   const progress = panel.querySelector(".map-progress-input");
   const progressValue = panel.querySelector(".map-progress-value");
   const stopList = panel.querySelector(".map-stop-list");
@@ -240,12 +243,34 @@ export function makeEventMap(id, disclosure) {
     if (progressValue.textContent !== valueText) progressValue.textContent = valueText;
     const accessibleValue = stop ? `${valueText}，${stop.place.name}` : valueText;
     if (progress.getAttribute("aria-valuetext") !== accessibleValue) progress.setAttribute("aria-valuetext", accessibleValue);
+    updateStopNavigation(stop);
     if (stop === currentStop) return;
     currentStop = stop;
     for (const { control, entry } of stopButtons) {
       if (entry.stop === stop) control.setAttribute("aria-current", "step");
       else control.removeAttribute("aria-current");
     }
+  }
+
+  function updateStopNavigation(stop) {
+    if (stopNavigation.hidden) return;
+    const { previous, next } = getAdjacentStops(playbackRoute.playback.stops, elapsed, stop);
+    for (const [control, entry] of [[previousStopButton, previous], [nextStopButton, next]]) {
+      const unavailable = String(!entry);
+      if (control.getAttribute("aria-disabled") !== unavailable) control.setAttribute("aria-disabled", unavailable);
+    }
+  }
+
+  function syncStepMode() {
+    stepMode.checked = preferredStepMode;
+    stopNavigation.hidden = !stepMode.checked;
+    updateStopNavigation(playbackFrame?.stop);
+  }
+
+  function jumpToAdjacentStop(direction) {
+    if (stopNavigation.hidden) return;
+    const entry = getAdjacentStops(playbackRoute.playback.stops, elapsed, playbackFrame?.stop)[direction];
+    if (entry) seekPlayback(entry.time);
   }
 
   function showPlaybackFrame(frame, seeking = false) {
@@ -359,10 +384,13 @@ export function makeEventMap(id, disclosure) {
     playbackPanel.hidden = false;
     resetPlayback();
     setPlaybackRate(preferredPlaybackRate);
-    stepMode.checked = preferredStepMode;
+    syncStepMode();
     stepMode.addEventListener("change", () => {
       preferredStepMode = stepMode.checked;
+      syncStepMode();
     });
+    previousStopButton.addEventListener("click", () => jumpToAdjacentStop("previous"));
+    nextStopButton.addEventListener("click", () => jumpToAdjacentStop("next"));
     rateSelect.addEventListener("change", () => {
       preferredPlaybackRate = Number(rateSelect.value);
       setPlaybackRate(preferredPlaybackRate);
@@ -400,7 +428,7 @@ export function makeEventMap(id, disclosure) {
       if (!disclosure.open) pausePlayback();
       else {
         setPlaybackRate(preferredPlaybackRate);
-        stepMode.checked = preferredStepMode;
+        syncStepMode();
       }
     });
     disclosure.querySelector("summary").addEventListener("click", () => {

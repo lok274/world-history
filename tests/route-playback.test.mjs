@@ -3,7 +3,7 @@ import test from "node:test";
 import { earlyMaps } from "../map-data-early.js";
 import { lateMaps } from "../map-data-late.js";
 import {
-  buildPlayback, buildRoutePlayback, firstCrossedStop, playbackElapsed, playbackStart,
+  buildPlayback, buildRoutePlayback, firstCrossedStop, getAdjacentStops, playbackElapsed, playbackStart,
 } from "../route-playback.js";
 
 function stop(index, name, action) {
@@ -39,6 +39,34 @@ test("a seek's current stop or a stop outside the forward interval is not crosse
   assert.equal(firstCrossedStop(stops, 1200, 500), undefined);
   assert.equal(firstCrossedStop(stops, 2400, 3000), undefined);
   assert.equal(firstCrossedStop([], 0, 1000), undefined);
+});
+
+test("previous and next select adjacent cues while stopped and bracket the position in transit", () => {
+  const playback = buildPlayback([[0, 0], [5, 0], [10, 0]], [
+    stop(0, "Departure", "departure"), stop(1, "Passing", "passing"), stop(2, "Arrival", "arrival"),
+  ], { motionMs: 1000, stopMs: 250 });
+  const [departure, passing, arrival] = playback.stops;
+
+  const unstarted = getAdjacentStops(playback.stops, 0);
+  assert.equal(unstarted.previous, undefined);
+  assert.equal(unstarted.next, passing);
+  const transit = getAdjacentStops(playback.stops, 400);
+  assert.equal(transit.previous, departure);
+  assert.equal(transit.next, passing);
+
+  const dwell = passing.time + 100;
+  const stopped = getAdjacentStops(playback.stops, dwell, playback.frameAt(dwell).stop);
+  assert.equal(stopped.previous, departure);
+  assert.equal(stopped.next, arrival);
+  const unknownStop = getAdjacentStops(playback.stops, passing.time, { ...passing.stop });
+  assert.equal(unknownStop.previous, departure);
+  assert.equal(unknownStop.next, arrival);
+
+  for (const currentStop of [null, arrival.stop]) {
+    const finished = getAdjacentStops(playback.stops, playback.duration, currentStop);
+    assert.equal(finished.previous, passing);
+    assert.equal(finished.next, undefined);
+  }
 });
 
 test("each playback speed reaches the same destination at its own finish time", () => {
@@ -192,6 +220,8 @@ test("reports simultaneous stop times when zero-hold cues share a position", () 
   ]);
   assert.equal(playback.frameAt(0).stop, null);
   assert.equal(playback.frameAt(1000).stop, arrival);
+  assert.equal(getAdjacentStops(playback.stops, 0).next, playback.stops[2]);
+  assert.equal(getAdjacentStops(playback.stops, 0, passing).previous, playback.stops[0]);
 });
 
 function fixtureLongitude(eventId, routeIndex, lon) {
@@ -239,6 +269,9 @@ test("every published route plays its named places in order and reaches its dest
         assert.equal(frame.stop, cue, label);
         assert.equal(frame.finished, index === playback.stops.length - 1, label);
         assert.deepEqual([frame.lon, frame.lat], line[cue.index], label);
+        const adjacent = getAdjacentStops(playback.stops, time, cue);
+        assert.equal(adjacent.previous, playback.stops[index - 1], label);
+        assert.equal(adjacent.next, playback.stops[index + 1], label);
         if (frame.finished) {
           assert.equal(resumeTime, playback.duration, label);
         } else {

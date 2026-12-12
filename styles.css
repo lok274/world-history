@@ -372,6 +372,13 @@ button { cursor: pointer; }
 .map-step-toggle input { width: 1.15em; height: 1.15em; margin: 0; accent-color: #294e40; }
 .event-content .map-stop-list { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; list-style: none; }
 .map-stop-list .map-option { text-align: start; }
+.map-stop-navigation { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+.map-stop-navigation .map-option[aria-disabled="true"] {
+  border-color: #bdc8be;
+  background: #f1f3eb;
+  color: #586d60;
+  cursor: default;
+}
 .map-play {
   min-width: 5.5rem;
   min-height: 2.75rem;

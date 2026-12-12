@@ -12,6 +12,17 @@ export function firstCrossedStop(stops, previousElapsed, nextElapsed) {
   return stops.find(({ time }) => previousElapsed < time && time <= nextElapsed);
 }
 
+export function getAdjacentStops(stops, elapsed, currentStop = null) {
+  const index = currentStop ? stops.findIndex(({ stop }) => stop === currentStop) : -1;
+  if (index !== -1) {
+    return { previous: stops[index - 1], next: stops[index + 1] };
+  }
+  return {
+    previous: stops.findLast(({ time }) => time < elapsed),
+    next: stops.find(({ time }) => time > elapsed),
+  };
+}
+
 export function buildRoutePlayback(route, places, line) {
   if (!route.playbackStops?.length) return null;
   const stops = route.playbackStops.map(({ placeId, action, description }) => ({
