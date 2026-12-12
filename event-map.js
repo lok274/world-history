@@ -124,16 +124,23 @@ export function makeEventMap(id, disclosure) {
     const marker = button(String(index + 1), "map-pin");
     marker.setAttribute("aria-label", place.name);
     marker.title = place.name;
+    marker.addEventListener("focus", scheduleDraw);
+    marker.addEventListener("blur", scheduleDraw);
     marker.addEventListener("click", () => {
       const entry = playbackRoute?.playback.stops.find(({ stop }) => stop.place.id === place.id);
       if (entry) seekPlayback(entry.time);
       else select("place", place);
     });
-    markers.append(marker);
+    const label = document.createElement("span");
+    label.className = "map-place-label";
+    label.textContent = place.name;
+    label.setAttribute("aria-hidden", "true");
+    label.hidden = true;
+    markers.append(marker, label);
     const option = button(`${index + 1} ${place.name}`, "map-option");
     option.addEventListener("click", () => select("place", place));
     placesList.append(option);
-    return { place, marker, option };
+    return { place, marker, label, option };
   });
   const routeOptions = routes.map(route => {
     const option = button(route.name, "map-option map-route");
@@ -154,8 +161,8 @@ export function makeEventMap(id, disclosure) {
   });
   routeGroup.hidden = !routes.length;
   panel.querySelector(".map-note").textContent = routes.length
-    ? "拖曳地球轉動。地點以現今座標定位，虛線為依史料編繪的路線示意。" + (playbackRoute ? "播放時間經過壓縮。" : "")
-    : "拖曳地球轉動。此事件以相關地點呈現，地點以現今座標定位。";
+    ? "拖曳地球轉動，放大可查看密集地名。地點以現今座標定位，虛線為依史料編繪的路線示意。" + (playbackRoute ? "播放時間經過壓縮。" : "")
+    : "拖曳地球轉動，放大可查看密集地名。此事件以相關地點呈現，地點以現今座標定位。";
 
   for (const source of [...data.sources, {
     label: "陸地底圖 · Natural Earth（公有領域）",
@@ -247,6 +254,7 @@ export function makeEventMap(id, disclosure) {
     updateStopNavigation(stop);
     if (stop === currentStop) return;
     currentStop = stop;
+    scheduleDraw();
     for (const { control, entry } of stopButtons) {
       if (entry.stop === stop) control.setAttribute("aria-current", "step");
       else control.removeAttribute("aria-current");
@@ -508,17 +516,70 @@ export function makeEventMap(id, disclosure) {
     context.setLineDash([]);
     context.globalAlpha = 1;
 
-    for (const { place, marker } of pins) {
+    const visiblePins = [];
+    for (const { place, marker, label } of pins) {
       const position = project(place.lon, place.lat);
       marker.hidden = !position.visible || position.x < 14 || position.x > width - 14 || position.y < 14 || position.y > height - 14;
+      label.hidden = true;
       if (!marker.hidden) {
         marker.style.left = `${position.x}px`;
         marker.style.top = `${position.y}px`;
+        visiblePins.push({ place, marker, label, position });
       }
     }
     zoomIn.disabled = view.zoom >= 4;
     zoomOut.disabled = view.zoom <= minimumZoom;
     if (travellerFrame) paintTraveller();
+
+    const activePin = visiblePins.find(({ marker }) => marker === document.activeElement)
+      ?? visiblePins.find(({ place }) => place === selected?.item)
+      ?? visiblePins.find(({ place }) => place.id === currentStop?.place.id);
+    const orderedPins = activePin
+      ? [activePin, ...visiblePins.filter(pin => pin !== activePin)]
+      : visiblePins;
+    const shownPins = [];
+    for (const pin of orderedPins) {
+      const overlapsPin = shownPins.some(other =>
+        Math.hypot(pin.position.x - other.position.x, pin.position.y - other.position.y) < 30);
+      pin.marker.hidden = overlapsPin;
+      if (!overlapsPin) shownPins.push(pin);
+    }
+    const occupied = shownPins.map(({ position }) => ({
+      left: position.x - 15, right: position.x + 15,
+      top: position.y - 15, bottom: position.y + 15,
+    }));
+    if (travellerFrame && !traveller.hidden) {
+      const position = project(travellerFrame.lon, travellerFrame.lat);
+      occupied.push({ left: position.x - 18, right: position.x + 18, top: position.y - 18, bottom: position.y + 18 });
+    }
+
+    for (const pin of shownPins) {
+      const { label, position } = pin;
+      label.hidden = false;
+      label.classList.toggle("is-active", pin === activePin);
+      const labelWidth = label.offsetWidth;
+      const labelHeight = label.offsetHeight;
+      const left = position.x - labelWidth - 19;
+      const right = position.x + 19;
+      const centered = position.x - labelWidth / 2;
+      const middle = position.y - labelHeight / 2;
+      const horizontal = position.x > width / 2
+        ? [[left, middle], [right, middle]]
+        : [[right, middle], [left, middle]];
+      const candidates = [...horizontal, [centered, position.y - labelHeight - 19], [centered, position.y + 19]]
+        .map(([x, y]) => ({ left: x, right: x + labelWidth, top: y, bottom: y + labelHeight }))
+        .filter(box => box.left >= 4 && box.right <= width - 4 && box.top >= 4 && box.bottom <= height - 4);
+      const placement = candidates.find(box => occupied.every(other =>
+        box.right + 4 <= other.left || other.right + 4 <= box.left
+        || box.bottom + 4 <= other.top || other.bottom + 4 <= box.top))
+        ?? (pin === activePin ? candidates[0] : null);
+      label.hidden = !placement;
+      if (placement) {
+        label.style.left = `${placement.left}px`;
+        label.style.top = `${placement.top}px`;
+        occupied.push(placement);
+      }
+    }
   }
 
   function zoom(factor) {

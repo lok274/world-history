@@ -457,6 +457,25 @@ button { cursor: pointer; }
   pointer-events: auto;
 }
 .map-pin:hover, .map-pin[aria-pressed="true"], .map-pin:focus-visible { z-index: 2; background: #98432c; }
+.map-place-label {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(10rem, calc(100% - .5rem));
+  padding: .25rem .4rem;
+  border: 1px solid #d5c4a0;
+  border-radius: .25rem;
+  background: #fff8e8;
+  box-shadow: 0 1px 4px #14292355;
+  color: #17382e;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  pointer-events: none;
+}
+.map-place-label[hidden] { display: none; }
+.map-place-label.is-active { border-color: #975232; background: #ffe2a7; }
 .map-places .map-option[aria-pressed="true"], .map-routes .map-option[aria-pressed="true"],
 .map-stop-list .map-option[aria-current="step"] {
   border-color: #3a6655;
@@ -500,6 +519,7 @@ footer { border-top: 1px solid var(--line); background: #eeede4; }
 }
 @media (max-width: 40rem) {
   .wrap { width: calc(100% - 2rem); }
+  .header-inner { flex-wrap: wrap; gap: .25rem 1rem; padding-block: .5rem; }
   .hero-inner { align-items: end; min-height: 34rem; padding-block: 0 2.25rem; }
   .hero-art { inset: 0 0 36%; }
   .hero::after { background: linear-gradient(0deg, #152722 40%, #15272241 71%, transparent 100%); }
