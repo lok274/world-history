@@ -112,6 +112,9 @@ export const regionalHistories = [
       { id: "loc-1492", label: "美國國會圖書館｜1492 年時各地的美洲社會", url: "https://loc.gov/exhibits/1492/america.html", kind: "research" },
       { id: "nps-chaco", label: "美國國家公園管理局｜查科峽谷普韋布洛時期", url: "https://home.nps.gov/chcu/learn/historyculture/pueblo-period.htm", kind: "research" },
       { id: "nps-cahokia", label: "美國國家公園管理局｜卡霍基亞與密西西比文化", url: "https://www.nps.gov/articles/000/cahokia-mounds-state-historic-site-world-heritage-site.htm", kind: "research" },
+      { id: "canada-proclamation", label: "加拿大政府｜1763 年皇家公告與第一民族條約", url: "https://www.canada.ca/en/news/archive/2013/10/royal-proclamation.html", kind: "reference" },
+      { id: "canada-treaties", label: "加拿大圖書檔案館｜第一民族歷史條約資料", url: "https://www.canada.ca/en/library-archives/collection/research-help/indigenous-history/treaties-surrenders-agreements.html", kind: "primary" },
+      { id: "canada-confederation", label: "加拿大政府｜1867 年聯邦成立及逐步獨立", url: "https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html", kind: "primary" },
       { id: "nmai-meso", label: "美國國家美洲印第安人博物館｜中美洲與加勒比", url: "https://americanindian.si.edu/exhibitions/infinityofnations/mesoamerica-caribbean.html", kind: "research" },
       { id: "loc-encounter", label: "美國國會圖書館｜相遇與征服的多種經驗", url: "https://wwws.loc.gov/exhibits/exploring-the-early-americas/explorations-and-encounters.html", kind: "research" },
       { id: "loc-cortes", label: "美國國會圖書館｜墨西哥與墨西加人的征服", url: "https://loc.gov/exhibits/exploring-the-early-americas/cortes-and-the-aztecs.html", kind: "research" },
@@ -133,7 +136,7 @@ export const regionalHistories = [
     tracks: [
       {
         title: "北美",
-        subtitle: "多個原住民族群、聯盟與城市；其後是移民殖民、擴張和土地爭奪。",
+        subtitle: "多個原住民族群、聯盟與城市；其後是歐洲殖民、擴張和土地爭奪。",
         milestones: [
           {
             date: "數萬年前至 15 世紀",
@@ -155,6 +158,13 @@ export const regionalHistories = [
             summary: "密西西比河流域出現大型土丘城市及廣泛文化聯繫。",
             detail: "卡霍基亞是密西西比文化的重要中心，文化影響延伸到密西西比河谷和美國東南部。這些城市和工程由原住民社會建立，不能只用歐洲人接觸後的記載理解。",
             sources: ["nps-cahokia", "loc-1492"],
+          },
+          {
+            date: "1763 年起",
+            title: "英國王室公告與第一民族土地權利",
+            summary: "皇家公告設立殖民邊界和土地交易規則，成為加拿大原住民族條約史的重要文件。",
+            detail: "1763 年皇家公告要求殖民者不可任意佔用未割讓的原住民土地，並把部分土地交易置於王室管轄。公告後來成為加拿大條約與原住民權利討論的重要依據；規則的存在並沒有阻止殖民擴張和土地流失。",
+            sources: ["canada-proclamation", "canada-treaties"],
           },
           {
             date: "1776–1787 年",
@@ -184,6 +194,13 @@ export const regionalHistories = [
             summary: "長途遷徙和集中安置造成沉重傷害，迪內族其後透過條約返鄉。",
             detail: "美國軍隊在 1860 年代迫使迪內族離開家園，前往博斯克雷東多。1868 年條約容許族人返回部分祖地；國家美洲印第安人博物館同時保存美國官方文件與迪內族口述歷史。",
             sources: ["nmai-navajo"],
+          },
+          {
+            date: "1867 年",
+            title: "加拿大建立聯邦，主權仍逐步發展",
+            summary: "安大略、魁北克、新斯科舍和新不倫瑞克組成聯邦，並未即時脫離英國。",
+            detail: "1867 年英屬北美法案建立加拿大聯邦，之後其他地區分階段加入。外交和憲法權力的移交經過數十年，1931 年及 1982 年是重要節點；因此 1867 年的聯邦成立不等同完全獨立。",
+            sources: ["canada-confederation"],
           },
           {
             date: "1890 年",
