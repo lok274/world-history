@@ -1,6 +1,7 @@
 import { events } from "./events.js?v=evidence-1";
 import { makeEventMap } from "./event-map.js?v=evidence-1";
 import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=evidence-1";
+import "./regional-history.js?v=regions-1";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");
