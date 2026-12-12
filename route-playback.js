@@ -8,6 +8,10 @@ export function playbackStart(timestamp, elapsed, rate) {
   return timestamp - elapsed / rate;
 }
 
+export function firstCrossedStop(stops, previousElapsed, nextElapsed) {
+  return stops.find(({ time }) => previousElapsed < time && time <= nextElapsed);
+}
+
 export function buildRoutePlayback(route, places, line) {
   if (!route.playbackStops?.length) return null;
   const stops = route.playbackStops.map(({ placeId, action, description }) => ({
@@ -46,11 +50,12 @@ export function buildPlayback(line, stops, { motionMs = 18000, stopMs = 2250 } =
     while (stopIndex < stops.length - 1 && stops[stopIndex].index === index) {
       const start = currentTime();
       const stop = stops[stopIndex];
-      stopTimes.push({ time: start, stop });
       holdTime += stopMs;
+      const resumeTime = currentTime();
+      stopTimes.push({ time: start, resumeTime, stop });
       stopIndex += 1;
       if (stopMs > 0) {
-        intervals.push({ start, end: currentTime(), from: position, to: position, angle, stop });
+        intervals.push({ start, end: resumeTime, from: position, to: position, angle, stop });
       }
     }
 
@@ -68,7 +73,7 @@ export function buildPlayback(line, stops, { motionMs = 18000, stopMs = 2250 } =
   const [finalLon, finalLat] = line.at(-1);
   const finalStop = stops.at(-1);
   const duration = currentTime();
-  stopTimes.push({ time: duration, stop: finalStop });
+  stopTimes.push({ time: duration, resumeTime: duration, stop: finalStop });
   return {
     duration,
     stops: stopTimes,

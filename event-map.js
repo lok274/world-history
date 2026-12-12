@@ -1,13 +1,14 @@
 import { land } from "./assets/world-land.js";
 import { earlyMaps } from "./map-data-early.js?v=all-routes";
 import { lateMaps } from "./map-data-late.js?v=all-routes";
-import { buildRoutePlayback, playbackElapsed, playbackStart } from "./route-playback.js?v=route-speed";
+import { buildRoutePlayback, firstCrossedStop, playbackElapsed, playbackStart } from "./route-playback.js?v=route-stops";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
 const routeColors = { sea: "#17736c", land: "#a04b31", mixed: "#68538d" };
 const stopActions = { passing: "途經", supplies: "補給", arrival: "抵達" };
 const range = (value, min, max) => Math.max(min, Math.min(max, value));
 let preferredPlaybackRate = 1;
+let preferredStepMode = false;
 
 function longitudeNear(lon, reference) {
   return lon + 360 * Math.round((reference - lon) / 360);
@@ -70,6 +71,7 @@ export function makeEventMap(id, disclosure) {
   const playbackPanel = panel.querySelector(".map-playback");
   const playButton = panel.querySelector(".map-play");
   const rateSelect = panel.querySelector(".map-playback-rate");
+  const stepMode = panel.querySelector(".map-step-mode");
   const progress = panel.querySelector(".map-progress-input");
   const progressValue = panel.querySelector(".map-progress-value");
   const stopList = panel.querySelector(".map-stop-list");
@@ -331,12 +333,22 @@ export function makeEventMap(id, disclosure) {
     rateSelect.value = String(rate);
   }
 
+  function advancePlayback(nextElapsed) {
+    const playback = playbackRoute.playback;
+    const reached = stepMode.checked && firstCrossedStop(playback.stops, elapsed, nextElapsed);
+    elapsed = reached ? reached.time : nextElapsed;
+    showPlaybackFrame(playback.frameAt(elapsed));
+    return reached;
+  }
+
   function tickPlayback(timestamp) {
-    elapsed = playbackElapsed(timestamp, startedAt, playbackRate);
-    showPlaybackFrame(playbackRoute.playback.frameAt(elapsed));
+    const nextElapsed = Math.max(elapsed, playbackElapsed(timestamp, startedAt, playbackRate));
+    const reached = advancePlayback(nextElapsed);
     if (playbackFrame.finished) {
       stopPlaybackClock();
       playButton.textContent = "重播";
+    } else if (reached) {
+      pausePlayback();
     } else {
       playbackRequest = requestAnimationFrame(tickPlayback);
     }
@@ -347,6 +359,10 @@ export function makeEventMap(id, disclosure) {
     playbackPanel.hidden = false;
     resetPlayback();
     setPlaybackRate(preferredPlaybackRate);
+    stepMode.checked = preferredStepMode;
+    stepMode.addEventListener("change", () => {
+      preferredStepMode = stepMode.checked;
+    });
     rateSelect.addEventListener("change", () => {
       preferredPlaybackRate = Number(rateSelect.value);
       setPlaybackRate(preferredPlaybackRate);
@@ -363,7 +379,18 @@ export function makeEventMap(id, disclosure) {
         Object.assign(view, home, { zoom: 1 });
         scheduleDraw();
       }
-      showPlaybackFrame(playbackRoute.playback.frameAt(elapsed));
+      const playback = playbackRoute.playback;
+      const currentStopEntry = stepMode.checked && elapsed > 0
+        ? playback.stops.find(({ stop }) => stop === playbackFrame?.stop)
+        : null;
+      if (currentStopEntry) {
+        if (advancePlayback(currentStopEntry.resumeTime)) {
+          playButton.textContent = playbackFrame.finished ? "重播" : "繼續播放";
+          return;
+        }
+      } else {
+        showPlaybackFrame(playback.frameAt(elapsed));
+      }
       startedAt = playbackStart(performance.now(), elapsed, playbackRate);
       document.addEventListener("visibilitychange", pauseIfHidden);
       playButton.textContent = "暫停";
@@ -371,7 +398,10 @@ export function makeEventMap(id, disclosure) {
     });
     disclosure.addEventListener("toggle", () => {
       if (!disclosure.open) pausePlayback();
-      else setPlaybackRate(preferredPlaybackRate);
+      else {
+        setPlaybackRate(preferredPlaybackRate);
+        stepMode.checked = preferredStepMode;
+      }
     });
     disclosure.querySelector("summary").addEventListener("click", () => {
       if (disclosure.open) pausePlayback();

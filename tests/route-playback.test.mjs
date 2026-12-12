@@ -2,11 +2,44 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { earlyMaps } from "../map-data-early.js";
 import { lateMaps } from "../map-data-late.js";
-import { buildPlayback, buildRoutePlayback, playbackElapsed, playbackStart } from "../route-playback.js";
+import {
+  buildPlayback, buildRoutePlayback, firstCrossedStop, playbackElapsed, playbackStart,
+} from "../route-playback.js";
 
 function stop(index, name, action) {
   return { index, place: { name }, action };
 }
+
+test("a late frame crossing several stops selects the first new stop only", () => {
+  const playback = buildPlayback([[0, 0], [5, 0], [10, 0], [15, 0]], [
+    stop(0, "Departure", "departure"),
+    stop(1, "First stop", "passing"),
+    stop(2, "Supply stop", "supplies"),
+    stop(3, "Arrival", "arrival"),
+  ], { motionMs: 3000, stopMs: 250 });
+  const [departure, first, supplies, arrival] = playback.stops;
+
+  assert.equal(firstCrossedStop(playback.stops, departure.time, arrival.time), first);
+  assert.equal(firstCrossedStop(playback.stops, first.time, arrival.time), supplies);
+  assert.equal(firstCrossedStop(playback.stops, first.time + 100, arrival.time), supplies);
+  assert.equal(playback.frameAt(first.resumeTime - 1).stop, first.stop);
+  assert.equal(playback.frameAt(first.resumeTime).stop, null);
+  assert.ok(playback.frameAt(first.resumeTime + 1).lon > 5);
+  assert.equal(firstCrossedStop(playback.stops, first.resumeTime, arrival.time), supplies);
+  assert.equal(firstCrossedStop(playback.stops, supplies.time, arrival.time), arrival);
+  assert.equal(playback.frameAt(arrival.time).finished, true);
+});
+
+test("a seek's current stop or a stop outside the forward interval is not crossed", () => {
+  const stops = [0, 500, 1200, 2400].map(time => ({ time }));
+
+  assert.equal(firstCrossedStop(stops, 500, 1199), undefined);
+  assert.equal(firstCrossedStop(stops, 500, 1200), stops[2]);
+  assert.equal(firstCrossedStop(stops, 500, 500), undefined);
+  assert.equal(firstCrossedStop(stops, 1200, 500), undefined);
+  assert.equal(firstCrossedStop(stops, 2400, 3000), undefined);
+  assert.equal(firstCrossedStop([], 0, 1000), undefined);
+});
 
 test("each playback speed reaches the same destination at its own finish time", () => {
   const arrival = stop(1, "Arrival", "arrival");
@@ -69,9 +102,9 @@ test("holds each nonfinal stop in order and returns the arrival after the trip",
 
   assert.equal(playback.duration, 1500);
   assert.deepEqual(playback.stops, [
-    { time: 0, stop: departure },
-    { time: 350, stop: passing },
-    { time: 1500, stop: arrival },
+    { time: 0, resumeTime: 250, stop: departure },
+    { time: 350, resumeTime: 600, stop: passing },
+    { time: 1500, resumeTime: 1500, stop: arrival },
   ]);
   assert.equal(playback.frameAt(0).stop, departure);
   assert.equal(playback.frameAt(249).stop, departure);
@@ -153,9 +186,9 @@ test("reports simultaneous stop times when zero-hold cues share a position", () 
     motionMs: 1000, stopMs: 0,
   });
   assert.deepEqual(playback.stops, [
-    { time: 0, stop: departure },
-    { time: 0, stop: passing },
-    { time: 1000, stop: arrival },
+    { time: 0, resumeTime: 0, stop: departure },
+    { time: 0, resumeTime: 0, stop: passing },
+    { time: 1000, resumeTime: 1000, stop: arrival },
   ]);
   assert.equal(playback.frameAt(0).stop, null);
   assert.equal(playback.frameAt(1000).stop, arrival);
@@ -200,12 +233,18 @@ test("every published route plays its named places in order and reaches its dest
       assert.ok(Number.isFinite(playback?.duration) && playback.duration > 0, label);
       assert.equal(playback.stops[0].time, 0, label);
       assert.equal(playback.stops.at(-1).time, playback.duration, label);
-      const observed = playback.stops.map(({ time, stop: cue }, index) => {
+      const observed = playback.stops.map(({ time, resumeTime, stop: cue }, index) => {
         assert.ok(index === 0 || time > playback.stops[index - 1].time, label);
         const frame = playback.frameAt(time);
         assert.equal(frame.stop, cue, label);
         assert.equal(frame.finished, index === playback.stops.length - 1, label);
         assert.deepEqual([frame.lon, frame.lat], line[cue.index], label);
+        if (frame.finished) {
+          assert.equal(resumeTime, playback.duration, label);
+        } else {
+          assert.ok(resumeTime > time && resumeTime < playback.stops[index + 1].time, label);
+          assert.equal(playback.frameAt(resumeTime).stop, null, label);
+        }
         return { placeId: cue.place.id, action: cue.action, description: cue.place.description };
       });
       assert.deepEqual(observed, cues, label);

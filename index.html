@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Serif+HK:wght@600;700;900&display=swap">
-    <link rel="stylesheet" href="./styles.css?v=route-speed">
-    <script type="module" src="./app.js?v=route-speed"></script>
+    <link rel="stylesheet" href="./styles.css?v=route-stops">
+    <script type="module" src="./app.js?v=route-stops"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#timeline">跳至時間線</a>
@@ -185,7 +185,13 @@
             </div>
           </div>
           <div>
-            <h4>沿途地點</h4>
+            <div class="map-stop-heading">
+              <h4>沿途地點</h4>
+              <label class="map-step-toggle">
+                <input type="checkbox" class="map-step-mode">
+                <span>逐站播放</span>
+              </label>
+            </div>
             <ol class="map-stop-list" role="list"></ol>
           </div>
           <div class="map-voyage-readout" role="status" aria-atomic="true"></div>
