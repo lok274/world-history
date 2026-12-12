@@ -1,5 +1,6 @@
-import { events } from "./events.js";
-import { makeEventMap } from "./event-map.js?v=map-labels";
+import { events } from "./events.js?v=evidence-1";
+import { makeEventMap } from "./event-map.js?v=evidence-1";
+import { makeEvidenceDisclosure, makeSourceList } from "./evidence-ui.js?v=evidence-1";
 
 const byId = new Map(events.map(event => [event.id, event]));
 const list = document.querySelector("#events");
@@ -23,6 +24,57 @@ function appendLink(list, label, url) {
   list.append(item);
 }
 
+function renderQuestion(event) {
+  const { question } = event;
+  if (!question) return null;
+
+  const form = document.createElement("form");
+  form.className = "evidence-question";
+  const heading = document.createElement("h3");
+  heading.id = `question-${event.id}`;
+  heading.textContent = "試判斷";
+  form.setAttribute("aria-labelledby", heading.id);
+  const choices = document.createElement("fieldset");
+  const prompt = document.createElement("legend");
+  prompt.textContent = question.prompt;
+  choices.append(prompt);
+  for (const [index, answer] of question.options.entries()) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = `answer-${event.id}`;
+    input.value = String(index);
+    label.append(input, answer);
+    choices.append(label);
+  }
+  const check = document.createElement("button");
+  check.type = "submit";
+  check.className = "secondary-button";
+  check.textContent = "檢查答案";
+  const feedback = document.createElement("p");
+  feedback.className = "question-feedback";
+  feedback.setAttribute("role", "status");
+  const references = document.createElement("div");
+  form.append(heading, choices, check, feedback, references);
+  form.addEventListener("change", () => {
+    feedback.textContent = "";
+    references.replaceChildren();
+  });
+  form.addEventListener("submit", submitEvent => {
+    submitEvent.preventDefault();
+    const chosen = form.querySelector('input[type="radio"]:checked');
+    if (!chosen) {
+      feedback.textContent = "請先揀一個答案。";
+      references.replaceChildren();
+      return;
+    }
+    const correct = Number(chosen.value) === question.answerIndex;
+    feedback.textContent = `${correct ? "答啱。" : "再諗諗。"}${question.explanation}`;
+    references.replaceChildren(makeSourceList(question.sourceIds, event.sources));
+  });
+  return form;
+}
+
 function renderEvent(event) {
   const row = template.content.firstElementChild.cloneNode(true);
   row.id = event.id;
@@ -39,6 +91,20 @@ function renderEvent(event) {
   }
   const details = row.querySelector("details");
   const mapSlot = row.querySelector(".event-map-slot");
+  const overview = makeEvidenceDisclosure(
+    [...(event.evidence?.date ?? []), ...(event.evidence?.summary ?? [])], event.sources, "查看事件概要依據",
+  );
+  if (overview) {
+    overview.classList.add("evidence-overview");
+    mapSlot.before(overview);
+  }
+  for (const field of ["what", "why"]) {
+    const label = field === "what" ? "查看「發生了甚麼」依據" : "查看「為何重要」依據";
+    const evidence = makeEvidenceDisclosure(event.evidence?.[field], event.sources, label);
+    if (evidence) row.querySelector(`.event-${field}`).after(evidence);
+  }
+  const question = renderQuestion(event);
+  if (question) row.querySelector(".event-links").before(question);
   details.addEventListener("toggle", () => {
     if (!details.open || mapSlot.hasChildNodes()) return;
     const map = makeEventMap(event.id, details);

@@ -278,7 +278,9 @@ test("every published route plays its named places in order and reaches its dest
           assert.ok(resumeTime > time && resumeTime < playback.stops[index + 1].time, label);
           assert.equal(playback.frameAt(resumeTime).stop, null, label);
         }
-        return { placeId: cue.place.id, action: cue.action, description: cue.place.description };
+        const observedCue = { placeId: cue.place.id, action: cue.action, description: cue.place.description };
+        if (cue.evidence) observedCue.evidence = cue.evidence;
+        return observedCue;
       });
       assert.deepEqual(observed, cues, label);
     }

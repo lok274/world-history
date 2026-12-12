@@ -1,8 +1,9 @@
 import { land } from "./assets/world-land.js";
 import { drawGlobe, projectGlobe } from "./globe-renderer.js";
-import { earlyMaps } from "./map-data-early.js?v=all-routes";
-import { lateMaps } from "./map-data-late.js?v=all-routes";
-import { buildRoutePlayback, firstCrossedStop, getAdjacentStops, playbackElapsed, playbackStart } from "./route-playback.js?v=route-stop-nav";
+import { makeEvidenceDisclosure } from "./evidence-ui.js?v=evidence-1";
+import { earlyMaps } from "./map-data-early.js?v=evidence-1";
+import { lateMaps } from "./map-data-late.js?v=evidence-1";
+import { buildRoutePlayback, firstCrossedStop, getAdjacentStops, playbackElapsed, playbackStart } from "./route-playback.js?v=evidence-1";
 
 const eventMaps = { ...earlyMaps, ...lateMaps };
 const routeColors = { sea: "#ffcf7a", land: "#a04b31", mixed: "#c4a1e7" };
@@ -78,12 +79,14 @@ export function makeEventMap(id, disclosure) {
   const progressValue = panel.querySelector(".map-progress-value");
   const stopList = panel.querySelector(".map-stop-list");
   const readout = panel.querySelector(".map-voyage-readout");
+  const cueEvidence = panel.querySelector(".map-cue-evidence");
   const traveller = panel.querySelector(".map-route-marker");
   const zoomIn = panel.querySelector(".map-zoom-in");
   const zoomOut = panel.querySelector(".map-zoom-out");
   const fullView = panel.querySelector(".map-full-view");
   const resetView = panel.querySelector(".map-reset");
   const description = panel.querySelector(".map-description");
+  const mapEvidence = panel.querySelector(".map-evidence");
   const sources = panel.querySelector(".map-sources ul");
   const places = new Map(data.places.map(place => [place.id, place]));
   const routes = data.routes.map(route => {
@@ -129,7 +132,7 @@ export function makeEventMap(id, disclosure) {
     marker.addEventListener("click", () => {
       const entry = playbackRoute?.playback.stops.find(({ stop }) => stop.place.id === place.id);
       if (entry) seekPlayback(entry.time);
-      else select("place", place);
+      select("place", place);
     });
     const label = document.createElement("span");
     label.className = "map-place-label";
@@ -214,10 +217,14 @@ export function makeEventMap(id, disclosure) {
     } else {
       description.textContent = routes.length ? "點選地點或路線，查看它與事件的關係。" : "點選地點，查看它與事件的關係。";
     }
+    mapEvidence.replaceChildren();
+    const label = selected?.type === "place" ? "查看地點依據" : "查看路線依據";
+    const evidence = makeEvidenceDisclosure(selected?.item.evidence, data.sources, label);
+    if (evidence) mapEvidence.append(evidence);
     scheduleDraw();
   }
 
-  function showCue(key, title, text = "") {
+  function showCue(key, title, text = "", claims = null) {
     if (key === lastCue) return;
     lastCue = key;
     const heading = document.createElement("strong");
@@ -227,6 +234,14 @@ export function makeEventMap(id, disclosure) {
       const body = document.createElement("span");
       body.textContent = text;
       readout.append(body);
+    }
+    cueEvidence.replaceChildren();
+    const evidence = makeEvidenceDisclosure(claims, data.sources, "查看此站依據");
+    if (evidence) {
+      evidence.addEventListener("toggle", () => {
+        if (evidence.open) pausePlayback();
+      });
+      cueEvidence.append(evidence);
     }
   }
 
@@ -298,7 +313,7 @@ export function makeEventMap(id, disclosure) {
         departure: forced ? "被迫離開" : kind === "sea" ? "啟航" : "出發",
         arrival: forced ? "被運抵" : stopActions.arrival,
       };
-      showCue(frame.stop, `${labels[action]} · ${place.name}`, place.description);
+      showCue(frame.stop, `${labels[action]} · ${place.name}`, place.description, frame.stop.evidence);
     } else if (seeking) {
       showCue("paused", "已暫停");
     } else {

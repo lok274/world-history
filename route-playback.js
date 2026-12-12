@@ -25,11 +25,15 @@ export function getAdjacentStops(stops, elapsed, currentStop = null) {
 
 export function buildRoutePlayback(route, places, line) {
   if (!route.playbackStops?.length) return null;
-  const stops = route.playbackStops.map(({ placeId, action, description }) => ({
-    index: route.points.indexOf(placeId),
-    place: { ...places.get(placeId), description },
-    action,
-  }));
+  const stops = route.playbackStops.map(({ placeId, action, description, evidence }) => {
+    const stop = {
+      index: route.points.indexOf(placeId),
+      place: { ...places.get(placeId), description },
+      action,
+    };
+    if (evidence) stop.evidence = evidence;
+    return stop;
+  });
   return buildPlayback(line, stops, { stopMs: 3200 });
 }
 

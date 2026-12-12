@@ -296,6 +296,41 @@ button { cursor: pointer; }
 .event-content p { color: var(--muted); }
 .event-content ul { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
 .event-content a:hover { color: var(--accent); }
+.evidence-disclosure {
+  margin-top: .65rem;
+  border: 1px solid #b9cbbd;
+  border-radius: .35rem;
+  background: #eef3e9;
+}
+.event-content .evidence-disclosure > summary,
+.event-content .evidence-claim > summary {
+  display: list-item;
+  min-height: 0;
+  padding: .55rem .7rem;
+  list-style: revert;
+  border-radius: 0;
+  font: 700 .875rem / 1.5 var(--sans);
+  color: var(--ink);
+}
+.event-content .evidence-disclosure > summary:hover,
+.event-content .evidence-claim > summary:hover { background: #dfe9dc; }
+.evidence-overview { margin-bottom: 1rem; }
+.event-content .evidence-claims {
+  margin: 0;
+  padding: .25rem .7rem .7rem;
+  list-style: none;
+}
+.evidence-claim { border-top: 1px solid #d3dfd1; }
+.evidence-claim p { margin: .35rem .7rem; }
+.evidence-claim .evidence-caveat { color: #783f2e; font-weight: 600; }
+.event-content .evidence-sources { margin: .35rem .7rem .75rem; padding-inline-start: 1.15rem; font-size: .8125rem; }
+.evidence-question { padding-block: 1rem; border-top: 1px solid var(--line); }
+.evidence-question fieldset { display: grid; gap: .35rem; margin: .6rem 0; padding: 0; border: 0; }
+.evidence-question legend { margin-bottom: .5rem; font-weight: 700; }
+.evidence-question label { display: flex; align-items: flex-start; gap: .5rem; min-height: 2.75rem; padding: .55rem .65rem; border: 1px solid #bccbbb; border-radius: .3rem; cursor: pointer; }
+.evidence-question label:has(input:checked) { border-color: #315847; background: #e5eee2; }
+.evidence-question input { margin: .25rem 0 0; accent-color: #294e40; }
+.question-feedback:not(:empty) { margin: .7rem 0 .3rem; color: var(--ink); font-weight: 600; }
 .copy-status { overflow-wrap: anywhere; font-size: .875rem; }
 .copy-status:not(:empty) { margin-top: .5rem; }
 .empty-state { padding: 1.75rem; border: 1px dashed #9daf9e; border-radius: .4rem; text-align: center; }

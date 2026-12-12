@@ -1,11 +1,31 @@
 export const earlyMaps = {
   'zheng-he': {
     places: [
-      { id: 'changle', name: '福建長樂', lon: 119.64, lat: 25.96, description: '明朝船隊在福建集結和整備的地區，圖上標示閩江口一帶。' },
-      { id: 'malacca', name: '馬六甲', lon: 102.24, lat: 2.19, description: '船隊曾到訪的海峽港口，也是印度洋與南海間的商貿樞紐。' },
-      { id: 'calicut', name: '古里（今科澤科德）', lon: 75.76, lat: 11.25, description: '印度西南岸的商港，是早期航行的主要目的地。' },
-      { id: 'aden', name: '亞丁', lon: 45.02, lat: 12.79, description: '第五次航行曾到訪的阿拉伯半島港口，鄰近紅海入口。' },
-      { id: 'malindi', name: '馬林迪', lon: 40.13, lat: -3.22, description: '第五次航行到訪的東非港口，位於今天的肯尼亞。' },
+      {
+        id: 'changle', name: '福建長樂', lon: 119.64, lat: 25.96,
+        description: '明朝船隊在福建集結和整備的地區，圖上標示閩江口一帶。',
+        evidence: [{ excerpt: '明朝船隊在福建集結和整備的地區，圖上標示閩江口一帶。', note: '研究以長樂太平港及閩江口一帶定位部分航次的候風與啟航地。', sourceIds: ['macao'], caveat: '各次航行的啟航地並非都有直接記載；地圖點為區域示意。' }],
+      },
+      {
+        id: 'malacca', name: '馬六甲', lon: 102.24, lat: 2.19,
+        description: '船隊曾到訪的海峽港口，也是印度洋與南海間的商貿樞紐。',
+        evidence: [{ excerpt: '船隊曾到訪的海峽港口，也是印度洋與南海間的商貿樞紐。', note: '七次遠航的停靠地記錄包括馬六甲；其位置連接南海與印度洋商路。', sourceIds: ['columbia'] }],
+      },
+      {
+        id: 'calicut', name: '古里（今科澤科德）', lon: 75.76, lat: 11.25,
+        description: '印度西南岸的商港，是早期航行的主要目的地。',
+        evidence: [{ excerpt: '印度西南岸的商港，是早期航行的主要目的地。', note: '哥倫比亞大學的航次表把古里列作早期遠航到達的印度港口。', sourceIds: ['columbia'] }],
+      },
+      {
+        id: 'aden', name: '亞丁', lon: 45.02, lat: 12.79,
+        description: '第五次航行曾到訪的阿拉伯半島港口，鄰近紅海入口。',
+        evidence: [{ excerpt: '第五次航行曾到訪的阿拉伯半島港口，鄰近紅海入口。', note: '第五次遠航的記述列出亞丁，並指出船隊其後到達東非。', sourceIds: ['columbia'] }],
+      },
+      {
+        id: 'malindi', name: '馬林迪', lon: 40.13, lat: -3.22,
+        description: '第五次航行到訪的東非港口，位於今天的肯尼亞。',
+        evidence: [{ excerpt: '第五次航行到訪的東非港口，位於今天的肯尼亞。', note: '第五次航行的停靠地名單包括今肯尼亞的馬林迪。', sourceIds: ['columbia'] }],
+      },
     ],
     routes: [
       {
@@ -18,11 +38,12 @@ export const earlyMaps = {
           [81.3, 5.2], [79.5, 6.0], [76.69, 7.83], [75.46, 11.06], 'calicut',
         ],
         playbackStops: [
-          { placeId: 'changle', action: 'departure', description: '明朝船隊曾在長樂集結，等待合適的風向出海。' },
-          { placeId: 'malacca', action: 'passing', description: '船隊曾停靠馬六甲。商船常經這一帶往來南海和印度洋。' },
-          { placeId: 'calicut', action: 'arrival', description: '船隊到訪印度西南岸的古里。這座商港是早期遠航的主要目的地之一。' },
+          { placeId: 'changle', action: 'departure', description: '明朝船隊曾在長樂集結，等待合適的風向出海。', evidence: [{ excerpt: '明朝船隊曾在長樂集結，等待合適的風向出海。', note: '長樂太平港被研究為部分遠航的候風地。', sourceIds: ['macao'], caveat: '不同航次的出海地點有記載缺口。' }] },
+          { placeId: 'malacca', action: 'passing', description: '船隊曾停靠馬六甲。商船常經這一帶往來南海和印度洋。', evidence: [{ excerpt: '船隊曾停靠馬六甲。商船常經這一帶往來南海和印度洋。', note: '遠航記錄列有馬六甲，並顯示船隊利用既有印度洋港口網絡。', sourceIds: ['columbia'] }] },
+          { placeId: 'calicut', action: 'arrival', description: '船隊到訪印度西南岸的古里。這座商港是早期遠航的主要目的地之一。', evidence: [{ excerpt: '船隊到訪印度西南岸的古里。這座商港是早期遠航的主要目的地之一。', note: '古里見於早期遠航記載。', sourceIds: ['columbia'] }] },
         ],
         description: '示意早期航行所到的中國沿海、東南亞和印度港口。船隊分多次出航，各次停靠地點有所不同。',
+        evidence: [{ excerpt: '示意早期航行所到的中國沿海、東南亞和印度港口。船隊分多次出航，各次停靠地點有所不同。', note: '航次表分列各次停靠港；圖線將不同早期航次串起來供比較。', sourceIds: ['columbia', 'macao'], caveat: '串連線不是某一次船隊的逐段航海紀錄。' }],
       },
       {
         name: '第五次航行的東非航段',
@@ -32,22 +53,23 @@ export const earlyMaps = {
           [51.22, 8.0], [48.76, 4.6], [45.55, 1.54], [43.9, -0.16], [42.1, -2.0], 'malindi',
         ],
         playbackStops: [
-          { placeId: 'aden', action: 'departure', description: '第五次航行期間，船隊由亞丁一帶續往東非海岸。' },
-          { placeId: 'malindi', action: 'arrival', description: '船隊到訪馬林迪。這座港口位於今天的肯尼亞，是圖示航段的終點。' },
+          { placeId: 'aden', action: 'departure', description: '第五次航行期間，船隊由亞丁一帶續往東非海岸。', evidence: [{ excerpt: '第五次航行期間，船隊由亞丁一帶續往東非海岸。', note: '第五次航行記錄依序提及亞丁與東非港口。', sourceIds: ['columbia'] }] },
+          { placeId: 'malindi', action: 'arrival', description: '船隊到訪馬林迪。這座港口位於今天的肯尼亞，是圖示航段的終點。', evidence: [{ excerpt: '船隊到訪馬林迪。這座港口位於今天的肯尼亞，是圖示航段的終點。', note: '馬林迪列於第五次航行的東非停靠地。', sourceIds: ['columbia'] }] },
         ],
         description: '船隊在 1417–1419 年間從亞丁一帶前往東非海岸，曾到摩加迪沙、布拉瓦和馬林迪。線條只示意這一段。',
+        evidence: [{ excerpt: '船隊在 1417–1419 年間從亞丁一帶前往東非海岸，曾到摩加迪沙、布拉瓦和馬林迪。線條只示意這一段。', note: '第五次航行記錄列出亞丁、摩加迪沙、布拉瓦和馬林迪。', sourceIds: ['columbia'], caveat: '站點之間的曲線按地理位置繪製，不代表已知精確航跡。' }],
       },
     ],
     sources: [
-      { label: '哥倫比亞大學｜七次明朝遠航及停靠港', url: 'https://afe.easia.columbia.edu/special/china_1000ce_mingvoyages.htm' },
-      { label: '澳門文化局《文化雜誌》｜鄭和船隊啟航地', url: 'https://www.icm.gov.mo/rc/viewer/pdfViewerParts/10058/3260#page=3' },
+      { id: 'columbia', kind: 'research', label: '哥倫比亞大學｜七次明朝遠航及停靠港', url: 'https://afe.easia.columbia.edu/special/china_1000ce_mingvoyages.htm' },
+      { id: 'macao', kind: 'research', label: '澳門文化局《文化雜誌》｜鄭和船隊啟航地', url: 'https://www.icm.gov.mo/rc/viewer/pdfViewerParts/10058/3260#page=3' },
     ],
   },
   songhai: {
     places: [
-      { id: 'taghaza', name: '塔加扎鹽礦附近', lon: -4.99, lat: 23.61, description: '撒哈拉沙漠的歷史鹽產區，礦址在今天馬里北部，圖上標示約略位置。' },
-      { id: 'timbuktu', name: '廷巴克圖', lon: -3.0, lat: 16.77, description: '商隊在此買賣鹽、黃金和手稿的市場，也是學術中心。' },
-      { id: 'gao', name: '加奧', lon: -0.05, lat: 16.27, description: '尼日爾河畔的桑海帝國中心，也是跨撒哈拉貿易的重鎮。' },
+      { id: 'taghaza', name: '塔加扎鹽礦附近', lon: -4.99, lat: 23.61, description: '撒哈拉沙漠的歷史鹽產區，礦址在今天馬里北部，圖上標示約略位置。', evidence: [{ excerpt: '撒哈拉沙漠的歷史鹽產區，礦址在今天馬里北部，圖上標示約略位置。', note: '聯合國教科文組織記錄塔加扎的鹽循商隊運到廷巴克圖。', sourceIds: ['unesco'], caveat: '地圖點只代表塔加扎一帶，非歷史礦址的精確座標。' }] },
+      { id: 'timbuktu', name: '廷巴克圖', lon: -3.0, lat: 16.77, description: '商隊在此買賣鹽、黃金和手稿的市場，也是學術中心。', evidence: [{ excerpt: '商隊在此買賣鹽、黃金和手稿的市場，也是學術中心。', note: '世界遺產介紹明列來自塔加扎的鹽、黃金和手稿交易，並記載廷巴克圖的學術地位。', sourceIds: ['unesco'] }] },
+      { id: 'gao', name: '加奧', lon: -0.05, lat: 16.27, description: '尼日爾河畔的桑海帝國中心，也是跨撒哈拉貿易的重鎮。', evidence: [{ excerpt: '尼日爾河畔的桑海帝國中心，也是跨撒哈拉貿易的重鎮。', note: '大都會藝術博物館把加奧列於桑海帝國的尼日爾河地區及薩赫勒商路脈絡。', sourceIds: ['met'] }] },
     ],
     routes: [
       {
@@ -55,23 +77,24 @@ export const earlyMaps = {
         kind: 'land',
         points: ['taghaza', [-4.92, 22.18], [-4.54, 20.7], [-3.88, 19.43], [-3.38, 18.1], 'timbuktu'],
         playbackStops: [
-          { placeId: 'taghaza', action: 'departure', description: '商隊從塔加扎鹽礦一帶出發，把鹽運過撒哈拉沙漠。' },
-          { placeId: 'timbuktu', action: 'arrival', description: '商隊把鹽帶到廷巴克圖出售。這個市場也買賣黃金和手稿。' },
+          { placeId: 'taghaza', action: 'departure', description: '商隊從塔加扎鹽礦一帶出發，把鹽運過撒哈拉沙漠。', evidence: [{ excerpt: '商隊從塔加扎鹽礦一帶出發，把鹽運過撒哈拉沙漠。', note: '聯合國教科文組織記錄廷巴克圖市場的鹽來自北方塔加扎。', sourceIds: ['unesco'], caveat: '這是貿易方向示意，非某一支商隊的行程。' }] },
+          { placeId: 'timbuktu', action: 'arrival', description: '商隊把鹽帶到廷巴克圖出售。這個市場也買賣黃金和手稿。', evidence: [{ excerpt: '商隊把鹽帶到廷巴克圖出售。這個市場也買賣黃金和手稿。', note: '世界遺產介紹直接列出鹽、黃金及手稿在廷巴克圖交易。', sourceIds: ['unesco'] }] },
         ],
-        description: '商隊由塔加扎一帶把鹽運到廷巴克圖出售。線條表示兩地之間的貿易方向，實際路線會隨水源和季節而變。',
+        description: '商隊由塔加扎一帶把鹽運到廷巴克圖出售。線條表示兩地之間的貿易方向，並非某一次商隊的精確行程。',
+        evidence: [{ excerpt: '商隊由塔加扎一帶把鹽運到廷巴克圖出售。線條表示兩地之間的貿易方向，並非某一次商隊的精確行程。', note: '世界遺產介紹確認塔加扎鹽在廷巴克圖交易，未提供單次商隊路徑。', sourceIds: ['unesco'], caveat: '圖線上的中間轉折是示意位置。' }],
       },
     ],
     sources: [
-      { label: '聯合國教科文組織｜廷巴克圖市場與北方鹽礦', url: 'https://unispal.un.org/pdfs/WHC-1337COMINF7A.pdf#page=24' },
-      { label: '大都會藝術博物館｜加奧與桑海帝國', url: 'https://www.metmuseum.org/exhibitions/sahel-art-empire-sahara/inside-the-exhibition' },
+      { id: 'unesco', kind: 'reference', label: '聯合國教科文組織｜廷巴克圖市場與北方鹽礦', url: 'https://whc.unesco.org/en/list/119/' },
+      { id: 'met', kind: 'research', label: '大都會藝術博物館｜加奧與桑海帝國', url: 'https://www.metmuseum.org/exhibitions/sahel-art-empire-sahara/inside-the-exhibition' },
     ],
   },
   'caribbean-1492': {
     places: [
-      { id: 'palos', name: '帕洛斯', lon: -6.90, lat: 37.23, description: '位於西班牙南部河口一帶，哥倫布船隊在 1492 年從這裏啟航。' },
-      { id: 'gomera', name: '拉戈梅拉島', lon: -17.10, lat: 28.09, description: '加那利群島的一座島，是船隊橫渡大西洋前的停靠點。' },
-      { id: 'guanahani', name: '瓜納哈尼（約略位置）', lon: -74.47, lat: 24.08, description: '船隊在加勒比海最先登陸的島嶼，確切位置仍有爭議。圖上採用巴哈馬聖薩爾瓦多島這一常見辨認。' },
-      { id: 'hispaniola', name: '伊斯帕尼奧拉島北岸', lon: -72.11, lat: 19.78, description: '船隊其後到訪的島嶼，北岸一帶曾建有拉納維達據點。' },
+      { id: 'palos', name: '帕洛斯', lon: -6.90, lat: 37.23, description: '位於西班牙南部河口一帶，哥倫布船隊在 1492 年從這裏啟航。', evidence: [{ excerpt: '位於西班牙南部河口一帶，哥倫布船隊在 1492 年從這裏啟航。', note: '拉斯卡薩斯節錄的日誌記載船隊於 1492 年 8 月由西班牙帕洛斯出發。', sourceIds: ['loc-palos'] }] },
+      { id: 'gomera', name: '拉戈梅拉島', lon: -17.10, lat: 28.09, description: '加那利群島的一座島，是船隊橫渡大西洋前的停靠點。', evidence: [{ excerpt: '加那利群島的一座島，是船隊橫渡大西洋前的停靠點。', note: '日誌節錄記載船隊由拉戈梅拉島開始跨洋航程。', sourceIds: ['loc-gomera'] }] },
+      { id: 'guanahani', name: '瓜納哈尼（約略位置）', lon: -74.47, lat: 24.08, description: '船隊在加勒比海最先登陸的島嶼，確切位置仍有爭議。圖上採用巴哈馬聖薩爾瓦多島這一常見辨認。', evidence: [{ excerpt: '船隊在加勒比海最先登陸的島嶼，確切位置仍有爭議。圖上採用巴哈馬聖薩爾瓦多島這一常見辨認。', note: '考古研究確認瓜納哈尼位於巴哈馬群島，現址有多個競爭假說；聖薩爾瓦多島是常見辨認。', sourceIds: ['florida'], caveat: '地圖點僅代表其中一種定位，不能當作確定登陸位置。' }] },
+      { id: 'hispaniola', name: '伊斯帕尼奧拉島北岸', lon: -72.11, lat: 19.78, description: '船隊其後到訪的島嶼，北岸一帶曾建有拉納維達據點。', evidence: [{ excerpt: '船隊其後到訪的島嶼，北岸一帶曾建有拉納維達據點。', note: '拉斯卡薩斯節錄的航海記錄及考古研究記述船隊到訪伊斯帕尼奧拉及建立納維達據點。', sourceIds: ['loc-journal', 'florida'], caveat: '標記為島嶼北岸概略位置。' }] },
     ],
     routes: [
       {
@@ -83,24 +106,27 @@ export const earlyMaps = {
           [-25, 27.6], [-40, 26.9], [-55, 25.8], [-67, 25.5], [-72, 24.41], [-74.26, 24.21], 'guanahani',
         ],
         playbackStops: [
-          { placeId: 'palos', action: 'departure', description: '1492 年，哥倫布船隊由西班牙南部的帕洛斯啟航。' },
-          { placeId: 'gomera', action: 'passing', description: '船隊先停靠加那利群島的拉戈梅拉島，其後向西橫渡大西洋。' },
-          { placeId: 'guanahani', action: 'arrival', description: '船隊登上原住民稱為瓜納哈尼的島嶼。確切島址仍有爭議。' },
+          { placeId: 'palos', action: 'departure', description: '1492 年，哥倫布船隊由西班牙南部的帕洛斯啟航。', evidence: [{ excerpt: '1492 年，哥倫布船隊由西班牙南部的帕洛斯啟航。', note: '日誌節錄記錄 1492 年 8 月 3 日由帕洛斯開航。', sourceIds: ['loc-palos'] }] },
+          { placeId: 'gomera', action: 'passing', description: '船隊先停靠加那利群島的拉戈梅拉島，其後向西橫渡大西洋。', evidence: [{ excerpt: '船隊先停靠加那利群島的拉戈梅拉島，其後向西橫渡大西洋。', note: '日誌節錄記錄船隊由拉戈梅拉島起航，向西進入大西洋。', sourceIds: ['loc-gomera'] }] },
+          { placeId: 'guanahani', action: 'arrival', description: '船隊登上原住民稱為瓜納哈尼的島嶼。確切島址仍有爭議。', evidence: [{ excerpt: '船隊登上原住民稱為瓜納哈尼的島嶼。確切島址仍有爭議。', note: '現存日誌節錄和考古研究均記錄瓜納哈尼，對應今天哪座島仍無定論。', sourceIds: ['loc-journal', 'florida'], caveat: '示意點採聖薩爾瓦多島假說。' }] },
         ],
         description: '這條線由帕洛斯經加那利群島畫到加勒比海初次登陸地，依記載的主要站點示意。',
+        evidence: [{ excerpt: '這條線由帕洛斯經加那利群島畫到加勒比海初次登陸地，依記載的主要站點示意。', note: '現存日誌節錄支持帕洛斯、拉戈梅拉及瓜納哈尼的次序。', sourceIds: ['loc-palos', 'loc-gomera', 'loc-journal'], caveat: '跨洋中間線段和瓜納哈尼島址都是示意，並非可重建的逐日航跡。' }],
       },
     ],
     sources: [
-      { label: '美國國會圖書館｜首次西航航海日誌的館藏說明', url: 'https://www.loc.gov/static/research-centers/rare-book-and-special-collections/documents/Henry%20Harrisse.pdf#page=12' },
-      { label: '佛羅里達自然歷史博物館｜瓜納哈尼的地點辨認', url: 'https://www.floridamuseum.ufl.edu/caribarch/education/columbus/' },
+      { id: 'loc-journal', kind: 'primary', label: '美國國會圖書館｜拉斯卡薩斯節錄哥倫布日誌的 1827 年英譯本', url: 'https://www.loc.gov/item/02008207/' },
+      { id: 'loc-palos', kind: 'primary', label: '美國國會圖書館｜日誌節錄的帕洛斯啟航條目', url: 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/personalnarrativ00colu/personalnarrativ00colu.pdf#page=17' },
+      { id: 'loc-gomera', kind: 'primary', label: '美國國會圖書館｜日誌節錄的拉戈梅拉啟航條目', url: 'https://tile.loc.gov/storage-services/public/gdcmassbookdig/personalnarrativ00colu/personalnarrativ00colu.pdf#page=22' },
+      { id: 'florida', kind: 'research', label: '佛羅里達自然歷史博物館｜瓜納哈尼的地點辨認', url: 'https://www.floridamuseum.ufl.edu/caribarch/education/columbus/' },
     ],
   },
   'atlantic-slave-trade': {
     places: [
-      { id: 'ouidah', name: '維達沿岸', lon: 2.10, lat: 6.29, description: '今天貝寧的沿海地區。有人被帶到這一帶，繼而被迫登上跨洋船隻。' },
-      { id: 'jamaica', name: '牙買加金斯敦', lon: -76.80, lat: 17.95, description: '牙買加的港口。跨洋船隻運來的被奴役者在這一帶被出售，不少人被迫在種植園勞動。' },
-      { id: 'luanda', name: '羅安達', lon: 13.23, lat: -8.80, description: '今天安哥拉的重要港口，許多被奴役者由此被運往巴西。' },
-      { id: 'rio', name: '里約熱內盧', lon: -43.19, lat: -22.90, description: '巴西的重要抵達港。19 世紀的瓦隆古碼頭是其中一處強迫下船的地點。' },
+      { id: 'ouidah', name: '維達沿岸', lon: 2.10, lat: 6.29, description: '今天貝寧的沿海地區。1714 年，Sarah Gally 號在維達購入被奴役的非洲人，強迫運往牙買加。', evidence: [{ excerpt: '1714 年，Sarah Gally 號在維達購入被奴役的非洲人，強迫運往牙買加。', note: 'SlaveVoyages 的個別航次紀錄列出船名、維達的購入地及牙買加的抵達地。', sourceIds: ['slavevoyages'] }] },
+      { id: 'jamaica', name: '牙買加金斯敦', lon: -76.80, lat: 17.95, description: '牙買加的港口。Sarah Gally 號在 1714 年把被販運的非洲人帶到這裏下船。', evidence: [{ excerpt: '牙買加的港口。Sarah Gally 號在 1714 年把被販運的非洲人帶到這裏下船。', note: 'SlaveVoyages 將牙買加金斯敦列為這次航行的下船港，並記錄抵達年份。', sourceIds: ['slavevoyages'] }] },
+      { id: 'luanda', name: '羅安達', lon: 13.23, lat: -8.80, description: '今天安哥拉的重要港口，也是強迫販運非洲人往巴西的出發地之一。', evidence: [{ excerpt: '今天安哥拉的重要港口，也是強迫販運非洲人往巴西的出發地之一。', note: '劍橋大學出版社的研究記述羅安達在安哥拉與巴西之間的強迫跨洋販運中的地位。', sourceIds: ['cambridge'] }] },
+      { id: 'rio', name: '里約熱內盧', lon: -43.19, lat: -22.90, description: '巴西的重要抵達港。19 世紀的瓦隆古碼頭是被販運的非洲人被迫下船的地點。', evidence: [{ excerpt: '巴西的重要抵達港。19 世紀的瓦隆古碼頭是被販運的非洲人被迫下船的地點。', note: '世界遺產介紹確認里約熱內盧的瓦隆古碼頭自 1811 年起用作被奴役非洲人的抵達與下船處。', sourceIds: ['valongo'] }] },
     ],
     routes: [
       {
@@ -113,10 +139,11 @@ export const earlyMaps = {
           [-76.87, 17.93], [-76.83, 17.94], 'jamaica',
         ],
         playbackStops: [
-          { placeId: 'ouidah', action: 'departure', description: '1714 年，非洲人在維達沿岸被迫登上莎拉號，被運往牙買加。' },
-          { placeId: 'jamaica', action: 'arrival', description: '被販運的非洲人在金斯敦被迫下船，繼續受奴隸制度控制。' },
+          { placeId: 'ouidah', action: 'departure', description: '1714 年，非洲人在維達沿岸被迫登上 Sarah Gally 號，被運往牙買加。', evidence: [{ excerpt: '1714 年，非洲人在維達沿岸被迫登上 Sarah Gally 號，被運往牙買加。', note: '航次資料列出 Sarah Gally 號在維達購入被奴役者並駛往牙買加。', sourceIds: ['slavevoyages'], caveat: '資料記錄購入與航程，未重建每一人的登船位置和經歷。' }] },
+          { placeId: 'jamaica', action: 'arrival', description: '被販運的非洲人在金斯敦被迫下船，繼續受奴隸制度控制。', evidence: [{ excerpt: '被販運的非洲人在金斯敦被迫下船', note: '航次資料記錄 370 人在金斯敦下船。', sourceIds: ['slavevoyages'] }, { excerpt: '繼續受奴隸制度控制。', note: '航次資料把這些人記作被奴役者，抵達並不意味取得自由。', sourceIds: ['slavevoyages'] }] },
         ],
-        description: '以 1714 年莎拉號從維達強迫運送被奴役者到金斯敦的航程為例，按記錄的出發及抵達地點示意跨洋航段。',
+        description: '以 1714 年 Sarah Gally 號從維達強迫運送被奴役者到金斯敦的航程為例，按記錄的出發及抵達地點示意跨洋航段。',
+        evidence: [{ excerpt: '以 1714 年 Sarah Gally 號從維達強迫運送被奴役者到金斯敦的航程為例，按記錄的出發及抵達地點示意跨洋航段。', note: 'SlaveVoyages 紀錄確認船名、年代、購入和下船港。', sourceIds: ['slavevoyages'], caveat: '中間曲線是地圖示意，不能當作 Sarah Gally 號的精確航跡。' }],
       },
       {
         name: '安哥拉往巴西',
@@ -127,49 +154,52 @@ export const earlyMaps = {
           [-40.5, -23.6], [-43.05, -23.10], [-43.14, -22.96], [-43.15, -22.91], 'rio',
         ],
         playbackStops: [
-          { placeId: 'luanda', action: 'departure', description: '許多被奴役的非洲人在羅安達被迫登船，從安哥拉被運往巴西。' },
-          { placeId: 'rio', action: 'arrival', description: '瓦隆古碼頭是 19 世紀被販運的非洲人在里約熱內盧被迫下船的地點之一。' },
+          { placeId: 'luanda', action: 'departure', description: '許多被奴役的非洲人在羅安達被迫登船，從安哥拉被運往巴西。', evidence: [{ excerpt: '許多被奴役的非洲人在羅安達被迫登船，從安哥拉被運往巴西。', note: '安哥拉與巴西之間的強迫販運是研究記述的主要跨洋方向。', sourceIds: ['cambridge'], caveat: '此站概括多次航行，不代表某一艘具名船隻。' }] },
+          { placeId: 'rio', action: 'arrival', description: '瓦隆古碼頭是 19 世紀被販運的非洲人在里約熱內盧被迫下船的地點之一。', evidence: [{ excerpt: '瓦隆古碼頭是 19 世紀被販運的非洲人在里約熱內盧被迫下船的地點之一。', note: '世界遺產介紹記錄瓦隆古碼頭於 19 世紀用於被奴役非洲人下船。', sourceIds: ['valongo'], caveat: '此碼頭史料不表示上方每次安哥拉航行都曾使用它。' }] },
         ],
-        description: '羅安達和里約熱內盧之間有多次強迫跨洋運送。這條線展示其中一個常見方向，涵蓋的海域及停靠點會隨航次而變。',
+        description: '羅安達和里約熱內盧之間有多次強迫跨洋運送。這條線展示安哥拉至巴西的貿易方向，涵蓋的海域及停靠點會隨航次而變。',
+        evidence: [{ excerpt: '羅安達和里約熱內盧之間有多次強迫跨洋運送。這條線展示安哥拉至巴西的貿易方向，涵蓋的海域及停靠點會隨航次而變。', note: '安哥拉至巴西的強迫販運有長期研究；里約熱內盧的碼頭遺址確認當地的抵達史。', sourceIds: ['cambridge', 'valongo'], caveat: '線條綜合代表跨洋方向，並非一艘船的逐段航海紀錄。' }],
       },
     ],
     sources: [
-      { label: 'SlaveVoyages｜莎拉號由維達至金斯敦的航程記錄', url: 'https://www.slavevoyages.org/voyage/20640' },
-      { label: '牙買加港口船隻紀錄（1702–1756 年）', url: 'https://www.academia.edu/99629244/Jamaica_slave_ship_arrivals_1702_1756' },
-      { label: '劍橋大學出版社｜安哥拉與巴西的跨大西洋奴隸貿易', url: 'https://assets.cambridge.org/97805218/63308/excerpt/9780521863308_excerpt.pdf#page=8' },
+      { id: 'slavevoyages', kind: 'research', label: 'SlaveVoyages｜Sarah Gally 號由維達至金斯敦的航程記錄', url: 'https://www.slavevoyages.org/voyage/20640' },
+      { id: 'cambridge', kind: 'research', label: '劍橋大學出版社｜安哥拉與巴西的跨大西洋奴隸貿易', url: 'https://assets.cambridge.org/97805218/63308/excerpt/9780521863308_excerpt.pdf#page=1' },
+      { id: 'valongo', kind: 'reference', label: '聯合國教科文組織｜里約熱內盧瓦隆古碼頭', url: 'https://whc.unesco.org/en/list/1548/' },
     ],
   },
   malacca: {
     places: [
-      { id: 'goa', name: '果阿', lon: 73.91, lat: 15.51, description: '葡萄牙在印度的據點之一，阿爾布克爾克從這一帶調動前往馬六甲的力量。' },
-      { id: 'malacca-port', name: '馬六甲', lon: 102.24, lat: 2.19, description: '馬六甲蘇丹國的首都及商港，葡萄牙艦隊在 1511 年攻佔這裏。' },
+      { id: 'goa', name: '果阿', lon: 73.91, lat: 15.51, description: '葡萄牙在印度的據點之一，阿爾布克爾克從這一帶調動前往馬六甲的力量。', evidence: [{ excerpt: '葡萄牙在印度的據點之一，阿爾布克爾克從這一帶調動前往馬六甲的力量。', note: '史學著作記載阿爾布克爾克在果阿集結，1511 年由此啟航。', sourceIds: ['stephens'] }] },
+      { id: 'cochin', name: '科欽（今科契）', lon: 76.27, lat: 9.93, description: '1511 年，阿爾布克爾克從果阿啟航後，先到印度西南岸的科欽，再前往馬六甲。', evidence: [{ excerpt: '1511 年，阿爾布克爾克從果阿啟航後，先到印度西南岸的科欽，再前往馬六甲。', note: '史學著作明列這次航行先到科欽，再前往馬六甲。', sourceIds: ['stephens'] }] },
+      { id: 'malacca-port', name: '馬六甲', lon: 102.24, lat: 2.19, description: '馬六甲蘇丹國的首都及商港，葡萄牙艦隊在 1511 年攻佔這裏。', evidence: [{ excerpt: '馬六甲蘇丹國的首都及商港，葡萄牙艦隊在 1511 年攻佔這裏。', note: '史學著作記述 1511 年葡萄牙艦隊攻下馬六甲；當地是蘇丹國港市。', sourceIds: ['stephens'] }] },
     ],
     routes: [
       {
         name: '由印度西岸往馬六甲',
         kind: 'sea',
         points: [
-          'goa', [73.84, 15.51], [73.59, 15.50], [74.0, 13.0], [75.25, 10.25], [76.71, 7.71],
+          'goa', [73.84, 15.51], [73.59, 15.50], [74.0, 13.0], [75.25, 10.25], 'cochin', [76.71, 7.71],
           [79.4, 5.66], [82.81, 5.56], [88.0, 6.5], [95.0, 6.3], [98.16, 5.83],
           [100.52, 3.79], [100.85, 2.95], [101.36, 2.35], 'malacca-port',
         ],
         playbackStops: [
-          { placeId: 'goa', action: 'departure', description: '葡萄牙艦隊由印度西岸的果阿一帶出發，前往馬六甲。' },
-          { placeId: 'malacca-port', action: 'arrival', description: '1511 年，葡萄牙艦隊抵達並攻佔馬六甲港。' },
+          { placeId: 'goa', action: 'departure', description: '葡萄牙艦隊由印度西岸的果阿一帶出發，前往馬六甲。', evidence: [{ excerpt: '葡萄牙艦隊由印度西岸的果阿一帶出發，前往馬六甲。', note: '史學著作記述阿爾布克爾克由果阿率艦隊前往馬六甲。', sourceIds: ['stephens'] }] },
+          { placeId: 'cochin', action: 'passing', description: '艦隊由果阿啟航後先到科欽，然後前往馬六甲。', evidence: [{ excerpt: '艦隊由果阿啟航後先到科欽，然後前往馬六甲。', note: '原文的行程次序為果阿、科欽、馬六甲。', sourceIds: ['stephens'] }] },
+          { placeId: 'malacca-port', action: 'arrival', description: '1511 年，葡萄牙艦隊抵達並攻佔馬六甲港。', evidence: [{ excerpt: '1511 年，葡萄牙艦隊抵達並攻佔馬六甲港。', note: '史學著作將攻佔馬六甲記於 1511 年。', sourceIds: ['stephens'] }] },
         ],
-        description: '1511 年葡萄牙艦隊由印度一帶出發攻打馬六甲。線條示意經印度洋和海峽的航行方向，途中各站因史料而異。',
+        description: '1511 年葡萄牙艦隊由果阿出發，先到科欽，再往馬六甲。線條示意航行方向，站點之間的海路未有逐段記錄。',
+        evidence: [{ excerpt: '1511 年葡萄牙艦隊由果阿出發，先到科欽，再往馬六甲。線條示意航行方向，站點之間的海路未有逐段記錄。', note: '史學著作確認三地次序，但所引段落沒有可逐點重建的航海位置。', sourceIds: ['stephens'], caveat: '中間座標是地理示意，不應當作精確航線。' }],
       },
     ],
     sources: [
-      { label: '《印度統治者》｜阿爾布克爾克與馬六甲戰役', url: 'https://www.gutenberg.org/files/31226/31226-h/31226-h.htm#CHAPTER_V' },
-      { label: '馬來西亞國家博物館｜參與戰役的葡萄牙船隻', url: 'https://www.muziumnegara.gov.my/index.php/ms/model-kapal-portugis-flor-de-la-mar' },
+      { id: 'stephens', kind: 'research', label: '《印度統治者》｜阿爾布克爾克與馬六甲戰役', url: 'https://www.gutenberg.org/files/31226/31226-h/31226-h.htm#CHAPTER_IV' },
     ],
   },
   potosi: {
     places: [
-      { id: 'cerro-rico', name: '波托西銀山', lon: -65.75, lat: -19.62, description: '波托西城旁的山，銀礦在 1545 年開始開採。' },
-      { id: 'mint', name: '波托西鑄幣廠', lon: -65.75, lat: -19.59, description: '殖民政府在波托西以白銀鑄幣的地方，圖上標示現存鑄幣廠館址。' },
-      { id: 'arica', name: '阿里卡港', lon: -70.32, lat: -18.47, description: '今天智利北部的港口，曾經轉運白銀及供礦場使用的水銀。' },
+      { id: 'cerro-rico', name: '波托西銀山', lon: -65.75, lat: -19.62, description: '波托西城旁的山，銀礦在 1545 年開始開採。', evidence: [{ excerpt: '波托西城旁的山，銀礦在 1545 年開始開採。', note: '世界遺產資料記錄銀山與波托西城的關係，以及 1545 年開始的採礦史。', sourceIds: ['unesco', 'unesco-mine'] }] },
+      { id: 'mint', name: '波托西鑄幣廠', lon: -65.75, lat: -19.59, description: '殖民政府在波托西以白銀鑄幣的地方，圖上標示現存鑄幣廠館址。', evidence: [{ excerpt: '殖民政府在波托西以白銀鑄幣的地方，圖上標示現存鑄幣廠館址。', note: '世界遺產介紹把皇家鑄幣廠列入波托西歷史建築，與銀礦經濟相連。', sourceIds: ['unesco'], caveat: '標記是現存建築的位置，並非所有殖民時期鑄幣活動的位置。' }] },
+      { id: 'arica', name: '阿里卡港', lon: -70.32, lat: -18.47, description: '今天智利北部的港口，曾經轉運白銀及供礦場使用的水銀。', evidence: [{ excerpt: '今天智利北部的港口，曾經轉運白銀及供礦場使用的水銀。', note: '智利的歷史研究明述殖民時期白銀與水銀都經過阿里卡港。', sourceIds: ['historia'] }] },
     ],
     routes: [
       {
@@ -177,24 +207,25 @@ export const earlyMaps = {
         kind: 'land',
         points: ['mint', [-66.54, -19.0], [-67.51, -18.78], [-68.42, -18.55], [-69.03, -18.28], [-69.89, -18.45], 'arica'],
         playbackStops: [
-          { placeId: 'mint', action: 'departure', description: '波托西出產的白銀從城內運往海岸。地圖以鑄幣廠標示波托西城。' },
-          { placeId: 'arica', action: 'arrival', description: '白銀抵達阿里卡港，再由船隻沿海路轉運。' },
+          { placeId: 'mint', action: 'departure', description: '波托西出產的白銀從城內運往海岸。地圖以鑄幣廠標示波托西城。', evidence: [{ excerpt: '波托西出產的白銀從城內運往海岸。地圖以鑄幣廠標示波托西城。', note: '研究記述波托西至阿里卡的白銀運輸；世界遺產資料確認鑄幣廠位於波托西城。', sourceIds: ['historia', 'unesco'], caveat: '鑄幣廠是城市標記，不能解讀為每批白銀的實際起運點。' }] },
+          { placeId: 'arica', action: 'arrival', description: '白銀抵達阿里卡港，再由船隻沿海路轉運。', evidence: [{ excerpt: '白銀抵達阿里卡港，再由船隻沿海路轉運。', note: '研究以阿里卡作為連接波托西礦業與海上貨運的港口。', sourceIds: ['historia'] }] },
         ],
-        description: '殖民時期，白銀從波托西越過安第斯山區運往阿里卡，港口另向礦區轉運水銀。圖線大致沿其中一條歷史道路。',
+        description: '殖民時期，白銀從波托西經安第斯山區運往阿里卡，港口另向礦區轉運水銀。圖線只示意兩地之間的運輸方向。',
+        evidence: [{ excerpt: '殖民時期，白銀從波托西經安第斯山區運往阿里卡，港口另向礦區轉運水銀。圖線只示意兩地之間的運輸方向。', note: '歷史研究記錄阿里卡港的白銀及水銀雙向交易，並指出使用既有安第斯道路。', sourceIds: ['historia'], caveat: '中間座標沒有逐點史料定位，不能視為某一條確定道路。' }],
       },
     ],
     sources: [
-      { label: '智利天主教大學《Historia》｜阿里卡與波托西之間的白銀大道', url: 'https://revistahistoria.uc.cl/index.php/rhis/article/view/7620' },
-      { label: '秘魯中央儲備銀行｜礦業與帝國的水銀運輸', url: 'https://www.bcrp.gob.pe/docs/Publicaciones/libros/2024/Brown_mineria_e_imperio.pdf#page=18' },
-      { label: '玻利維亞中央銀行｜波托西國家鑄幣廠', url: 'https://www.bcb.gob.bo/?q=node/237037' },
+      { id: 'historia', kind: 'research', label: '智利天主教大學《Historia》｜阿里卡與波托西之間的白銀大道', url: 'https://revistahistoria.uc.cl/index.php/rhis/article/download/7620/7152/13856#page=2' },
+      { id: 'unesco', kind: 'reference', label: '聯合國教科文組織｜波托西銀山與鑄幣廠', url: 'https://whc.unesco.org/en/list/420/' },
+      { id: 'unesco-mine', kind: 'reference', label: '聯合國教科文組織｜波托西銀山開採', url: 'https://whc.unesco.org/en/activities/747/' },
     ],
   },
   'manila-galleons': {
     places: [
-      { id: 'manila', name: '馬尼拉灣', lon: 120.96, lat: 14.58, description: '亞洲商品在這一帶裝船；船隊亦曾使用馬尼拉灣內的甲米地港。' },
-      { id: 'san-bernardino', name: '聖貝納迪諾海峽', lon: 124.27, lat: 12.62, description: '菲律賓群島通往太平洋的航道之一，帆船常由這裏進出。' },
-      { id: 'guam', name: '關島', lon: 144.65, lat: 13.30, description: '由墨西哥向西駛往菲律賓時，可在馬里亞納群島一帶停靠或補給。' },
-      { id: 'acapulco', name: '阿卡普爾科', lon: -99.88, lat: 16.84, description: '墨西哥西岸的港口，接收亞洲商品，也把美洲白銀裝上西行船隻。' },
+      { id: 'manila', name: '馬尼拉灣', lon: 120.96, lat: 14.58, description: '亞洲商品在這一帶裝船；船隊亦曾使用馬尼拉灣內的甲米地港。', evidence: [{ excerpt: '亞洲商品在這一帶裝船；船隊亦曾使用馬尼拉灣內的甲米地港。', note: '甲米地省政府記載該港是馬尼拉至阿卡普爾科帆船的出入港；貨物研究記錄亞洲商品東運。', sourceIds: ['cavite', 'guampedia'], caveat: '地圖點標示馬尼拉灣區域，不是甲米地港碼頭的精確位置。' }] },
+      { id: 'san-bernardino', name: '聖貝納迪諾海峽', lon: 124.27, lat: 12.62, description: '菲律賓群島通往太平洋的航道之一，帆船常由這裏進出。', evidence: [{ excerpt: '菲律賓群島通往太平洋的航道之一，帆船常由這裏進出。', note: '海事史研究記錄東行由此出海、西行由此進入群島的常見航法。', sourceIds: ['bankoff'], caveat: '常見航法不等於所有航次必經。' }] },
+      { id: 'guam', name: '關島', lon: 144.65, lat: 13.30, description: '由墨西哥向西駛往菲律賓時，可在馬里亞納群島一帶停靠或補給。', evidence: [{ excerpt: '由墨西哥向西駛往菲律賓時，可在馬里亞納群島一帶停靠或補給。', note: 'Guampedia 記述西行帆船經馬里亞納群島，並於關島換取食物和水。', sourceIds: ['guampedia'], caveat: '1668 年才有必須停靠關島的王室命令；實際仍有帆船未停靠。' }] },
+      { id: 'acapulco', name: '阿卡普爾科', lon: -99.88, lat: 16.84, description: '墨西哥西岸的港口，接收亞洲商品，也把美洲白銀裝上西行船隻。', evidence: [{ excerpt: '墨西哥西岸的港口，接收亞洲商品，也把美洲白銀裝上西行船隻。', note: 'Guampedia 記述東行貨物包括亞洲絲綢、瓷器，西行貨物包括美洲銀幣和銀錠。', sourceIds: ['guampedia'] }] },
     ],
     routes: [
       {
@@ -212,11 +243,12 @@ export const earlyMaps = {
           [-99.91, 16.77], 'acapulco',
         ],
         playbackStops: [
-          { placeId: 'manila', action: 'departure', description: '帆船可從馬尼拉灣內的甲米地港啟航，載着亞洲貨物出海。' },
-          { placeId: 'san-bernardino', action: 'passing', description: '帆船穿過海峽，離開菲律賓群島，駛入太平洋。' },
-          { placeId: 'acapulco', action: 'arrival', description: '帆船抵達墨西哥西岸，在港口卸下絲綢、瓷器等亞洲貨物。' },
+          { placeId: 'manila', action: 'departure', description: '帆船可從馬尼拉灣內的甲米地港啟航，載着亞洲貨物出海。', evidence: [{ excerpt: '帆船可從馬尼拉灣內的甲米地港啟航，載着亞洲貨物出海。', note: '甲米地省政府確認該港為帆船出發港；Guampedia 列出東行亞洲貨物。', sourceIds: ['cavite', 'guampedia'] }] },
+          { placeId: 'san-bernardino', action: 'passing', description: '帆船穿過海峽，離開菲律賓群島，駛入太平洋。', evidence: [{ excerpt: '帆船穿過海峽，離開菲律賓群島，駛入太平洋。', note: 'Guampedia 記錄東行船通過聖貝納迪諾海峽進入外海。', sourceIds: ['guampedia'] }] },
+          { placeId: 'acapulco', action: 'arrival', description: '帆船抵達墨西哥西岸，在港口卸下絲綢、瓷器等亞洲貨物。', evidence: [{ excerpt: '帆船抵達墨西哥西岸，在港口卸下絲綢、瓷器等亞洲貨物。', note: 'Guampedia 記錄東行終點是阿卡普爾科，船載亞洲絲綢與瓷器等商品。', sourceIds: ['guampedia'] }] },
         ],
         description: '帆船離開菲律賓後多向北尋找西風，再橫跨北太平洋，沿北美西岸南下到墨西哥。這是後來常用的航線示意。',
+        evidence: [{ excerpt: '帆船離開菲律賓後多向北尋找西風，再橫跨北太平洋，沿北美西岸南下到墨西哥。這是後來常用的航線示意。', note: 'Guampedia 記述東行經日本附近的西風帶、北美西岸及阿卡普爾科。', sourceIds: ['guampedia'], caveat: '曲線是常見方向概覽，各船實際航跡和靠岸情況不同。' }],
       },
       {
         name: '西行：經關島一帶往菲律賓',
@@ -232,26 +264,26 @@ export const earlyMaps = {
           [120.33, 14.04], [120.49, 14.30], [120.65, 14.34], 'manila',
         ],
         playbackStops: [
-          { placeId: 'acapulco', action: 'departure', description: '帆船載着美洲白銀，從墨西哥西岸啟航。' },
-          { placeId: 'guam', action: 'supplies', description: '西行帆船可在關島近岸向查莫羅人換取食水和水果。' },
-          { placeId: 'san-bernardino', action: 'passing', description: '帆船由太平洋穿過海峽，駛入菲律賓群島水域。' },
-          { placeId: 'manila', action: 'arrival', description: '帆船返回馬尼拉灣，美洲白銀由此進入亞洲貿易網。' },
+          { placeId: 'acapulco', action: 'departure', description: '帆船載着美洲白銀，從墨西哥西岸啟航。', evidence: [{ excerpt: '帆船載着美洲白銀，從墨西哥西岸啟航。', note: 'Guampedia 記述由阿卡普爾科出發的西行帆船載有銀幣和銀錠。', sourceIds: ['guampedia'] }] },
+          { placeId: 'guam', action: 'supplies', description: '西行帆船可在關島近岸向查莫羅人換取食水和水果。', evidence: [{ excerpt: '西行帆船可在關島近岸向查莫羅人換取食水和水果。', note: 'Guampedia 記述船員在近岸與查莫羅人交換水、水果和其他補給。', sourceIds: ['guampedia'], caveat: '1668 年後關島才成為法定停靠點，且並非所有船都成功停靠。' }] },
+          { placeId: 'san-bernardino', action: 'passing', description: '帆船由太平洋穿過海峽，駛入菲律賓群島水域。', evidence: [{ excerpt: '帆船由太平洋穿過海峽，駛入菲律賓群島水域。', note: '海事史研究記述西行帆船在這一緯度進入聖貝納迪諾海峽。', sourceIds: ['bankoff'], caveat: '這是典型航法的站點，並非每艘船的可核對停靠紀錄。' }] },
+          { placeId: 'manila', action: 'arrival', description: '帆船返回馬尼拉灣，美洲白銀由此進入亞洲貿易網。', evidence: [{ excerpt: '帆船返回馬尼拉灣，美洲白銀由此進入亞洲貿易網。', note: 'Guampedia 記錄西行船以馬尼拉為終點並載有美洲白銀。', sourceIds: ['guampedia'] }] },
         ],
         description: '西行主要借助較低緯度的信風，帆船可經關島一帶補給，再到菲律賓。海上天氣和不同年代的做法會改變行程。',
+        evidence: [{ excerpt: '西行主要借助較低緯度的信風，帆船可經關島一帶補給，再到菲律賓。海上天氣和不同年代的做法會改變行程。', note: 'Guampedia 描述 10–15 度緯度的西行航帶、馬里亞納補給及不同航次的差異。', sourceIds: ['guampedia'], caveat: '關島只在 1668 年後成為法定停靠點，且仍有船未停；圖線不是單次航跡。' }],
       },
     ],
     sources: [
-      { label: 'Guampedia｜帆船東行與西行的停靠點', url: 'https://www.guampedia.com/stops-along-the-manila-galleon-trade-route/' },
-      { label: 'UNESCO 世界遺產中心｜馬尼拉灣與甲米地港', url: 'https://whc.unesco.org/en/tentativelists/6718/' },
-      { label: '西班牙海軍海事史研究所｜跨太平洋航線圖', url: 'https://armada.defensa.gob.es/archivo/mardigitalrevistas/cuadernosihcn/66cuaderno/CM66.pdf#page=41' },
-      { label: '《海事考古學期刊》｜馬里亞納群島與馬尼拉帆船', url: 'https://link.springer.com/article/10.1007/s11457-026-09519-0' },
+      { id: 'guampedia', kind: 'research', label: 'Guampedia｜帆船東行與西行的停靠點', url: 'https://www.guampedia.com/stops-along-the-manila-galleon-trade-route/' },
+      { id: 'cavite', kind: 'reference', label: '甲米地省政府｜甲米地港與馬尼拉帆船貿易', url: 'https://cavite.gov.ph/province/brief-history-of-cavite/' },
+      { id: 'bankoff', kind: 'research', label: '《Environment and History》｜帆船航線與太平洋風帶', url: 'https://www.environmentandsociety.org/sites/default/files/key_docs/bankoff-12-1.pdf#page=9' },
     ],
   },
   banda: {
     places: [
-      { id: 'banda-neira', name: '班達奈拉島', lon: 129.90, lat: -4.52, description: '班達群島的港口之一。荷蘭東印度公司在島上建立據點。' },
-      { id: 'lontor', name: '隆托爾（大班達島）', lon: 129.92, lat: -4.55, description: '當地栽種肉豆蔻，荷蘭東印度公司在 1621 年攻佔此島。' },
-      { id: 'batavia', name: '巴達維亞（今雅加達）', lon: 106.81, lat: -6.12, description: '荷蘭東印度公司的據點。部分被俘的班達居民被強迫遷往這裏。' },
+      { id: 'banda-neira', name: '班達奈拉島', lon: 129.90, lat: -4.52, description: '班達群島的港口之一。荷蘭東印度公司在島上建立據點。', evidence: [{ excerpt: '班達群島的港口之一。荷蘭東印度公司在島上建立據點。', note: '博物館研究記述班達奈拉的港口與公司於 1609 年在島上完成的拿騷堡。', sourceIds: ['westfries'] }] },
+      { id: 'lontor', name: '隆托爾（大班達島）', lon: 129.92, lat: -4.55, description: '當地栽種肉豆蔻，荷蘭東印度公司在 1621 年攻佔此島。', evidence: [{ excerpt: '當地栽種肉豆蔻，荷蘭東印度公司在 1621 年攻佔此島。', note: '荷蘭國家海事博物館記述隆托爾的肉豆蔻生產和 1621 年征服。', sourceIds: ['maritime'] }] },
+      { id: 'batavia', name: '巴達維亞（今雅加達）', lon: 106.81, lat: -6.12, description: '荷蘭東印度公司的據點。部分被俘的班達居民被強迫遷往這裏。', evidence: [{ excerpt: '部分被俘的班達居民被強迫遷往這裏。', note: '西弗里斯博物館研究記述近 800 名被俘班達人遭遷往巴達維亞。', sourceIds: ['westfries'] }] },
     ],
     routes: [
       {
@@ -264,15 +296,16 @@ export const earlyMaps = {
           [108.35, -5.6], [106.85, -5.9], 'batavia',
         ],
         playbackStops: [
-          { placeId: 'banda-neira', action: 'departure', description: '部分班達居民被俘後遭強迫登船。圖上以班達奈拉島示意出發一帶。' },
-          { placeId: 'batavia', action: 'arrival', description: '被運到巴達維亞的居民，有些被強行安置在城外一帶，無法自由返回家園。' },
+          { placeId: 'banda-neira', action: 'departure', description: '部分班達居民被俘後遭強迫登船。圖上以班達奈拉島示意出發一帶。', evidence: [{ excerpt: '部分班達居民被俘後遭強迫登船。圖上以班達奈拉島示意出發一帶。', note: '博物館研究記述被俘班達人被裝船運離群島，但未指定單一出發碼頭。', sourceIds: ['westfries'], caveat: '班達奈拉標記只代表群島港口，不是有證據的實際登船點。' }] },
+          { placeId: 'batavia', action: 'arrival', description: '被運到巴達維亞的居民，有些被強行安置在城外一帶，無法自由返回家園。', evidence: [{ excerpt: '被運到巴達維亞的居民，有些被強行安置在城外一帶，無法自由返回家園。', note: '博物館研究記述倖存者在巴達維亞附近被分配土地，但表示希望返回班達。', sourceIds: ['westfries'] }] },
         ],
         description: '征服後，公司以船把部分被俘居民從班達群島送往巴達維亞。出發點取班達群島港口作示意，航線未必經過圖上的每處海域。',
+        evidence: [{ excerpt: '征服後，公司以船把部分被俘居民從班達群島送往巴達維亞。出發點取班達群島港口作示意，航線未必經過圖上的每處海域。', note: '博物館研究確認 1621 年征服後近 800 名被俘班達人遭船運至巴達維亞。', sourceIds: ['westfries'], caveat: '史料未在這個來源中交代逐段海路與確切登船港。' }],
       },
     ],
     sources: [
-      { label: '西弗里斯博物館｜1621 年征服與被俘居民的去向', url: 'https://pala.westfriesmuseum.nl/1621-2/1621-article/?lang=en' },
-      { label: '荷蘭國家海事博物館｜班達群島和肉豆蔻貿易', url: 'https://www.hetscheepvaartmuseum.com/whats-on/exhibitions/i-love-banda/history-banda-islands' },
+      { id: 'westfries', kind: 'research', label: '西弗里斯博物館｜1621 年征服與被俘居民的去向', url: 'https://pala.westfriesmuseum.nl/1621-2/1621-article/?lang=en' },
+      { id: 'maritime', kind: 'reference', label: '荷蘭國家海事博物館｜班達群島和肉豆蔻貿易', url: 'https://www.hetscheepvaartmuseum.com/whats-on/exhibitions/i-love-banda/history-banda-islands' },
     ],
   },
 };
